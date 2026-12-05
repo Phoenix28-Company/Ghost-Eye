@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ghost-eye-site-v9';
+const CACHE_NAME = 'ghost-eye-site-v10';
 const APP_ROOT = new URL('./', self.location.href);
 const APP_FILES = [
   './index.html',
@@ -43,6 +43,9 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const requestUrl = new URL(request.url);
+  const downloadsPath = new URL('./downloads/', APP_ROOT).pathname;
+  if (requestUrl.pathname.startsWith(downloadsPath) && /\.(exe|zip)$/i.test(requestUrl.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then((response) => {
