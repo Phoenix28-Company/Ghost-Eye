@@ -144,31 +144,12 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opa
 #dlg>.download-modal>*{position:relative;z-index:1}
 .download-kicker{display:flex;align-items:center;gap:8px;color:var(--ac2);font:700 .65rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 .download-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px color-mix(in srgb,var(--ok) 75%,transparent)}
-.download-progress{height:6px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--tx) 10%,transparent)}
-.download-progress>div{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac2),var(--ac3),var(--ac));box-shadow:0 0 16px color-mix(in srgb,var(--ac2) 60%,transparent);transition:width .48s cubic-bezier(.2,.8,.2,1)}
-.download-step{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:66px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);border-radius:17px;background:color-mix(in srgb,var(--tx) 4%,transparent);opacity:.56;transition:opacity .28s,border-color .28s,background .28s,transform .28s}
-.download-step.is-active{opacity:1;border-color:color-mix(in srgb,var(--ac2) 38%,var(--gb));background:linear-gradient(110deg,color-mix(in srgb,var(--ac2) 12%,transparent),color-mix(in srgb,var(--tx) 5%,transparent));transform:translateX(3px)}
-.download-step.is-complete{opacity:1;border-color:color-mix(in srgb,var(--ok) 28%,var(--gb));background:color-mix(in srgb,var(--ok) 7%,transparent)}
-.step-marker{display:grid;place-items:center;width:34px;height:34px;border:1px solid color-mix(in srgb,var(--tx) 19%,transparent);border-radius:12px;background:color-mix(in srgb,var(--bg2) 68%,transparent);color:var(--t2);font:700 .68rem "JetBrains Mono",ui-monospace,monospace}
-.download-step.is-active .step-marker{border-color:color-mix(in srgb,var(--ac2) 55%,transparent);color:var(--ac2);box-shadow:0 0 20px -9px var(--ac2)}
-.download-step.is-complete .step-marker{border-color:color-mix(in srgb,var(--ok) 52%,transparent);background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.step-check[hidden]{display:none}
-.step-copy{display:grid;gap:3px;min-width:0}
-.step-copy strong{font-size:.8rem;font-weight:700;line-height:1.35}
-.step-copy small{color:var(--t2);font-size:.68rem;line-height:1.35}
-.step-state{color:var(--t2);font-size:.62rem;font-weight:700;white-space:nowrap}
-.download-step.is-active .step-state{color:var(--ac2)}
-.download-step.is-complete .step-state{color:var(--ok)}
-.download-step.is-completing{animation:download-step-complete .46s cubic-bezier(.2,.8,.2,1) both}
-@keyframes download-step-complete{50%{transform:translateX(4px) scale(1.012);box-shadow:0 0 26px -16px var(--ok)}}
 #dlg .download-action{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:66px;padding:10px 12px 10px 18px;border:1px solid rgba(202,245,255,.34);border-radius:999px;background:linear-gradient(135deg,rgba(190,239,255,.2),rgba(99,203,255,.14) 52%,rgba(164,178,255,.16));color:#effbff;-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 28px -18px rgba(67,195,255,.72);text-align:left;transition:opacity .25s,filter .25s,transform .25s,border-color .25s,background .25s,box-shadow .25s}
 #dlg .download-action--zip{background:linear-gradient(135deg,rgba(201,239,255,.17),rgba(120,194,255,.13) 50%,rgba(192,190,255,.19))}
 #dlg .download-action:hover{transform:translateY(-2px);border-color:rgba(222,249,255,.72);background:linear-gradient(135deg,rgba(206,244,255,.3),rgba(99,203,255,.22) 52%,rgba(164,178,255,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 30px -18px rgba(67,195,255,.9)}
 :root[data-theme="light"] #dlg .download-action{border-color:rgba(71,137,176,.3);background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(199,238,255,.84) 52%,rgba(226,233,255,.86));color:#12334a;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(83,143,179,.12),0 10px 24px -16px rgba(50,119,164,.48)}
 :root[data-theme="light"] #dlg .download-action--zip{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(205,235,255,.82) 48%,rgba(229,224,255,.86))}
 :root[data-theme="light"] #dlg .download-action:hover{border-color:rgba(57,128,171,.55);background:linear-gradient(135deg,#fff,rgba(188,231,251,.94) 52%,rgba(216,221,255,.94));box-shadow:inset 0 1px 0 #fff,0 14px 28px -16px rgba(50,119,164,.6)}
-#dlg .download-action.is-disabled{opacity:.38;filter:saturate(.45);pointer-events:none;cursor:not-allowed;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 14%,transparent)}
-#dlg .download-action.is-disabled::before{display:none}
 .download-action-copy{display:grid;gap:3px;min-width:0}
 .download-action-copy strong{font-size:.76rem;line-height:1.3}
 .download-action-copy small{overflow-wrap:anywhere;color:rgba(232,249,255,.78);font:500 .59rem/1.35 "JetBrains Mono",ui-monospace,monospace}
@@ -1063,19 +1044,12 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   <div><div class="download-kicker">Ghost Eye 8.0 · Windows</div><h3 id="downloadDialogTitle" class="mt-3 text-2xl sm:text-3xl font-black tracking-tight">Your setup, <span class="grad">made simple.</span></h3></div>
   <button type="button" onclick="dlg.close()" aria-label="Close download dialog" class="w-10 h-10 grid place-items-center rounded-full chip shrink-0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
  </div>
- <p id="bt" role="status" aria-live="polite" class="mt-2 text-sm leading-relaxed" style="color:var(--t2)">We’ll walk through the three steps before enabling your download.</p>
- <div class="mt-5 flex items-center justify-between gap-3"><span class="mono text-[10px] font-bold tracking-[.13em]" style="color:var(--t2)">PREPARATION</span><span id="downloadProgressLabel" class="mono text-[10px]" style="color:var(--ac2)">0 / 3</span></div>
- <div class="download-progress mt-2" role="progressbar" aria-label="Download preparation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar" style="width:0"></div></div>
- <ol class="mt-4 grid gap-2" id="ds" aria-label="Download preparation steps">
-  <li class="download-step" data-download-step="0"><span class="step-marker"><span class="step-number">01</span><svg class="i step-check" viewBox="0 0 24 24" hidden aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span class="step-copy"><strong>Extract Ghost_Eye-Release.zip</strong><small>Unpack the release archive to a folder you can access.</small></span><span class="step-state">Waiting</span></li>
-  <li class="download-step" data-download-step="1"><span class="step-marker"><span class="step-number">02</span><svg class="i step-check" viewBox="0 0 24 24" hidden aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span class="step-copy"><strong>Run Ghost_Eye-setup.exe and follow setup</strong><small>Review the installer prompts and choose your options.</small></span><span class="step-state">Waiting</span></li>
-  <li class="download-step" data-download-step="2"><span class="step-marker"><span class="step-number">03</span><svg class="i step-check" viewBox="0 0 24 24" hidden aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span class="step-copy"><strong>Request a machine-bound license</strong><small>After installation, request a license for this PC.</small></span><span class="step-state">Waiting</span></li>
- </ol>
+ <p id="bt" role="status" aria-live="polite" class="mt-3 text-sm leading-relaxed" style="color:var(--t2)">Choose the installer for the quickest setup, or download the ZIP package with the installer and README. Both links start immediately.</p>
  <div class="download-actions mt-5 grid grid-cols-2 gap-3">
-  <a id="setupDownload" href="./downloads/Ghost_Eye-setup.exe" download="Ghost_Eye-setup.exe" aria-disabled="true" tabindex="-1" class="btn pri download-action download-action--setup is-disabled"><span class="download-action-copy"><strong>Download setup.exe</strong><small>Ghost_Eye-setup.exe</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
-  <a id="dla" href="./downloads/Ghost_Eye-Release.zip" download="Ghost_Eye-Release.zip" aria-disabled="true" tabindex="-1" class="btn cy download-action download-action--zip is-disabled"><span class="download-action-copy"><strong>Download ZIP</strong><small>Includes installer + README</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
+  <a id="setupDownload" href="./downloads/Ghost_Eye-setup.exe" download="Ghost_Eye-setup.exe" class="btn pri download-action download-action--setup"><span class="download-action-copy"><strong>Download installer</strong><small>Ghost_Eye-setup.exe</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
+  <a id="dla" href="./downloads/Ghost_Eye-Release.zip" download="Ghost_Eye-Release.zip" class="btn cy download-action download-action--zip"><span class="download-action-copy"><strong>Download ZIP</strong><small>Includes installer + README</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
  </div>
- <p class="mt-3 text-[11px] leading-relaxed" style="color:var(--t2)">Downloads unlock when all three steps are complete. No license is included in the release.</p>
+ <p class="mt-3 text-[11px] leading-relaxed" style="color:var(--t2)">A license is not included. After installation, request a machine-bound license for this PC.</p>
 </div></dialog>
 
 <!-- PLAN DETAILS DIALOG -->
@@ -1493,27 +1467,8 @@ $('#th').onclick=flip;
 $('#thMobile').onclick=flip;
 /* ---- copy fingerprint ---- */
 /* ---- download dialog ---- */
-const dlg=$('#dlg'),downloadActions=[$('#setupDownload'),$('#dla')],downloadSteps=$$('#ds [data-download-step]');let downloadTimers=[];
-const clearDownloadTimers=()=>{downloadTimers.forEach(timer=>clearTimeout(timer));downloadTimers=[]};
-const setDownloadActionsEnabled=enabled=>downloadActions.forEach(link=>{if(enabled){link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');link.classList.remove('is-disabled')}else{link.setAttribute('aria-disabled','true');link.setAttribute('tabindex','-1');link.classList.add('is-disabled')}});
-const resetDownloadSteps=()=>downloadSteps.forEach((step,index)=>{step.classList.remove('is-active','is-complete','is-completing');step.querySelector('.step-number').hidden=false;step.querySelector('.step-check').hidden=true;step.querySelector('.step-state').textContent='Waiting';if(index===0){step.classList.add('is-active');step.querySelector('.step-state').textContent='In progress'}});
-const updateDownloadProgress=completed=>{$('#bar').style.width=`${Math.round(completed/downloadSteps.length*100)}%`;$('#dlg [role="progressbar"]').setAttribute('aria-valuenow',String(Math.round(completed/downloadSteps.length*100)));$('#downloadProgressLabel').textContent=`${completed} / ${downloadSteps.length}`};
-downloadActions.forEach(link=>link.addEventListener('click',event=>{if(link.getAttribute('aria-disabled')==='true')event.preventDefault()}));
-$('#dlb').onclick=()=>{
- clearDownloadTimers();setDownloadActionsEnabled(false);resetDownloadSteps();updateDownloadProgress(0);$('#bt').textContent='We’ll walk through the three steps before enabling your download.';dlg.showModal();
- downloadSteps.forEach((step,index)=>downloadTimers.push(setTimeout(()=>{
-  if(!dlg.open)return;
-  step.classList.remove('is-active');step.classList.add('is-complete','is-completing');step.querySelector('.step-number').hidden=true;step.querySelector('.step-check').hidden=false;step.querySelector('.step-state').textContent='Complete';updateDownloadProgress(index+1);
-  if(index<downloadSteps.length-1){const next=downloadSteps[index+1];next.classList.add('is-active');next.querySelector('.step-state').textContent='In progress'}
-  if(index===downloadSteps.length-1){
-   let finished=false;let fallbackTimer;
-   const finish=()=>{if(finished||!dlg.open)return;finished=true;clearTimeout(fallbackTimer);setDownloadActionsEnabled(true);$('#bt').textContent='All set. Choose your download.'};
-   step.addEventListener('animationend',event=>{if(event.target===step&&step.classList.contains('is-completing'))finish()},{once:true});
-   fallbackTimer=setTimeout(finish,700);downloadTimers.push(fallbackTimer);
-  }
- },500+index*850)));
-};
-dlg.addEventListener('close',()=>{clearDownloadTimers();setDownloadActionsEnabled(false);resetDownloadSteps();updateDownloadProgress(0)});
+const dlg=$('#dlg');
+$('#dlb').onclick=()=>dlg.showModal();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 /* ---- contact form (opens the visitor's email app) ---- */
