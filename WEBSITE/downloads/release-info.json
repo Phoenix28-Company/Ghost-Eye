@@ -1,0 +1,22 @@
+﻿{
+    "version":  "8.0",
+    "generatedUtc":  "2026-12-05T03:36:32.7281208Z",
+    "files":  [
+                  {
+                      "name":  "Ghost_Eye-setup.exe",
+                      "bytes":  23779893,
+                      "sizeMB":  "23.78",
+                      "sha256":  "4805B421B76C029CF7262686239EAC46B7C6EC5F4AFCD4FA93FB6EB56AF42A52",
+                      "authenticodeStatus":  "NotSigned",
+                      "signer":  null
+                  },
+                  {
+                      "name":  "Ghost_Eye-Release.zip",
+                      "bytes":  23273998,
+                      "sizeMB":  "23.27",
+                      "sha256":  "977DD57DA8AB4D722B3FAB8F372B214A80C638F305EF264451B7487D37C138AA",
+                      "authenticodeStatus":  "NotApplicable",
+                      "signer":  null
+                  }
+              ]
+}

@@ -1,0 +1,424 @@
+(() => {
+  const root = document.documentElement;
+  const readTheme = () => {
+    try {
+      const theme = localStorage.getItem('ge-theme');
+      return theme === 'light' || theme === 'dark' ? theme : null;
+    } catch (error) {
+      console.warn('Ghost Eye could not read the saved theme.', error);
+      return null;
+    }
+  };
+  const applyTheme = (theme) => {
+    if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = theme === 'light' ? '#eef1f8' : '#04050b';
+    document.querySelectorAll('#th use, #thMobile use').forEach((icon) => {
+      icon.setAttribute('href', theme === 'light' ? '#moon' : '#sun');
+    });
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`);
+      button.innerHTML = theme === 'light'
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>';
+    });
+  };
+  applyTheme(readTheme());
+
+  const accents = [
+    ['Crimson', '#ff2d6f', '#00d4ff', '#a855f7'],
+    ['Aurora', '#14d6a0', '#38bdf8', '#818cf8'],
+    ['Solar', '#ff9f1c', '#ff4d6d', '#c77dff'],
+    ['Ice', '#7dd3fc', '#a5b4fc', '#f0abfc']
+  ];
+  const accentPicker = document.querySelector('#sw');
+  if (accentPicker) {
+    const setAccent = (index, announce) => {
+      const accent = accents[index];
+      ['--ac', '--ac2', '--ac3'].forEach((property, colorIndex) => {
+        if (index === 0) root.style.removeProperty(property);
+        else root.style.setProperty(property, accent[colorIndex + 1]);
+      });
+      accentPicker.querySelectorAll('button').forEach((button, buttonIndex) => {
+        button.setAttribute('aria-pressed', String(buttonIndex === index));
+      });
+      try {
+        localStorage.setItem('ge-acc', String(index));
+      } catch (error) {
+        console.warn('Ghost Eye could not save the selected accent.', error);
+      }
+      if (announce) root.dispatchEvent(new CustomEvent('ghost-eye-accent-change', { detail: { name: accent[0] } }));
+    };
+    accentPicker.replaceChildren(...accents.map(([name, first, second]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'footer-accent-swatch';
+      button.setAttribute('aria-label', `${name} accent`);
+      button.title = `${name} accent`;
+      button.style.setProperty('--swatch-a', first);
+      button.style.setProperty('--swatch-b', second);
+      return button;
+    }));
+    accentPicker.addEventListener('click', (event) => {
+      const button = event.target.closest('.footer-accent-swatch');
+      if (!button || !accentPicker.contains(button)) return;
+      setAccent(Array.from(accentPicker.children).indexOf(button), true);
+    });
+    let savedAccent = 0;
+    try {
+      const storedAccent = Number.parseInt(localStorage.getItem('ge-acc') || '0', 10);
+      if (Number.isInteger(storedAccent) && storedAccent >= 0 && storedAccent < accents.length) {
+        savedAccent = storedAccent;
+      }
+    } catch (error) {
+      console.warn('Ghost Eye could not read the saved accent.', error);
+    }
+    setAccent(savedAccent);
+  }
+
+  const pageHeader = document.querySelector('.topbar');
+  if (pageHeader && !document.querySelector('#main-content')) {
+    const icon = (path, extraClass = '') => `<svg class="i ${extraClass}" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+    const icons = {
+      eye: '<image href="../icons/favicon-32x32.png" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>',
+      sparkle: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+      wrench: '<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-3 3-2.5-.5-.5-2.5z"/>',
+      folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',
+      key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
+      download: '<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+    };
+    const makeLink = (nav, id, label, path, classes = 'nv') => {
+      const link = document.createElement('a');
+      link.className = classes;
+      link.href = `../index.html#${id}`;
+      link.dataset.s = id;
+      link.innerHTML = `${path ? icon(path, id === 'workspace' ? '!w-4 !h-4' : 'md:hidden') : ''}<span>${label}</span>`;
+      nav.append(link);
+      return link;
+    };
+
+    pageHeader.className = 'mobile-header';
+    pageHeader.innerHTML = `
+      <a href="../index.html#home" class="mobile-brand"><img src="../icons/favicon-32x32.png" alt="" width="32" height="32"><span class="vector-wordmark">Ghost Eye</span></a>
+      <button id="thMobile" class="mobile-theme" data-theme-toggle type="button" aria-label="Toggle theme"></button>`;
+
+    const desktopNav = document.createElement('nav');
+    desktopNav.className = 'site-nav g fixed';
+    desktopNav.dataset.liquid = '';
+    desktopNav.setAttribute('aria-label', 'Main');
+    desktopNav.innerHTML = '<span class="nav-liquid" aria-hidden="true"></span>';
+    desktopNav.insertAdjacentHTML('beforeend', `
+      <a href="../index.html#home" class="nav-brand"><img src="../icons/favicon-32x32.png" alt="" width="28" height="28"><span class="vector-wordmark">Ghost Eye</span></a>`);
+    makeLink(desktopNav, 'home', 'Home', icons.eye);
+    makeLink(desktopNav, 'features', 'Features', icons.sparkle);
+    makeLink(desktopNav, 'tools', 'Tools', icons.wrench);
+    makeLink(desktopNav, 'workspace', 'Workspace', icons.folder);
+    makeLink(desktopNav, 'plans', 'Plans', icons.key);
+    makeLink(desktopNav, 'faq', 'FAQ', '');
+    makeLink(desktopNav, 'developer', 'Developer', '');
+
+    const searchButton = document.createElement('button');
+    searchButton.id = 'kb';
+    searchButton.className = 'nav-search';
+    searchButton.type = 'button';
+    searchButton.setAttribute('aria-label', 'Open command palette');
+    searchButton.innerHTML = `${icon(icons.search, '!w-4 !h-4')}<span>Search</span><kbd>Ctrl K</kbd>`;
+    desktopNav.append(searchButton);
+
+    const downloadLink = document.createElement('a');
+    downloadLink.className = 'nav-download btn pri';
+    downloadLink.href = '../index.html#download';
+    downloadLink.innerHTML = `${icon(icons.download)}<span>Get</span>`;
+    desktopNav.append(downloadLink);
+
+    const desktopTheme = document.createElement('button');
+    desktopTheme.id = 'th';
+    desktopTheme.className = 'desktop-theme';
+    desktopTheme.dataset.themeToggle = '';
+    desktopTheme.type = 'button';
+    desktopTheme.setAttribute('aria-label', 'Toggle theme');
+    desktopNav.append(desktopTheme);
+    pageHeader.before(desktopNav);
+
+    const mobileDock = document.createElement('nav');
+    mobileDock.className = 'mobile-dock';
+    mobileDock.dataset.liquid = '';
+    mobileDock.setAttribute('aria-label', 'Mobile navigation');
+    mobileDock.innerHTML = '<span class="nav-liquid" aria-hidden="true"></span>';
+    const dockHome = makeLink(mobileDock, 'home', 'Home', '');
+    dockHome.className = 'dock-link';
+    dockHome.insertAdjacentHTML('afterbegin', '<img class="dock-home-icon" src="../icons/favicon-32x32.png" width="20" height="20" alt="" aria-hidden="true">');
+    [
+      ['features', 'Features', icons.sparkle],
+      ['tools', 'Tools', icons.wrench],
+      ['plans', 'Plans', icons.key],
+      ['download', 'Get', icons.download]
+    ].forEach(([id, label, path]) => {
+      const link = makeLink(mobileDock, id, label, path);
+      link.className = 'dock-link';
+      link.querySelector('svg').classList.remove('md:hidden');
+    });
+    document.body.append(mobileDock);
+
+    const commandItems = [
+      ['Home', 'home'], ['Features', 'features'], ['Tools', 'tools'],
+      ['Workspace', 'workspace'], ['Plans', 'plans'], ['FAQ', 'faq'],
+      ['Developer', 'developer'], ['Download Ghost Eye', 'download']
+    ];
+    const commandDialog = document.createElement('dialog');
+    commandDialog.className = 'page-command-dialog';
+    commandDialog.innerHTML = `
+      <div class="page-command-surface g">
+        <label for="page-command-input">Search Ghost Eye</label>
+        <input id="page-command-input" type="search" autocomplete="off" placeholder="Search pages and sections">
+        <div class="page-command-results" role="listbox"></div>
+      </div>`;
+    document.body.append(commandDialog);
+    const commandInput = commandDialog.querySelector('#page-command-input');
+    const commandResults = commandDialog.querySelector('.page-command-results');
+    const renderCommandResults = () => {
+      const query = commandInput.value.trim().toLowerCase();
+      const matches = commandItems.filter(([label]) => label.toLowerCase().includes(query));
+      commandResults.replaceChildren(...matches.map(([label, id]) => {
+        const result = document.createElement('a');
+        result.href = `../index.html#${id}`;
+        result.setAttribute('role', 'option');
+        result.textContent = label;
+        return result;
+      }));
+    };
+    const openCommandPalette = () => {
+      renderCommandResults();
+      if (!commandDialog.open) commandDialog.showModal();
+      commandInput.focus();
+    };
+    searchButton.addEventListener('click', openCommandPalette);
+    commandInput.addEventListener('input', renderCommandResults);
+    commandDialog.addEventListener('click', (event) => {
+      if (event.target === commandDialog) commandDialog.close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openCommandPalette();
+      }
+    });
+
+    const hoverTargets = new WeakMap();
+    const clickTargets = new WeakMap();
+    const positionLiquid = (nav, target) => {
+      const indicator = nav.querySelector('.nav-liquid');
+      if (!target) {
+        indicator.classList.remove('is-visible');
+        return;
+      }
+      const navRect = nav.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      nav.style.setProperty('--liquid-x', `${targetRect.left - navRect.left}px`);
+      nav.style.setProperty('--liquid-y', `${targetRect.top - navRect.top}px`);
+      nav.style.setProperty('--liquid-w', `${targetRect.width}px`);
+      nav.style.setProperty('--liquid-h', `${targetRect.height}px`);
+      indicator.classList.add('is-visible');
+    };
+    const syncLiquids = () => document.querySelectorAll('nav[data-liquid]').forEach((nav) => {
+      positionLiquid(nav, hoverTargets.get(nav) || clickTargets.get(nav));
+    });
+    document.querySelectorAll('nav[data-liquid]').forEach((nav) => {
+      nav.querySelectorAll('[data-s]').forEach((link) => {
+        link.addEventListener('pointerenter', () => {
+          hoverTargets.set(nav, link);
+          syncLiquids();
+        });
+        link.addEventListener('click', () => {
+          clickTargets.set(nav, link);
+          syncLiquids();
+        });
+      });
+      nav.addEventListener('pointerleave', () => {
+        hoverTargets.delete(nav);
+        syncLiquids();
+      });
+    });
+    addEventListener('resize', syncLiquids, { passive: true });
+    addEventListener('scroll', syncLiquids, { passive: true });
+    applyTheme(readTheme());
+  }
+
+  const currentUrl = new URL(location.href);
+  currentUrl.hash = '';
+  currentUrl.search = '';
+  if (/\/index\.html$/i.test(currentUrl.pathname)) {
+    currentUrl.pathname = currentUrl.pathname.replace(/index\.html$/i, '');
+  }
+  document.querySelectorAll('link[rel="canonical"],meta[property="og:url"]').forEach((element) => {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      if (element.tagName === 'LINK') element.href = currentUrl.href;
+      else element.content = currentUrl.href;
+    }
+  });
+  const schema = document.querySelector('#softwareSchema');
+  if (schema && (location.protocol === 'http:' || location.protocol === 'https:')) {
+    try {
+      const data = JSON.parse(schema.textContent);
+      data.url = currentUrl.href;
+      schema.textContent = JSON.stringify(data);
+    } catch (error) {
+      console.error('Ghost Eye software structured data could not be updated.', error);
+    }
+  }
+
+  const setSavedTheme = (theme) => {
+    applyTheme(theme);
+    try {
+      localStorage.setItem('ge-theme', theme);
+    } catch (error) {
+      console.warn('Ghost Eye could not save the selected theme.', error);
+    }
+  };
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-theme-toggle]');
+    if (button) {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      setSavedTheme(next);
+      button.setAttribute('aria-label', `Switch to ${next === 'light' ? 'dark' : 'light'} mode`);
+      button.setAttribute('aria-pressed', String(next === 'light'));
+    }
+  });
+  addEventListener('storage', (event) => {
+    if (event.key === 'ge-theme') applyTheme(event.newValue);
+  });
+
+  const dismissNotice = (notice) => {
+    if (!notice.classList.contains('install-notice')) {
+      notice.remove();
+      return;
+    }
+    if (!notice.isConnected || notice.classList.contains('is-shattering')) return;
+    notice.classList.add('is-shattering');
+    setTimeout(() => notice.remove(), 660);
+  };
+
+  const addNotice = (message, actionLabel, action, dismissible, noticeClass) => {
+    let region = document.querySelector('.site-notices');
+    if (!region) {
+      region = document.createElement('div');
+      region.className = 'site-notices';
+      region.setAttribute('aria-live', 'polite');
+      region.setAttribute('aria-relevant', 'additions');
+      document.body.append(region);
+    }
+    const notice = document.createElement('div');
+    notice.className = 'site-notice';
+    if (noticeClass) notice.classList.add(noticeClass);
+    const text = document.createElement('p');
+    text.textContent = message;
+    notice.append(text);
+    if (actionLabel && action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = actionLabel;
+      button.addEventListener('click', async () => {
+        try {
+          await action();
+          dismissNotice(notice);
+        } catch (error) {
+          console.error('Ghost Eye could not complete the requested install or update action.', error);
+          text.textContent = 'The action did not complete. Please try again or reload the page manually.';
+        }
+      });
+      notice.append(button);
+    }
+    if (dismissible) {
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'dismiss';
+      close.setAttribute('aria-label', 'Dismiss');
+      close.textContent = '×';
+      close.addEventListener('click', () => {
+        if (noticeClass === 'install-notice') {
+          try {
+            localStorage.setItem('ge-install-dismissed', '1');
+          } catch (error) {
+            console.warn('Ghost Eye could not save install-prompt preferences.', error);
+          }
+        }
+        dismissNotice(notice);
+      });
+      notice.append(close);
+    }
+    if (noticeClass === 'install-notice') {
+      for (let index = 1; index <= 8; index += 1) {
+        const shard = document.createElement('span');
+        shard.className = 'install-shard';
+        shard.dataset.shard = String(index);
+        shard.setAttribute('aria-hidden', 'true');
+        notice.append(shard);
+      }
+    }
+    region.append(notice);
+    return notice;
+  };
+
+  const showInstallNotice = (promptEvent) => {
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem('ge-install-dismissed') === '1';
+    } catch (error) {
+      console.warn('Ghost Eye could not read install-prompt preferences.', error);
+    }
+    if (dismissed || matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+    const notice = addNotice('Install Ghost Eye for quick access and offline guidance.', 'Install', async () => {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice.outcome === 'dismissed') {
+        try {
+          localStorage.setItem('ge-install-dismissed', '1');
+        } catch (error) {
+          console.warn('Ghost Eye could not save install-prompt preferences.', error);
+        }
+      }
+    }, true, 'install-notice');
+    setTimeout(() => dismissNotice(notice), 5000);
+  };
+  addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    showInstallNotice(event);
+  });
+  addEventListener('appinstalled', () => {
+    document.querySelectorAll('.install-notice').forEach(dismissNotice);
+  });
+
+  const nestedPage = location.pathname.split('/').some((part) => part.toLowerCase() === 'pages');
+  const appRoot = new URL(nestedPage ? '../' : './', location.href);
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register(new URL('service-worker.js', appRoot), { scope: appRoot.pathname }).then((registration) => {
+      const offerUpdate = (worker) => {
+        if (!worker || !navigator.serviceWorker.controller) return;
+        addNotice('A Ghost Eye site update is ready.', 'Reload', () => {
+          worker.postMessage({ type: 'SKIP_WAITING' });
+          return new Promise((resolve) => {
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              location.reload();
+              resolve();
+            }, { once: true });
+          });
+        }, false);
+      };
+      if (registration.waiting) offerUpdate(registration.waiting);
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && registration.waiting) offerUpdate(registration.waiting);
+        });
+      });
+      registration.update().catch((error) => console.warn('Ghost Eye could not check for site updates.', error));
+    }).catch((error) => console.error('Ghost Eye offline support could not be registered.', error));
+  }
+
+  document.querySelectorAll('[data-year]').forEach((element) => { element.textContent = String(new Date().getFullYear()); });
+  addEventListener('offline', () => addNotice('You are offline. Cached guidance pages remain available.', null, null, true, 'offline-notice'));
+  addEventListener('online', () => document.querySelectorAll('.offline-notice').forEach((notice) => notice.remove()));
+})();

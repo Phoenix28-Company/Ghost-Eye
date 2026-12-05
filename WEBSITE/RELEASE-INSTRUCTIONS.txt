@@ -1,0 +1,23 @@
+Ghost Eye website release checklist
+
+1. Copy the final Ghost_Eye-setup.exe to ..\RELEASE\Ghost_Eye-setup.exe.
+2. Replace downloads\Ghost_Eye-Release.zip with the final release archive.
+3. From the WEBSITE directory, run:
+
+   .\Update-ReleaseMetadata.ps1
+
+   The script copies the setup into downloads, then calculates exact byte sizes,
+   decimal MB display sizes, SHA-256 hashes, and the installer Authenticode status in
+   downloads\release-info.json. The home page reads this file automatically.
+   Do not publish if the script reports an error.
+
+4. If the release is signed, verify the expected publisher and valid signature
+   before publishing. The current checked setup is unsigned.
+5. Once the public domain is selected, generate SEO URLs and the sitemap with:
+
+   .\Generate-Sitemap.ps1 -SiteUrl https://your-public-domain/
+
+   This updates sitemap.xml and robots.txt with the absolute production URLs.
+   Do not publish the placeholder sitemap before running this step.
+6. GitHub Pages serves the root 404.html automatically. Other static hosts can
+   be configured to use Pages\404.html. Keep the information pages in Pages.

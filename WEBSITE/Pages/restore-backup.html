@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Create and verify a Windows restore point and separate file backup before Ghost Eye cleanup, repair, driver, registry, or other privileged actions.">
+<meta name="theme-color" content="#05060d"><link rel="canonical" href="https://phoenix28-company.github.io/Ghost-eye/Pages/restore-backup.html"><meta property="og:url" content="https://phoenix28-company.github.io/Ghost-eye/Pages/restore-backup.html"><meta property="og:locale" content="en_US"><meta property="og:title" content="Restore Point & Backup Instructions | Ghost Eye"><meta name="twitter:title" content="Restore Point & Backup Instructions | Ghost Eye">
+<link rel="icon" href="../favicon.ico"><link rel="manifest" href="../manifest.json"><link rel="stylesheet" href="./pages.css">
+<script>try{const t=localStorage.getItem('ge-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script><script src="../site.js" defer></script>
+<title>Restore Point &amp; Backup Instructions | Ghost Eye</title>
+</head>
+<body><div class="page-bg"></div>
+<header class="topbar shell"><a class="brand" href="../index.html"><img src="../icons/favicon-32x32.png" alt="">Ghost Eye <span class="muted">· Phoenix28</span></a><nav class="toplinks" aria-label="Main navigation"><a href="../index.html">Home</a><a href="./what-changes.html">Action guide</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">Light / dark</button></nav></header>
+<main class="shell page-layout">
+<section class="hero"><div class="eyebrow">Recovery preparation</div><h1>Create a restore point <span class="gradient">first</span></h1><p class="lede">A Windows restore point can help reverse some system changes. A separate verified backup protects personal files. Use both before risky maintenance.</p></section>
+<div class="content">
+<section class="panel alert"><h2>Before a privileged operation</h2><ol><li>Save work and connect the PC to reliable power.</li><li>Copy important files to a separate drive or trusted backup service. Do not keep the only backup on the drive being cleaned.</li><li>Create a Windows restore point and verify that Windows confirms success.</li><li>For files you cannot replace, open or test the backup before proceeding.</li></ol></section>
+<section class="panel"><h2>Create a restore point in Windows</h2><ol><li>Open Start and search for <strong>Create a restore point</strong>.</li><li>In System Protection, select the Windows system drive and choose <strong>Configure</strong>. If protection is off, enable it and allocate disk space, if permitted by your administrator.</li><li>Select <strong>Create</strong>, enter a recognizable description such as <code>Before Ghost Eye maintenance</code>, and confirm.</li><li>Wait for Windows to report that the restore point was created. If protection is unavailable or creation fails, do not assume Ghost Eye's snapshot will succeed; use a different rollback plan or postpone the operation.</li></ol><p>To roll back, open System Protection and select <strong>System Restore</strong>, or use Windows Recovery Environment if Windows will not start. Review the list of affected programs before confirming a restore.</p></section>
+<section class="panel"><h2>Create and check a file backup</h2><ul><li>Use Ghost Eye's Safe Backup to create a ZIP of Desktop, Documents, Pictures, and Downloads, or use Windows Backup / another trusted backup tool.</li><li>Save a second copy away from the system drive when possible. A ZIP archive on the same drive is not protection against drive failure.</li><li>Use the Technician Tool Box backup verification option where available, and independently open the archive and confirm important files are present.</li><li>Driver exports are stored separately and may only be useful for compatible hardware/Windows builds. Keep installer/license files in a secure place; the license is machine-bound.</li></ul></section>
+<section class="panel alert"><h2>What rollback cannot promise</h2><p>System Restore is not a personal-file backup. It may not restore deleted documents, the Recycle Bin, browser passwords/history/extensions, clipboard contents, or all service/event-log changes. A full restore is not guaranteed. Some operation effects may need to be manually reversed, and a restore can remove recently installed apps or drivers.</p><p>For exact action effects, read <a href="./what-changes.html">What will this change?</a>. If an operation causes a problem, stop further cleanup, preserve logs/backups, and use Windows recovery or qualified support.</p></section>
+<section class="panel"><h2>After maintenance</h2><p>Restart only when you can safely do so. Check network access, Windows Security/firewall status, essential apps, and device drivers. Keep the backup until the system has worked normally for a while and your important files are confirmed intact.</p><a href="./installation.html">Need to uninstall or roll back the app itself? See installation &amp; rollback →</a></section>
+</div></main>
+<footer class="site-footer">
+ <div class="site-footer-surface">
+  <div class="site-footer-main">
+   <section aria-label="About Ghost Eye">
+    <a class="site-footer-brand" href="../index.html#home"><img src="../icons/favicon-32x32.png" alt=""><span class="vector-wordmark">Ghost Eye</span><span class="muted">· Phoenix28</span></a>
+    <p class="site-footer-description">A local-first Windows toolkit for maintenance, diagnostics, security and student productivity.</p>
+    <a class="site-footer-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>phoenix28.tech@gmail.com</span></a>
+    <div class="site-footer-cta">
+     <span class="tag">Windows 10 &amp; 11 · 64-bit</span>
+     <p>17 modules for everyday PC care, with offline licensing and a bundled runtime.</p>
+     <div class="site-footer-actions"><a class="site-footer-button primary" href="../index.html#download">Download Ghost Eye</a><a class="site-footer-button" href="../index.html#contact">Get support</a></div>
+    </div>
+   </section>
+   <div class="site-footer-links">
+    <nav aria-label="Explore Ghost Eye"><h2 class="site-footer-heading">Explore</h2><div class="site-footer-list"><a class="site-footer-link" href="../index.html#features">Features</a><a class="site-footer-link" href="../index.html#screenshots">Screenshots</a><a class="site-footer-link" href="../index.html#tools">All modules</a><a class="site-footer-link" href="../index.html#workspace">Workspace</a></div></nav>
+    <nav aria-label="Footer downloads and licensing"><h2 class="site-footer-heading">Get started</h2><div class="site-footer-list"><a class="site-footer-link" href="../index.html#download">Download</a><a class="site-footer-link" href="../index.html#plans">License plans</a><a class="site-footer-link" href="../index.html#license">How licensing works</a><a class="site-footer-link" href="./installation.html">Installation &amp; rollback</a></div></nav>
+    <nav aria-label="Footer guides"><h2 class="site-footer-heading">Guides</h2><div class="site-footer-list"><a class="site-footer-link" href="./what-changes.html">Maintenance changes</a><a class="site-footer-link" href="./restore-backup.html">Restore &amp; backup</a><a class="site-footer-link" href="./download-verification.html">Download verification</a></div></nav>
+    <nav aria-label="Footer support"><h2 class="site-footer-heading">Support</h2><div class="site-footer-list"><a class="site-footer-link" href="../index.html#faq">FAQ</a><a class="site-footer-link" href="../index.html#roadmap">Roadmap</a><a class="site-footer-link" href="../index.html#contact">Contact support</a><a class="site-footer-link" href="../index.html#developer">About the developer</a></div></nav>
+    <nav aria-label="Footer policies"><h2 class="site-footer-heading">Policies</h2><div class="site-footer-list"><a class="site-footer-link" href="./privacy.html">Privacy policy</a><a class="site-footer-link" href="./license.html">License &amp; refunds</a><a class="site-footer-link" href="./security.html">Security &amp; disclosure</a><a class="site-footer-link" href="./disclaimer.html">Safety disclaimer</a></div></nav>
+   </div>
+  </div>
+  <div class="site-footer-bottom"><div class="site-footer-meta"><span>© <span data-year>2026</span> Phoenix28</span><span aria-hidden="true">·</span><span><span class="vector-wordmark">Ghost Eye</span> 8.0</span><span class="site-footer-trademark">· Windows is a trademark of Microsoft</span><a class="site-footer-link" href="../index.html#home">Back to top ↑</a></div><div class="site-footer-accent" role="group" aria-label="Choose accent color"><span>Accent</span><div id="sw" class="footer-accent-swatches"></div></div></div>
+ </div>
+</footer>
+</body></html>
