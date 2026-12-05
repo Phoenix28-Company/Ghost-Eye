@@ -600,6 +600,84 @@
       line-height: 1.6;
     }
 
+    .route-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: -0.75rem 0 1.25rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid #fb718544;
+      border-radius: 999px;
+      background: #fb718511;
+      color: var(--tx-mid);
+      font: 700 0.64rem/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.12em;
+    }
+
+    .route-status__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rd);
+      box-shadow: 0 0 12px #fb718599;
+    }
+
+    .route-status__code { color: var(--rd); }
+
+    .guide-intro {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .guide-intro__icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #22d3ee44;
+      border-radius: 12px;
+      background: var(--cy-soft);
+      color: var(--cy);
+    }
+
+    .guide-intro__icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .guide-intro__label,
+    .guide-intro__title { display: block; }
+
+    .guide-intro__label {
+      margin-bottom: 0.2rem;
+      color: var(--cy);
+      font: 700 0.62rem/1.2 var(--font-mono);
+      letter-spacing: 0.14em;
+    }
+
+    .guide-intro__title {
+      color: var(--tx-hi);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 1024px) {
+      .mark { width: clamp(260px, 34vw, 360px); margin-bottom: 1rem; }
+      .route-status { margin: -0.35rem 0 0.75rem; }
+      .grid { gap: 0.7rem; }
+      .card { padding: 1rem; row-gap: 0.35rem; }
+    }
+
     /* ============================================================
        FOOTER STRIP
        ============================================================ */
@@ -702,6 +780,14 @@
     ::selection { background: #818cf855; color: var(--tx-hi); }
     html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
     ::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: ghost-page-exit 150ms ease-in both; }
+    ::view-transition-new(root) { animation: ghost-page-enter 220ms cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes ghost-page-exit { to { opacity: 0; transform: translateY(-4px); } }
+    @keyframes ghost-page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -767,6 +853,12 @@
           <path class="stroke draw draw--3" pathLength="1" d="M74 8 8 100H108"/>
         </g>
       </svg>
+
+      <div class="route-status" aria-hidden="true">
+        <span class="route-status__dot"></span>
+        <span class="route-status__code">404</span>
+        <span>ROUTE NOT FOUND</span>
+      </div>
 
       <h1 class="heading reveal" id="err-heading">This page isn&rsquo;t here</h1>
 
@@ -843,6 +935,12 @@
 
     <!-- ===== SUPPORT CARDS ===== -->
     <section class="grid reveal reveal--4" id="cards" aria-label="Support guides">
+      <div class="guide-intro">
+        <span class="guide-intro__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z"/><path d="M12 9v4m0 3h.01"/></svg>
+        </span>
+        <span><span class="guide-intro__label">RECOVERY ROUTES</span><span class="guide-intro__title">Helpful places to go next</span></span>
+      </div>
 
       <a class="card card--cyan" data-page="what-changes" href="./what-changes/">
         <div class="card__icon" aria-hidden="true">

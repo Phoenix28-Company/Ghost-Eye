@@ -26,6 +26,67 @@
   };
   applyTheme(readTheme());
 
+  const guidePage = document.querySelector('main.page-layout');
+  if (guidePage) {
+    const iconPaths = {
+      alert: '<path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z"/><path d="M12 9v4m0 3h.01"/>',
+      document: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
+      download: '<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+      key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3m-6 0 3 3"/>',
+      lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+      monitor: '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+      restore: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/>',
+      shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+      settings: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>'
+    };
+    const pageIcons = {
+      privacy: 'lock',
+      license: 'key',
+      security: 'shield',
+      disclaimer: 'alert',
+      installation: 'monitor',
+      'download-verification': 'download',
+      'restore-backup': 'restore',
+      'what-changes': 'settings'
+    };
+    const createGuideIcon = (name, className) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.classList.add(className);
+      svg.innerHTML = iconPaths[name] || iconPaths.document;
+      return svg;
+    };
+    const pageSlug = location.pathname.split('/').filter(Boolean).pop() || '';
+    const hero = guidePage.querySelector('.hero');
+    const heroIcon = pageIcons[pageSlug];
+    if (hero && heroIcon) {
+      const badge = document.createElement('span');
+      badge.className = 'page-hero-icon';
+      badge.append(createGuideIcon(heroIcon, 'page-icon-svg'));
+      hero.insertBefore(badge, hero.firstElementChild);
+    }
+
+    const chooseSectionIcon = (title) => {
+      const text = title.toLowerCase();
+      if (/restore|rollback|backup|recovery/.test(text)) return 'restore';
+      if (/license|refund|purchase|terms/.test(text)) return 'key';
+      if (/privacy|website|retention|personal data/.test(text)) return 'lock';
+      if (/safety|security|disclosure|boundary|authenticode|antivirus|warning/.test(text)) return 'shield';
+      if (/download|source|signature|file/.test(text)) return 'download';
+      if (/install|requirement|runtime|permission|uninstall/.test(text)) return 'monitor';
+      if (/cleanup|network|firewall|registry|maintenance|memory|action|system/.test(text)) return 'settings';
+      if (/guarantee|promise|responsibility/.test(text)) return 'alert';
+      return 'document';
+    };
+    guidePage.querySelectorAll('.panel h2').forEach((heading) => {
+      const icon = createGuideIcon(chooseSectionIcon(heading.textContent || ''), 'page-section-icon');
+      icon.classList.add('page-icon-svg');
+      heading.prepend(icon);
+      heading.classList.add('has-page-icon');
+    });
+  }
+
   const accents = [
     ['Crimson', '#ff2d6f', '#00d4ff', '#a855f7'],
     ['Aurora', '#14d6a0', '#38bdf8', '#818cf8'],

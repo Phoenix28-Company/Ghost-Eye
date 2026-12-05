@@ -2,11 +2,19 @@
   <img src="WEBSITE/icons/roster-icon-512.png" alt="Ghost Eye logo" width="128">
   <h1>Ghost Eye</h1>
   <p><strong>A practical Windows toolkit for maintenance, diagnostics, backups, and student productivity.</strong></p>
-  <p>
-    <a href="https://phoenix28-company.github.io/Ghost-Eye/">Visit the website</a> ·
-    <a href="https://phoenix28-company.github.io/Ghost-Eye/#tools">Features</a> ·
-    <a href="https://phoenix28-company.github.io/Ghost-Eye/#download">Downloads</a> ·
-    <a href="https://phoenix28-company.github.io/Ghost-Eye/#faq">FAQ</a>
+  <p align="center">
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/">
+      <img src="https://img.shields.io/badge/Website-Explore-0f172a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore the Ghost Eye website">
+    </a>
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/#tools">
+      <img src="https://img.shields.io/badge/Features-Explore-7c3aed?style=for-the-badge" alt="Explore Ghost Eye features">
+    </a>
+    <a href="#download">
+      <img src="https://img.shields.io/badge/Downloads-Get%20Ghost%20Eye-0891b2?style=for-the-badge&logo=windows&logoColor=white" alt="Jump to Ghost Eye downloads">
+    </a>
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/#faq">
+      <img src="https://img.shields.io/badge/FAQ-Read-475569?style=for-the-badge" alt="Read the Ghost Eye FAQ">
+    </a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Version-8.0-7c3aed" alt="Version 8.0">
@@ -36,10 +44,19 @@ Ghost Eye 8.0 includes **17 modules**, **20 primary menu actions**, **31 advance
 
 <p align="center">
   <a href="WEBSITE/downloads/Ghost_Eye-setup.exe">
-    <img src="https://img.shields.io/badge/Windows%20Setup-Download-2563eb?style=for-the-badge&logo=windows&logoColor=white" alt="Download the Windows installer">
+    <img src="https://img.shields.io/badge/Windows%20Installer-Download-0891b2?style=for-the-badge&logo=windows&logoColor=white" alt="Download the Windows installer">
   </a>
   <a href="WEBSITE/downloads/Ghost_Eye-Release.zip">
     <img src="https://img.shields.io/badge/Release%20ZIP-Download-7c3aed?style=for-the-badge" alt="Download the release ZIP">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://phoenix28-company.github.io/Ghost-Eye/download-verification/">
+    <img src="https://img.shields.io/badge/Verify%20Download-SHA--256-334155?style=for-the-badge" alt="Read the download verification guide">
+  </a>
+  <a href="https://phoenix28-company.github.io/Ghost-Eye/installation/">
+    <img src="https://img.shields.io/badge/Installation-Guide-334155?style=for-the-badge" alt="Read the installation guide">
   </a>
 </p>
 
