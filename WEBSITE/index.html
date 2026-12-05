@@ -144,6 +144,13 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opa
 #dlg>.download-modal>*{position:relative;z-index:1}
 .download-kicker{display:flex;align-items:center;gap:8px;color:var(--ac2);font:700 .65rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 .download-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px color-mix(in srgb,var(--ok) 75%,transparent)}
+.download-progress{height:7px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--tx) 10%,transparent)}
+.download-progress>div{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac2),var(--ac3),var(--ac));box-shadow:0 0 14px color-mix(in srgb,var(--ac2) 55%,transparent);transition:width .12s linear}
+.download-progress.is-indeterminate>div{width:36%;animation:download-progress-sweep 1s ease-in-out infinite alternate}
+.download-cancel{flex:none;padding:.25rem .4rem;border:0;background:transparent;color:var(--t2);font:inherit;font-size:.7rem;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.download-cancel:hover{color:var(--tx)}
+.download-action.is-busy{opacity:.45;filter:saturate(.5);pointer-events:none;cursor:progress}
+@keyframes download-progress-sweep{from{transform:translateX(-20%)}to{transform:translateX(210%)}}
 #dlg .download-action{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:66px;padding:10px 12px 10px 18px;border:1px solid rgba(202,245,255,.34);border-radius:999px;background:linear-gradient(135deg,rgba(190,239,255,.2),rgba(99,203,255,.14) 52%,rgba(164,178,255,.16));color:#effbff;-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 28px -18px rgba(67,195,255,.72);text-align:left;transition:opacity .25s,filter .25s,transform .25s,border-color .25s,background .25s,box-shadow .25s}
 #dlg .download-action--zip{background:linear-gradient(135deg,rgba(201,239,255,.17),rgba(120,194,255,.13) 50%,rgba(192,190,255,.19))}
 #dlg .download-action:hover{transform:translateY(-2px);border-color:rgba(222,249,255,.72);background:linear-gradient(135deg,rgba(206,244,255,.3),rgba(99,203,255,.22) 52%,rgba(164,178,255,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 30px -18px rgba(67,195,255,.9)}
@@ -1044,7 +1051,10 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   <div><div class="download-kicker">Ghost Eye 8.0 · Windows</div><h3 id="downloadDialogTitle" class="mt-3 text-2xl sm:text-3xl font-black tracking-tight">Your setup, <span class="grad">made simple.</span></h3></div>
   <button type="button" onclick="dlg.close()" aria-label="Close download dialog" class="w-10 h-10 grid place-items-center rounded-full chip shrink-0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
  </div>
- <p id="bt" role="status" aria-live="polite" class="mt-3 text-sm leading-relaxed" style="color:var(--t2)">Choose the installer for the quickest setup, or download the ZIP package with the installer and README. Both links start immediately.</p>
+ <p id="bt" role="status" aria-live="polite" class="mt-3 text-sm leading-relaxed" style="color:var(--t2)">Choose a file to see transfer progress. When it finishes, select Save to hand it to your browser.</p>
+ <div class="mt-5 flex items-center justify-between gap-3"><span class="mono text-[10px] font-bold tracking-[.13em]" style="color:var(--t2)">TRANSFER PROGRESS</span><span id="downloadProgressLabel" class="mono text-[10px]" style="color:var(--ac2)">Ready</span></div>
+ <div id="downloadProgress" class="download-progress mt-2" role="progressbar" aria-label="Download transfer progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="downloadProgressBar"></div></div>
+ <div class="mt-2 flex items-start justify-between gap-3"><span class="text-[11px] leading-relaxed" style="color:var(--t2)">Your browser may continue scanning after the transfer; the page cannot report or skip that check.</span><button id="cancelDownload" type="button" class="download-cancel" hidden>Cancel</button></div>
  <div class="download-actions mt-5 grid grid-cols-2 gap-3">
   <a id="setupDownload" href="./downloads/Ghost_Eye-setup.exe" download="Ghost_Eye-setup.exe" class="btn pri download-action download-action--setup"><span class="download-action-copy"><strong>Download installer</strong><small>Ghost_Eye-setup.exe</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
   <a id="dla" href="./downloads/Ghost_Eye-Release.zip" download="Ghost_Eye-Release.zip" class="btn cy download-action download-action--zip"><span class="download-action-copy"><strong>Download ZIP</strong><small>Includes installer + README</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
@@ -1467,9 +1477,84 @@ $('#th').onclick=flip;
 $('#thMobile').onclick=flip;
 /* ---- copy fingerprint ---- */
 /* ---- download dialog ---- */
-const dlg=$('#dlg');
+const dlg=$('#dlg'),downloadActions=[$('#setupDownload'),$('#dla')],downloadProgress=$('#downloadProgress'),downloadProgressBar=$('#downloadProgressBar'),downloadProgressLabel=$('#downloadProgressLabel'),downloadStatus=$('#bt'),cancelDownload=$('#cancelDownload');
+const downloadStates=new Map(downloadActions.map(link=>[link,{source:link.getAttribute('href'),filename:link.download,label:link.querySelector('strong').textContent,detail:link.querySelector('small').textContent,objectUrl:null,ready:false,saved:false,nativeFallback:false,expiryTimer:0,revokeTimer:0}]));
+let activeDownload=null,activeDownloadLink=null,lastAnnouncedPercent=-10;
+const formatDownloadBytes=bytes=>{if(bytes<1024)return `${bytes} B`;const units=['KB','MB','GB'];let value=bytes/1024,index=0;while(value>=1024&&index<units.length-1){value/=1024;index++}return `${value.toFixed(1)} ${units[index]}`};
+const setDownloadActionsBusy=busy=>downloadActions.forEach(link=>{if(busy){link.setAttribute('aria-disabled','true');link.setAttribute('tabindex','-1');link.classList.add('is-busy')}else{link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');link.classList.remove('is-busy')}});
+const releasePreparedDownload=(link,state)=>{clearTimeout(state.expiryTimer);clearTimeout(state.revokeTimer);if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);state.objectUrl=null;state.ready=false;state.saved=false;link.href=state.source;link.querySelector('strong').textContent=state.label;link.querySelector('small').textContent=state.detail};
+const updateTransferProgress=(loaded,total,filename)=>{
+ if(Number.isFinite(total)&&total>0){
+  downloadProgress.classList.remove('is-indeterminate');
+  const percent=Math.min(100,Math.round(loaded/total*100));
+  downloadProgressBar.style.width=`${percent}%`;
+  downloadProgress.setAttribute('aria-valuenow',String(percent));
+  downloadProgress.setAttribute('aria-valuetext',`${formatDownloadBytes(loaded)} of ${formatDownloadBytes(total)}`);
+  downloadProgressLabel.textContent=`${percent}%`;
+  if(percent>=lastAnnouncedPercent+10||percent===100){downloadStatus.textContent=`Downloading ${filename}: ${formatDownloadBytes(loaded)} of ${formatDownloadBytes(total)} (${percent}%).`;lastAnnouncedPercent=percent}
+ }else{
+  downloadProgress.classList.add('is-indeterminate');
+  downloadProgressBar.style.width='';
+  downloadProgress.removeAttribute('aria-valuenow');
+  downloadProgress.removeAttribute('aria-valuetext');
+  downloadProgressLabel.textContent='Downloading';
+  downloadStatus.textContent=`Downloading ${filename}…`;
+ }
+};
+const startProgressiveDownload=link=>{
+ const state=downloadStates.get(link),request=new XMLHttpRequest();
+ activeDownload=request;activeDownloadLink=link;lastAnnouncedPercent=-10;
+ setDownloadActionsBusy(true);cancelDownload.hidden=false;
+ downloadProgress.classList.remove('is-indeterminate');downloadProgressBar.style.width='0';downloadProgress.setAttribute('aria-valuenow','0');downloadProgress.setAttribute('aria-valuetext','0 bytes downloaded');downloadProgressLabel.textContent='Connecting…';
+ downloadStatus.textContent=`Connecting to GitHub Pages for ${state.filename}…`;
+ request.open('GET',state.source,true);request.responseType='blob';
+ request.onprogress=event=>updateTransferProgress(event.loaded,event.lengthComputable?event.total:0,state.filename);
+ request.onload=()=>{
+  if(request.status<200||request.status>=300){showTransferFailure(`The file server returned HTTP ${request.status}.`);return}
+  const file=request.response;
+  if(!(file instanceof Blob)||file.size===0){showTransferFailure('The server returned an empty or unreadable file.');return}
+  state.objectUrl=URL.createObjectURL(file);state.ready=true;state.saved=false;link.href=state.objectUrl;
+  link.querySelector('strong').textContent=`Save ${state.filename.toLowerCase().endsWith('.zip')?'ZIP':'installer'}`;
+  link.querySelector('small').textContent=`${formatDownloadBytes(file.size)} ready`;
+  activeDownload=null;activeDownloadLink=null;setDownloadActionsBusy(false);cancelDownload.hidden=true;
+  downloadProgress.classList.remove('is-indeterminate');downloadProgressBar.style.width='100%';downloadProgress.setAttribute('aria-valuenow','100');downloadProgress.setAttribute('aria-valuetext',`${formatDownloadBytes(file.size)} transferred`);downloadProgressLabel.textContent='Ready to save';
+  downloadStatus.textContent=`Transfer complete. Select Save to hand the file to your browser; its safety scan may continue afterward.`;
+  state.expiryTimer=setTimeout(()=>{if(state.ready&&!state.saved){releasePreparedDownload(link,state);downloadProgressBar.style.width='0';downloadProgress.setAttribute('aria-valuenow','0');downloadProgress.setAttribute('aria-valuetext','0 bytes downloaded');downloadProgressLabel.textContent='Ready';downloadStatus.textContent='The prepared file expired. Select a download button to try again.'}},5*60*1000);
+ };
+ request.onerror=()=>showTransferFailure('The transfer was interrupted by a network error.');
+ request.onabort=()=>{if(activeDownload!==request)return;activeDownload=null;activeDownloadLink=null;setDownloadActionsBusy(false);cancelDownload.hidden=true;downloadProgress.classList.remove('is-indeterminate');downloadProgressLabel.textContent='Canceled';downloadStatus.textContent='Download canceled. Select a file to try again.'};
+ request.send();
+};
+const showTransferFailure=message=>{
+ const link=activeDownloadLink,state=link&&downloadStates.get(link);
+ if(state)state.nativeFallback=true;
+ activeDownload=null;activeDownloadLink=null;setDownloadActionsBusy(false);cancelDownload.hidden=true;
+ downloadProgress.classList.remove('is-indeterminate');downloadProgressLabel.textContent='Transfer failed';
+ downloadStatus.textContent=`${message} Click the same button again to use the browser’s standard download.`;
+};
+downloadActions.forEach(link=>link.addEventListener('click',event=>{
+ const state=downloadStates.get(link);
+ if(state.nativeFallback){state.nativeFallback=false;downloadStatus.textContent='Starting the browser-managed download. The browser controls any safety scan.';return}
+ if(state.saved){event.preventDefault();return}
+ if(state.ready){
+  state.saved=true;clearTimeout(state.expiryTimer);
+  downloadStatus.textContent=`${state.filename} is now handled by your browser; its safety scan may continue separately.`;
+  state.revokeTimer=setTimeout(()=>releasePreparedDownload(link,state),60*1000);
+  return;
+ }
+ event.preventDefault();
+ if(link.getAttribute('aria-disabled')==='true'||activeDownload)return;
+ startProgressiveDownload(link);
+}));
+cancelDownload.onclick=()=>{if(activeDownload)activeDownload.abort()};
 $('#dlb').onclick=()=>dlg.showModal();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{
+ if(activeDownload)activeDownload.abort();
+ let discardedPreparedFile=false;
+ downloadActions.forEach(link=>{const state=downloadStates.get(link);if(state.ready&&!state.saved){releasePreparedDownload(link,state);discardedPreparedFile=true}});
+ if(discardedPreparedFile){downloadProgressBar.style.width='0';downloadProgress.setAttribute('aria-valuenow','0');downloadProgress.setAttribute('aria-valuetext','0 bytes downloaded');downloadProgressLabel.textContent='Ready';downloadStatus.textContent='The dialog closed before saving, so the prepared file was cleared. Select a download button to try again.'}
+});
 
 /* ---- contact form (opens the visitor's email app) ---- */
 $('#cf').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),m=f.m.value.trim();if(!n||!m){toast('Please add your name and message');return}
