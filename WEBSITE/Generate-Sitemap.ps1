@@ -13,19 +13,19 @@ if (-not $baseUri.IsAbsoluteUri -or $baseUri.Scheme -notin @('http', 'https') -o
 $websiteRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $relativePaths = @(
     '',
-    'Pages/privacy.html',
-    'Pages/license.html',
-    'Pages/disclaimer.html',
-    'Pages/what-changes.html',
-    'Pages/restore-backup.html',
-    'Pages/security.html',
-    'Pages/download-verification.html',
-    'Pages/installation.html'
+    'privacy/',
+    'license/',
+    'disclaimer/',
+    'what-changes/',
+    'restore-backup/',
+    'security/',
+    'download-verification/',
+    'installation/'
 )
 $pages = @(
     [PSCustomObject]@{ File = 'index.html'; Url = '' }
     foreach ($path in $relativePaths | Where-Object { $_ }) {
-        [PSCustomObject]@{ File = $path; Url = $path }
+        [PSCustomObject]@{ File = (Join-Path $path 'index.html'); Url = $path }
     }
 )
 $utf8WithoutBom = New-Object System.Text.UTF8Encoding($false)

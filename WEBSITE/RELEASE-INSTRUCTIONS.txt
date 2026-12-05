@@ -20,4 +20,5 @@ Ghost Eye website release checklist
    This updates sitemap.xml and robots.txt with the absolute production URLs.
    Do not publish the placeholder sitemap before running this step.
 6. GitHub Pages serves the root 404.html automatically. Other static hosts can
-   be configured to use Pages\404.html. Keep the information pages in Pages.
+   be configured to use 404.html. The information pages are published at root-level
+   clean URLs, with each page's content in its route folder's index.html.

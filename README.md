@@ -40,7 +40,7 @@ The version 8.0 website describes **17 modules**, **20 primary menu actions**, *
 | [Release ZIP](WEBSITE/downloads/Ghost_Eye-Release.zip) | Release archive containing the installer and `README.txt` |
 | [Release metadata](WEBSITE/downloads/release-info.json) | File sizes, SHA-256 hashes, and signing status |
 
-**Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [download verification guide](WEBSITE/Pages/download-verification.html) and [security information](WEBSITE/Pages/security.html) before proceeding.
+**Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [download verification guide](WEBSITE/download-verification/index.html) and [security information](WEBSITE/security/index.html) before proceeding.
 
 ## Install
 
@@ -53,7 +53,7 @@ The installer includes the application and its bundled Python runtime, so you do
 
 **A license is not included.** Ghost Eye requires a valid machine-bound license to run. Keep your license private and use only a license issued for your machine.
 
-For detailed instructions, see [installation and rollback](WEBSITE/Pages/installation.html) and the [release README](RELEASE/README.txt).
+For detailed instructions, see [installation and rollback](WEBSITE/installation/index.html) and the [release README](RELEASE/README.txt).
 
 ## Before using maintenance tools
 
@@ -63,11 +63,11 @@ For detailed instructions, see [installation and rollback](WEBSITE/Pages/install
 - Keep Windows Defender or another reputable security product enabled.
 - Treat the Shield monitor as a periodic read-only audit tool, **not antivirus software**.
 
-See the [maintenance change guide](WEBSITE/Pages/what-changes.html), [restore and backup guide](WEBSITE/Pages/restore-backup.html), and [safety disclaimer](WEBSITE/Pages/disclaimer.html).
+See the [maintenance change guide](WEBSITE/what-changes/index.html), [restore and backup guide](WEBSITE/restore-backup/index.html), and [safety disclaimer](WEBSITE/disclaimer/index.html).
 
 ## Privacy and data
 
-Ghost Eye stores its workspace and exports locally. Student workspace files are kept in your Documents folder; reports and logs are stored under your local AppData GhostEye folder. Uninstalling the application does not remove those user files. Review the [privacy information](WEBSITE/Pages/privacy.html) for details.
+Ghost Eye stores its workspace and exports locally. Student workspace files are kept in your Documents folder; reports and logs are stored under your local AppData GhostEye folder. Uninstalling the application does not remove those user files. Review the [privacy information](WEBSITE/privacy/index.html) for details.
 
 ## Website
 
@@ -78,11 +78,11 @@ Before launch, choose the public Pages URL and run [`Generate-Sitemap.ps1`](WEBS
 ## Support
 
 - Product questions: [phoenix28.tech@gmail.com](mailto:phoenix28.tech@gmail.com)
-- Security concerns: see the [responsible disclosure guidance](WEBSITE/Pages/security.html)
+- Security concerns: see the [responsible disclosure guidance](WEBSITE/security/index.html)
 
 ## License and redistribution
 
-Review the [license and refund information](WEBSITE/Pages/license.html) before use or purchase. Do not distribute private signing keys, another person's license, or materials you are not authorized to redistribute.
+Review the [license and refund information](WEBSITE/license/index.html) before use or purchase. Do not distribute private signing keys, another person's license, or materials you are not authorized to redistribute.
 
 ---
 

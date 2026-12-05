@@ -92,7 +92,7 @@
     const makeLink = (nav, id, label, path, classes = 'nv') => {
       const link = document.createElement('a');
       link.className = classes;
-      link.href = `../index.html#${id}`;
+      link.href = `../#${id}`;
       link.dataset.s = id;
       link.innerHTML = `${path ? icon(path, id === 'workspace' ? '!w-4 !h-4' : 'md:hidden') : ''}<span>${label}</span>`;
       nav.append(link);
@@ -101,7 +101,7 @@
 
     pageHeader.className = 'mobile-header';
     pageHeader.innerHTML = `
-      <a href="../index.html#home" class="mobile-brand"><img src="../icons/favicon-32x32.png" alt="" width="32" height="32"><span class="vector-wordmark">Ghost Eye</span></a>
+      <a href="../#home" class="mobile-brand"><img src="../icons/favicon-32x32.png" alt="" width="32" height="32"><span class="vector-wordmark">Ghost Eye</span></a>
       <button id="thMobile" class="mobile-theme" data-theme-toggle type="button" aria-label="Toggle theme"></button>`;
 
     const desktopNav = document.createElement('nav');
@@ -110,7 +110,7 @@
     desktopNav.setAttribute('aria-label', 'Main');
     desktopNav.innerHTML = '<span class="nav-liquid" aria-hidden="true"></span>';
     desktopNav.insertAdjacentHTML('beforeend', `
-      <a href="../index.html#home" class="nav-brand"><img src="../icons/favicon-32x32.png" alt="" width="28" height="28"><span class="vector-wordmark">Ghost Eye</span></a>`);
+      <a href="../#home" class="nav-brand"><img src="../icons/favicon-32x32.png" alt="" width="28" height="28"><span class="vector-wordmark">Ghost Eye</span></a>`);
     makeLink(desktopNav, 'home', 'Home', icons.eye);
     makeLink(desktopNav, 'features', 'Features', icons.sparkle);
     makeLink(desktopNav, 'tools', 'Tools', icons.wrench);
@@ -129,7 +129,7 @@
 
     const downloadLink = document.createElement('a');
     downloadLink.className = 'nav-download btn pri';
-    downloadLink.href = '../index.html#download';
+    downloadLink.href = '../#download';
     downloadLink.innerHTML = `${icon(icons.download)}<span>Get</span>`;
     desktopNav.append(downloadLink);
 
@@ -183,7 +183,7 @@
       const matches = commandItems.filter(([label]) => label.toLowerCase().includes(query));
       commandResults.replaceChildren(...matches.map(([label, id]) => {
         const result = document.createElement('a');
-        result.href = `../index.html#${id}`;
+        result.href = `../#${id}`;
         result.setAttribute('role', 'option');
         result.textContent = label;
         return result;
@@ -390,8 +390,7 @@
     document.querySelectorAll('.install-notice').forEach(dismissNotice);
   });
 
-  const nestedPage = location.pathname.split('/').some((part) => part.toLowerCase() === 'pages');
-  const appRoot = new URL(nestedPage ? '../' : './', location.href);
+  const appRoot = new URL(document.documentElement.dataset.appRoot || './', location.href);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register(new URL('service-worker.js', appRoot), { scope: appRoot.pathname }).then((registration) => {
       const offerUpdate = (worker) => {

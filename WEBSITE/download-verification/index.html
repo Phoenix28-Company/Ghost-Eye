@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-app-root="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Choose an official Ghost Eye 8.0 download and learn how to check its source, file integrity, and Windows signature status.">
+<meta name="theme-color" content="#05060d"><link rel="canonical" href="https://phoenix28-company.github.io/Ghost-eye/download-verification/"><meta property="og:url" content="https://phoenix28-company.github.io/Ghost-eye/download-verification/"><meta property="og:locale" content="en_US"><meta property="og:title" content="Download & Safety Checks | Ghost Eye"><meta name="twitter:title" content="Download & Safety Checks | Ghost Eye">
+<link rel="icon" href="../favicon.ico"><link rel="manifest" href="../manifest.json"><link rel="stylesheet" href="../pages.css">
+<script>try{const t=localStorage.getItem('ge-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script><script src="../site.js" defer></script>
+<title>Download &amp; Safety Checks | Ghost Eye</title>
+</head>
+<body><div class="page-bg"></div>
+<header class="topbar shell"><a class="brand" href="../"><img src="../icons/favicon-32x32.png" alt="">Ghost Eye <span class="muted">· Phoenix28</span></a><nav class="toplinks" aria-label="Main navigation"><a href="../">Home</a><a href="../security/">Security</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">Light / dark</button></nav></header>
+<main class="shell page-layout">
+<section class="hero"><div class="eyebrow">Ghost Eye 8.0 downloads</div><h1>Download &amp; <span class="gradient">check safely</span></h1><p class="lede">Use the Download for Windows button on the home page to choose the setup installer or release ZIP. This guide explains what you can verify before opening either file.</p><div class="button-row"><a class="action primary" href="../#download">Choose a download</a></div></section>
+<div class="content">
+<section class="panel"><h2>Check the download source</h2><ol><li>Download through the Ghost Eye website. The home-page button opens the current installer and ZIP choices.</li><li>Check that the file name is <code class="mono">Ghost_Eye-setup.exe</code> or <code class="mono">Ghost_Eye-Release.zip</code>, as expected.</li><li>If the publisher provides a trusted SHA-256 value separately, calculate the downloaded file's hash in PowerShell with <code class="mono">Get-FileHash .\Ghost_Eye-setup.exe -Algorithm SHA256</code> or <code class="mono">Get-FileHash .\Ghost_Eye-Release.zip -Algorithm SHA256</code>, then compare it character-for-character. A calculated hash by itself does not prove a file is authentic.</li></ol><p>This website does not display a public checksum on the download section. Do not treat an unverified checksum copied from another source as authoritative.</p></section>
+<section class="panel"><h2>Windows signature and SmartScreen</h2><p>The current Ghost Eye 8.0 setup installer is unsigned. Windows may show <strong>Unknown publisher</strong> or a SmartScreen warning. A warning is not proof of malware, but it is not proof of safety either. Do not bypass a warning unless you have independently decided to trust the download source.</p><p>If a future installer is signed, check Properties → Digital Signatures and confirm the signature is valid and the signer is the expected publisher. A valid signature helps identify the signer and detect changes; it does not certify that the application is harmless or guarantee SmartScreen will stop warning.</p></section>
+<section class="panel"><h2>Antivirus warning?</h2><p>Do not disable security protection or create broad exclusions. Record the antivirus product and detection name, and submit a suspected false positive through that vendor's official process. See the <a href="../security/">security and disclosure page</a> for guidance.</p><p>If the download did not come from the official website, or its filename is unexpected, do not run it. Contact <a href="mailto:phoenix28.tech@gmail.com">phoenix28.tech@gmail.com</a> for help.</p></section>
+</div></main>
+<footer class="site-footer">
+ <div class="site-footer-surface">
+  <div class="site-footer-main">
+   <section aria-label="About Ghost Eye">
+    <a class="site-footer-brand" href="../#home"><img src="../icons/favicon-32x32.png" alt=""><span class="vector-wordmark">Ghost Eye</span><span class="muted">· Phoenix28</span></a>
+    <p class="site-footer-description">A local-first Windows toolkit for maintenance, diagnostics, security and student productivity.</p>
+    <a class="site-footer-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>phoenix28.tech@gmail.com</span></a>
+    <div class="site-footer-cta">
+     <span class="tag">Windows 10 &amp; 11 · 64-bit</span>
+     <p>17 modules for everyday PC care, with offline licensing and a bundled runtime.</p>
+     <div class="site-footer-actions"><a class="site-footer-button primary" href="../#download">Download Ghost Eye</a><a class="site-footer-button" href="../#contact">Get support</a></div>
+    </div>
+   </section>
+   <div class="site-footer-links">
+    <nav aria-label="Explore Ghost Eye"><h2 class="site-footer-heading">Explore</h2><div class="site-footer-list"><a class="site-footer-link" href="../#features">Features</a><a class="site-footer-link" href="../#screenshots">Screenshots</a><a class="site-footer-link" href="../#tools">All modules</a><a class="site-footer-link" href="../#workspace">Workspace</a></div></nav>
+    <nav aria-label="Footer downloads and licensing"><h2 class="site-footer-heading">Get started</h2><div class="site-footer-list"><a class="site-footer-link" href="../#download">Download</a><a class="site-footer-link" href="../#plans">License plans</a><a class="site-footer-link" href="../#license">How licensing works</a><a class="site-footer-link" href="../installation/">Installation &amp; rollback</a></div></nav>
+    <nav aria-label="Footer guides"><h2 class="site-footer-heading">Guides</h2><div class="site-footer-list"><a class="site-footer-link" href="../what-changes/">Maintenance changes</a><a class="site-footer-link" href="../restore-backup/">Restore &amp; backup</a><a class="site-footer-link" href="../download-verification/">Download verification</a></div></nav>
+    <nav aria-label="Footer support"><h2 class="site-footer-heading">Support</h2><div class="site-footer-list"><a class="site-footer-link" href="../#faq">FAQ</a><a class="site-footer-link" href="../#roadmap">Roadmap</a><a class="site-footer-link" href="../#contact">Contact support</a><a class="site-footer-link" href="../#developer">About the developer</a></div></nav>
+    <nav aria-label="Footer policies"><h2 class="site-footer-heading">Policies</h2><div class="site-footer-list"><a class="site-footer-link" href="../privacy/">Privacy policy</a><a class="site-footer-link" href="../license/">License &amp; refunds</a><a class="site-footer-link" href="../security/">Security &amp; disclosure</a><a class="site-footer-link" href="../disclaimer/">Safety disclaimer</a></div></nav>
+   </div>
+  </div>
+  <div class="site-footer-bottom"><div class="site-footer-meta"><span>© <span data-year>2026</span> Phoenix28</span><span aria-hidden="true">·</span><span><span class="vector-wordmark">Ghost Eye</span> 8.0</span><span class="site-footer-trademark">· Windows is a trademark of Microsoft</span><a class="site-footer-link" href="../#home">Back to top ↑</a></div><div class="site-footer-accent" role="group" aria-label="Choose accent color"><span>Accent</span><div id="sw" class="footer-accent-swatches"></div></div></div>
+ </div>
+</footer>
+</body></html>

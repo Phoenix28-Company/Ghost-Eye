@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ghost-eye-site-v8';
+const CACHE_NAME = 'ghost-eye-site-v9';
 const APP_ROOT = new URL('./', self.location.href);
 const APP_FILES = [
   './index.html',
@@ -6,16 +6,15 @@ const APP_FILES = [
   './manifest.json',
   './site.js',
   './downloads/release-info.json',
-  './Pages/pages.css',
-  './Pages/privacy.html',
-  './Pages/license.html',
-  './Pages/disclaimer.html',
-  './Pages/what-changes.html',
-  './Pages/restore-backup.html',
-  './Pages/security.html',
-  './Pages/download-verification.html',
-  './Pages/installation.html',
-  './Pages/404.html',
+  './pages.css',
+  './privacy/',
+  './license/',
+  './disclaimer/',
+  './what-changes/',
+  './restore-backup/',
+  './security/',
+  './download-verification/',
+  './installation/',
   './icons/favicon-16x16.png',
   './icons/favicon-32x32.png',
   './icons/Ghost-Eye.ico',
