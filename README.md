@@ -3,10 +3,10 @@
   <h1>Ghost Eye</h1>
   <p><strong>A practical Windows toolkit for maintenance, diagnostics, backups, and student productivity.</strong></p>
   <p>
-    <a href="WEBSITE/index.html">Explore the website</a> ·
-    <a href="WEBSITE/index.html#features">Features</a> ·
-    <a href="WEBSITE/index.html#download">Downloads</a> ·
-    <a href="WEBSITE/index.html#faq">FAQ</a>
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/">Visit the website</a> ·
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/#tools">Features</a> ·
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/#download">Downloads</a> ·
+    <a href="https://phoenix28-company.github.io/Ghost-Eye/#faq">FAQ</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Version-8.0-7c3aed" alt="Version 8.0">
@@ -30,30 +30,37 @@ Ghost Eye brings everyday PC care and useful productivity tools together in one 
 - **Student Mode:** tools for study planning and organization, including a GPA calculator, deadline calendar, Pomodoro timer, notes, budget tools, and a document vault.
 - **Local-first licensing:** machine-bound license checks work offline; an internet connection is not required for ongoing license verification.
 
-The version 8.0 website describes **17 modules**, **20 primary menu actions**, **31 advanced utilities**, and **17 Student Mode tools**. See the [full feature and module explorer](WEBSITE/index.html#tools) for details.
+Ghost Eye 8.0 includes **17 modules**, **20 primary menu actions**, **31 advanced utilities**, and **17 Student Mode tools**. Browse the [feature and module explorer](https://phoenix28-company.github.io/Ghost-Eye/#tools).
 
 ## Download
 
-| File | Description |
-|---|---|
-| [Ghost Eye installer](WEBSITE/downloads/Ghost_Eye-setup.exe) | Direct Windows installer |
-| [Release ZIP](WEBSITE/downloads/Ghost_Eye-Release.zip) | Release archive containing the installer and `README.txt` |
-| [Release metadata](WEBSITE/downloads/release-info.json) | File sizes, SHA-256 hashes, and signing status |
+<p align="center">
+  <a href="WEBSITE/downloads/Ghost_Eye-setup.exe">
+    <img src="https://img.shields.io/badge/Windows%20Setup-Download-2563eb?style=for-the-badge&logo=windows&logoColor=white" alt="Download the Windows installer">
+  </a>
+  <a href="WEBSITE/downloads/Ghost_Eye-Release.zip">
+    <img src="https://img.shields.io/badge/Release%20ZIP-Download-7c3aed?style=for-the-badge" alt="Download the release ZIP">
+  </a>
+</p>
 
-**Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [download verification guide](WEBSITE/download-verification/index.html) and [security information](WEBSITE/security/index.html) before proceeding.
+- **Setup installer:** direct Windows installer.
+- **Release ZIP:** contains the installer and `README.txt`.
+- **Release metadata:** [file sizes, SHA-256 hashes, and signing status](WEBSITE/downloads/release-info.json).
+
+**Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [download verification guide](https://phoenix28-company.github.io/Ghost-Eye/download-verification/) and [security information](https://phoenix28-company.github.io/Ghost-Eye/security/) before proceeding.
 
 ## Install
 
 1. Download the release ZIP and extract it to a folder you can access.
 2. Run `Ghost_Eye-setup.exe` and follow the setup wizard.
 3. Launch Ghost Eye from the Start Menu.
-4. Request a license using the machine fingerprint shown by the application, then follow the instructions provided with your license.
+4. Follow the application’s instructions to request a machine-bound license.
 
 The installer includes the application and its bundled Python runtime, so you do not need to install Python separately. Setup is per-user and does not require administrator rights; some individual system-management actions may request elevation.
 
 **A license is not included.** Ghost Eye requires a valid machine-bound license to run. Keep your license private and use only a license issued for your machine.
 
-For detailed instructions, see [installation and rollback](WEBSITE/installation/index.html) and the [release README](RELEASE/README.txt).
+For detailed instructions, see the [installation and rollback guide](https://phoenix28-company.github.io/Ghost-Eye/installation/) and the [release README](RELEASE/README.txt).
 
 ## Before using maintenance tools
 
@@ -63,26 +70,20 @@ For detailed instructions, see [installation and rollback](WEBSITE/installation/
 - Keep Windows Defender or another reputable security product enabled.
 - Treat the Shield monitor as a periodic read-only audit tool, **not antivirus software**.
 
-See the [maintenance change guide](WEBSITE/what-changes/index.html), [restore and backup guide](WEBSITE/restore-backup/index.html), and [safety disclaimer](WEBSITE/disclaimer/index.html).
+See the [maintenance change guide](https://phoenix28-company.github.io/Ghost-Eye/what-changes/), [restore and backup guide](https://phoenix28-company.github.io/Ghost-Eye/restore-backup/), and [safety disclaimer](https://phoenix28-company.github.io/Ghost-Eye/disclaimer/).
 
 ## Privacy and data
 
-Ghost Eye stores its workspace and exports locally. Student workspace files are kept in your Documents folder; reports and logs are stored under your local AppData GhostEye folder. Uninstalling the application does not remove those user files. Review the [privacy information](WEBSITE/privacy/index.html) for details.
-
-## Website
-
-The project website is in [`WEBSITE/`](WEBSITE/), with its homepage at [`WEBSITE/index.html`](WEBSITE/index.html). A GitHub Actions workflow publishes this folder to GitHub Pages when code is pushed to the repository's default branch. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The website and this repository README are separate: the README describes the project on GitHub, while the website provides the full product pages and guides.
-
-Before launch, choose the public Pages URL and run [`Generate-Sitemap.ps1`](WEBSITE/Generate-Sitemap.ps1) from the `WEBSITE` folder with that URL. This fills in the canonical URLs and production sitemap.
+Ghost Eye stores its workspace and exports locally. Student workspace files are kept in your Documents folder; reports and logs are stored under your local AppData GhostEye folder. Uninstalling the application does not remove those user files. Review the [privacy information](https://phoenix28-company.github.io/Ghost-Eye/privacy/) for details.
 
 ## Support
 
 - Product questions: [phoenix28.tech@gmail.com](mailto:phoenix28.tech@gmail.com)
-- Security concerns: see the [responsible disclosure guidance](WEBSITE/security/index.html)
+- Security concerns: see the [responsible disclosure guidance](https://phoenix28-company.github.io/Ghost-Eye/security/)
 
 ## License and redistribution
 
-Review the [license and refund information](WEBSITE/license/index.html) before use or purchase. Do not distribute private signing keys, another person's license, or materials you are not authorized to redistribute.
+Review the [license and refund information](https://phoenix28-company.github.io/Ghost-Eye/license/) before use or purchase. Do not distribute private signing keys, another person's license, or materials you are not authorized to redistribute.
 
 ---
 

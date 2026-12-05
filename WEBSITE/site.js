@@ -149,6 +149,7 @@
     mobileDock.innerHTML = '<span class="nav-liquid" aria-hidden="true"></span>';
     const dockHome = makeLink(mobileDock, 'home', 'Home', '');
     dockHome.className = 'dock-link';
+    dockHome.dataset.defaultActive = 'true';
     dockHome.insertAdjacentHTML('afterbegin', '<img class="dock-home-icon" src="../icons/favicon-32x32.png" width="20" height="20" alt="" aria-hidden="true">');
     [
       ['features', 'Features', icons.sparkle],
@@ -243,6 +244,8 @@
     });
     addEventListener('resize', syncLiquids, { passive: true });
     addEventListener('scroll', syncLiquids, { passive: true });
+    clickTargets.set(mobileDock, dockHome);
+    syncLiquids();
     applyTheme(readTheme());
   }
 

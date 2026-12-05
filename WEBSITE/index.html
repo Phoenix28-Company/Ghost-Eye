@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ghost Eye 8.0 by Phoenix28 — 17 modules, 20 primary menu actions and 31 advanced utilities to clean, speed up, secure and manage your Windows PC. Offline licensing, AES-256 vault, gamer and student modes.">
 <meta name="theme-color" content="#05060d">
-<link rel="canonical" href="https://phoenix28-company.github.io/Ghost-eye/">
-<meta property="og:url" content="https://phoenix28-company.github.io/Ghost-eye/">
+<link rel="canonical" href="https://phoenix28-company.github.io/Ghost-Eye/">
+<meta property="og:url" content="https://phoenix28-company.github.io/Ghost-Eye/">
 <meta property="og:locale" content="en_US">
 <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png">
@@ -40,8 +40,7 @@ try{const theme=localStorage.getItem('ge-theme');if(theme==='light'||theme==='da
 :root{--bg:#04050b;--bg2:#0a0c18;--tx:#f5f6fb;--t2:#a2a8bd;--gl:rgba(24,28,48,.5);--gb:rgba(255,255,255,.11);--sh:rgba(0,0,0,.65);--ac:#ff2d6f;--ac2:#00d4ff;--ac3:#a855f7;--ok:#39ff88;--hl:rgba(255,255,255,.3);box-sizing:border-box;color-scheme:dark}
 :root[data-theme="light"]{--bg:#eef1f8;--bg2:#e2e7f4;--tx:#0b0d14;--t2:#4a5063;--gl:rgba(255,255,255,.55);--gb:rgba(255,255,255,.8);--sh:rgba(40,50,90,.28);--ac:#ff2d6f;--ac2:#0a84ff;--ac3:#8b3dff;--ok:#16a34a;--hl:rgba(255,255,255,.7);color-scheme:light}
 *{-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:96px;scrollbar-width:none;-ms-overflow-style:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s,color .5s;padding-bottom:env(safe-area-inset-bottom,0)}
 .skip-link{position:fixed;left:12px;top:-80px;z-index:120;padding:.75rem 1rem;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:700;transition:top .2s}.skip-link:focus{top:12px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:0;overflow-wrap:anywhere;word-break:break-word}
@@ -125,7 +124,6 @@ code{overflow-wrap:anywhere;word-break:break-word}
 .fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-12px)}}
 .ring{transition:stroke-dashoffset 2.4s cubic-bezier(.3,.8,.2,1)}
 .pulse{animation:pu 2s infinite}@keyframes pu{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
-.eye{animation:bl 5s infinite;transform-origin:center}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .sc{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac2),transparent);box-shadow:0 0 14px var(--ac2);animation:sc 2.6s linear infinite}
 @keyframes sc{from{top:0}to{top:100%}}
 .tab[aria-selected=true]{background:var(--tx);color:var(--bg)}.tab{transition:color .25s,background .25s,border-color .25s,box-shadow .25s,transform .25s}
@@ -211,8 +209,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .pre-track{height:4px;margin-top:24px;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--tx) 10%,transparent)}
 .pre-track>span{display:block;width:8%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--ac3),var(--ac2));box-shadow:0 0 16px color-mix(in srgb,var(--ac2) 75%,transparent);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes pre-spin{to{transform:rotate(360deg)}}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--tx) 22%,transparent);border-radius:9px}
-.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
 #toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,30px);opacity:0;z-index:90;transition:all .4s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (min-width:768px){#toast{bottom:32px}}
@@ -256,11 +252,12 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 }
 @media (max-width:1023px){
  body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
- .mobile-dock{position:fixed;z-index:60;left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;width:min(460px,calc(100vw - 24px));max-width:none;margin:0;border:1px solid color-mix(in srgb,var(--tx) 15%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg2) 78%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:0 12px 40px rgba(0,0,0,.32),inset 0 1px 0 color-mix(in srgb,var(--tx) 24%,transparent);padding:7px}
- .mobile-dock a{display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:var(--t2);text-decoration:none;font-size:.62rem;font-weight:600;line-height:1;position:relative;isolation:isolate;transition:color .15s,background .15s}
+ .mobile-dock{position:fixed;z-index:60;left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;width:min(460px,calc(100vw - 24px));max-width:none;margin:0;border:1px solid color-mix(in srgb,var(--tx) 15%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg2) 78%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:0 12px 40px rgba(0,0,0,.32),inset 0 1px 0 color-mix(in srgb,var(--tx) 24%,transparent);padding:5px}
+ .mobile-dock a{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:999px;color:var(--t2);text-decoration:none;font-size:.62rem;font-weight:600;line-height:1;position:relative;isolation:isolate;transition:color .15s,background .15s}
  .mobile-dock a>*{position:relative;z-index:1}
+ .mobile-dock a .i{width:1.35rem;height:1.35rem}
  .mobile-dock .nav-liquid{background:linear-gradient(145deg,color-mix(in srgb,var(--tx) 16%,transparent),color-mix(in srgb,var(--ac) 13%,transparent) 52%,color-mix(in srgb,var(--ac2) 18%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 28%,transparent),0 3px 16px color-mix(in srgb,var(--ac2) 14%,transparent)}
- .dock-home-icon{width:1.2rem;height:1.2rem;object-fit:contain}
+ .dock-home-icon{width:1.35rem;height:1.35rem;object-fit:contain}
  #top{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  #toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 }
@@ -339,10 +336,33 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 #galleryDialog .gallery-modal-frame .gallery-image-placeholder{position:sticky;left:0;min-height:200px}
 @media (prefers-reduced-motion:reduce){.gallery-card{animation:none}}
 @media (max-width:380px){
- .mobile-dock{width:calc(100vw - 16px);padding:5px}
- .mobile-dock a{min-height:50px;font-size:.58rem}
- .mobile-dock a .i{width:1.1rem;height:1.1rem}
- .dock-home-icon{width:1.1rem;height:1.1rem}
+ .mobile-dock{width:calc(100vw - 16px);padding:4px}
+ .mobile-dock a{min-height:44px;font-size:.58rem}
+ .mobile-dock a .i{width:1.25rem;height:1.25rem}
+ .dock-home-icon{width:1.25rem;height:1.25rem}
+}
+@media (max-width:767px){
+ dialog .btn:not(.download-action){min-height:36px;padding:.45rem .65rem!important;gap:.35rem;font-size:.78rem;line-height:1.2}
+ dialog .btn:not(.download-action) .i{width:.95rem;height:.95rem}
+ #folderDlg .modal-button-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ #folderDlg #folderPrev{grid-column:1;grid-row:1}
+ #folderDlg #folderNext{grid-column:2;grid-row:1}
+ #folderDlg #folderCopy{grid-column:1/-1;grid-row:2}
+ #folderDlg .modal-button-row .btn{width:100%;min-width:0}
+ #planDialog [role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+ #planDialog .plan-tab{min-width:0;padding:.45rem .5rem!important;font-size:.72rem;line-height:1.25;white-space:normal}
+ #planDialog .modal-button-row{display:flex;flex-wrap:wrap;gap:.5rem}
+ #planDialog .modal-button-row .btn{flex:1 1 9rem;min-width:0;text-align:center}
+ #dlg .download-actions{grid-template-columns:minmax(0,1fr);gap:.5rem}
+ #dlg .download-action{min-height:52px;padding:8px 10px!important;border-radius:16px}
+ #dlg .download-action-icon-wrap{width:32px;height:32px}
+ #dlg .download-action-icon{width:16px;height:16px}
+ #galleryDialog .modal-button-row{justify-content:center;gap:.5rem}
+ #galleryDialog .modal-button-row>div{flex-wrap:wrap;justify-content:center;gap:.4rem}
+}
+@media (max-width:380px){
+ dialog .btn:not(.download-action){min-height:34px;padding:.4rem .55rem!important;font-size:.74rem}
+ #planDialog .plan-tab{font-size:.68rem}
 }
 @media (hover:none){
  #cur{display:none}
@@ -418,7 +438,42 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  #main-content>#demo>.eyebrow,#main-content>#demo>h2,#main-content>#demo>p,#main-content>#demo>#mon,#main-content>#demo>#mon+div{grid-column:1;grid-row:auto}
  #main-content>#demo>#mon{margin-top:2rem}
 }
-@media(prefers-reduced-motion:reduce){#main-content>section[id]{scroll-behavior:auto}}
+@media (max-width:767px){
+ body{font-size:15px;letter-spacing:-.006em}
+ #home{row-gap:1.4rem;padding:1.5rem 16px 2rem}
+ #main-content>section{padding-inline:16px}
+ main>section:not(#feedback){padding-top:clamp(2rem,7vw,2.8rem);padding-bottom:clamp(2rem,7vw,2.8rem)}
+ main>section[id="contact"]{padding-bottom:1.5rem}
+ .hero-title{font-size:clamp(2rem,8.4vw,3.25rem);line-height:1.08}
+ .hero-icon-stage{min-height:250px}
+ .hero-app-icon{width:min(62%,210px)}
+ #main-content h2{font-size:clamp(1.45rem,6.5vw,2rem);line-height:1.14}
+ #main-content h3{font-size:clamp(1.05rem,4.6vw,1.3rem);line-height:1.25}
+ #main-content p{font-size:.92rem;line-height:1.6}
+ #main-content .text-xs{font-size:.7rem}
+ #main-content .text-sm{font-size:.82rem}
+ #main-content .text-lg{font-size:1rem}
+ #main-content .text-xl{font-size:1.12rem}
+ #main-content .text-2xl{font-size:1.35rem}
+ #main-content .text-3xl{font-size:1.65rem}
+ #main-content .text-4xl{font-size:2rem}
+ #main-content .p-5,#main-content .p-6{padding:1rem}
+ #main-content .p-4{padding:.8rem}
+ .btn{min-height:38px;padding:.55rem .95rem;gap:.4rem;font-size:.86rem}
+ .btn .i{width:1rem;height:1rem}
+ button:not(#sw button):not(.faq-toggle):not(.tab):not(.gallery-card):not(.folder-card){min-height:34px;padding:.4rem .7rem;font-size:.8rem}
+ #sw button{min-height:24px;padding:0}
+ #main-content .faq-toggle{width:2rem;height:2rem;min-height:2rem;padding:0}
+ #tabs .tab{flex-basis:36px;width:36px;height:36px;min-height:36px}
+ .faq-item>summary{grid-template-columns:1.7rem minmax(0,1fr) 2rem;gap:.5rem;min-height:64px;padding:.7rem .75rem}
+ .faq-answer{margin:0 .75rem .8rem 2.95rem;padding:.7rem 0 0}
+ .faq-controls{gap:.65rem;padding:.75rem 0}
+ .faq-filters{gap:.35rem}
+ .faq-filter{padding:.42rem .65rem;font-size:.68rem}
+ .gallery-card{flex-basis:min(86vw,360px)}
+}
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 </style>
 </head>
 <body>
@@ -433,7 +488,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
 <symbol id="ck" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
 <symbol id="win" viewBox="0 0 24 24"><path d="M3 5l8-1.2V11H3zM13 3.6 21 2.4V11h-8zM3 13h8v7.2L3 19zM13 13h8v8.6l-8-1.3z"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><image href="./icons/roster-icon-512.png" width="24" height="24" preserveAspectRatio="xMidYMid meet"/></symbol>
 <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 <symbol id="act" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
 <symbol id="plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
@@ -890,7 +945,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
    <div class="mt-5"><div class="font-semibold text-sm">What belongs here</div><ul id="folderContents" class="mt-3 grid sm:grid-cols-2 gap-2 text-sm"></ul></div>
    <p id="folderNote" class="mt-5 rounded-2xl p-4 text-xs leading-relaxed" style="background:color-mix(in srgb,var(--ac3) 10%,transparent);color:var(--t2)"></p>
   </div>
-  <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color:var(--gb)">
+  <div class="modal-button-row mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color:var(--gb)">
    <button type="button" id="folderPrev" class="btn g !py-2.5 !px-4 text-sm"><svg class="i -rotate-90"><use href="#up"/></svg><span>Previous</span></button>
    <button type="button" id="folderCopy" class="btn g !py-2.5 !px-4 text-sm"><svg class="i"><use href="#cp"/></svg><span>Copy path</span></button>
    <button type="button" id="folderNext" class="btn cy !py-2.5 !px-4 text-sm"><span>Next folder</span><svg class="i rotate-90"><use href="#up"/></svg></button>
@@ -912,7 +967,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
   <li class="download-step" data-download-step="1"><span class="step-marker"><span class="step-number">02</span><svg class="i step-check" viewBox="0 0 24 24" hidden aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span class="step-copy"><strong>Run Ghost_Eye-setup.exe and follow setup</strong><small>Review the installer prompts and choose your options.</small></span><span class="step-state">Waiting</span></li>
   <li class="download-step" data-download-step="2"><span class="step-marker"><span class="step-number">03</span><svg class="i step-check" viewBox="0 0 24 24" hidden aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span class="step-copy"><strong>Request a machine-bound license</strong><small>After installation, request a license for this PC.</small></span><span class="step-state">Waiting</span></li>
  </ol>
- <div class="mt-5 grid grid-cols-2 gap-3">
+ <div class="download-actions mt-5 grid grid-cols-2 gap-3">
   <a id="setupDownload" href="./downloads/Ghost_Eye-setup.exe" download="Ghost_Eye-setup.exe" aria-disabled="true" tabindex="-1" class="btn pri download-action download-action--setup is-disabled"><span class="download-action-copy"><strong>Download setup.exe</strong><small>Ghost_Eye-setup.exe</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
   <a id="dla" href="./downloads/Ghost_Eye-Release.zip" download="Ghost_Eye-Release.zip" aria-disabled="true" tabindex="-1" class="btn cy download-action download-action--zip is-disabled"><span class="download-action-copy"><strong>Download ZIP</strong><small>Includes installer + README</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
  </div>
@@ -943,7 +998,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
     <li class="flex gap-3"><span class="tag shrink-0">04</span><span>Save the issued license beside <code class="mono">GHOST_EYE.exe</code> and launch the app.</span></li>
    </ol>
   </section>
-  <div class="mt-6 flex flex-wrap gap-3">
+  <div class="modal-button-row mt-6 flex flex-wrap gap-3">
    <a id="planWhatsApp" class="btn cy flex-1" href="https://wa.me/254740312761" target="_blank" rel="noopener">Continue on WhatsApp</a>
    <a id="planGmail" class="btn g flex-1" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener">Continue with Gmail</a>
   </div>
@@ -966,7 +1021,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
    <div id="galleryDialogNote" class="mt-4 rounded-2xl p-4 chip text-sm leading-relaxed" style="color:var(--t2)"></div>
    <div class="mt-5"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--t2)">Related sections</div><div id="galleryDialogLinks" class="mt-3 flex flex-wrap gap-2"></div></div>
   </div>
-  <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color:var(--gb)">
+  <div class="modal-button-row mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color:var(--gb)">
    <div class="flex gap-2">
     <button type="button" id="galleryPrev" class="btn g !py-2.5 !px-4 text-sm"><svg class="i -rotate-90"><use href="#up"/></svg><span>Previous</span></button>
     <button type="button" id="galleryNext" class="btn g !py-2.5 !px-4 text-sm"><span>Next</span><svg class="i rotate-90"><use href="#up"/></svg></button>
@@ -1381,7 +1436,7 @@ P6: Kept standalone mobile logo/theme controls fixed with safe-area spacing; ret
 P7: Clamped preloader kicker and title sizes for narrow screens.
 P8: Added a mobile swipe hint for horizontally scrollable tables.
 P9: Preserved the existing 16px mobile form-control font-size rule.
-P10: Replaced the shared eye icon with the favicon and added vector-style branded wordmarks.
+P10: Replaced the shared eye icon with roster-icon-512.png and added vector-style branded wordmarks.
 -->
 </body>
 </html>

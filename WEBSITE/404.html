@@ -673,8 +673,8 @@
     @media (max-width: 560px) {
       body { padding: 1.75rem 1.1rem; }
       .shell { gap: 2.25rem; }
-      .actions { flex-direction: column; width: 100%; }
-      .btn { justify-content: center; width: 100%; }
+      .actions { flex-wrap: wrap; width: auto; gap: 0.65rem; }
+      .btn { justify-content: center; min-height: 42px; padding: 0.65rem 1rem; font-size: 0.86rem; }
       .lede { font-size: 0.97rem; }
       .term__body { font-size: 0.78rem; padding: 1rem; }
       .strip .hint { display: none; }
@@ -700,10 +700,8 @@
     }
 
     ::selection { background: #818cf855; color: var(--tx-hi); }
-    ::-webkit-scrollbar { width: 9px; height: 9px; }
-    ::-webkit-scrollbar-track { background: var(--bg-void); }
-    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 5px; border: 2px solid var(--bg-void); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--vi); }
+    html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+    ::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
   </style>
 </head>
 <body>
