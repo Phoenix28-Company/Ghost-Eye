@@ -26,7 +26,7 @@
 <meta name="msapplication-TileColor" content="#05060d">
 <title>Ghost Eye – Phoenix28 System Optimizer for Windows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Handlee&family=Inter:wght@400;500;600;700;800;900&family=Itim&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
 try{const theme=localStorage.getItem('ge-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}
@@ -43,8 +43,9 @@ try{const theme=localStorage.getItem('ge-theme');if(theme==='light'||theme==='da
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s,color .5s;padding-bottom:env(safe-area-inset-bottom,0)}
 .skip-link{position:fixed;left:12px;top:-80px;z-index:120;padding:.75rem 1rem;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:700;transition:top .2s}.skip-link:focus{top:12px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:0;overflow-wrap:anywhere;word-break:break-word}
-code{overflow-wrap:anywhere;word-break:break-word}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;color:var(--ac2);letter-spacing:0;overflow-wrap:anywhere;word-break:break-word}
+code{padding:.08em .3em;border:1px solid color-mix(in srgb,var(--ac2) 20%,var(--gb));border-radius:.4em;background:color-mix(in srgb,var(--ac2) 7%,transparent);color:var(--ac2);font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;overflow-wrap:anywhere;word-break:break-word}
+.mono.block{padding:0;border:0;border-radius:0;background:transparent}
 .site-notices{position:fixed;right:20px;bottom:20px;z-index:110;display:grid;gap:8px;width:min(390px,calc(100vw - 40px))}
 .site-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--gb);border-radius:16px;background:var(--bg2);color:var(--tx);box-shadow:0 12px 36px var(--sh)}
 .site-notice p{margin:0;font-size:.88rem}
@@ -145,19 +146,59 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opa
 .download-kicker{display:flex;align-items:center;gap:8px;color:var(--ac2);font:700 .65rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 .download-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px color-mix(in srgb,var(--ok) 75%,transparent)}
 #dlg .download-action{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:66px;padding:10px 12px 10px 18px;border:1px solid rgba(202,245,255,.34);border-radius:999px;background:linear-gradient(135deg,rgba(190,239,255,.2),rgba(99,203,255,.14) 52%,rgba(164,178,255,.16));color:#effbff;-webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 28px -18px rgba(67,195,255,.72);text-align:left;transition:opacity .25s,filter .25s,transform .25s,border-color .25s,background .25s,box-shadow .25s}
-#dlg .download-action--zip{background:linear-gradient(135deg,rgba(201,239,255,.17),rgba(120,194,255,.13) 50%,rgba(192,190,255,.19))}
+#dlg .download-action--setup{border-color:#6ee7b7;background:linear-gradient(135deg,#047857,#065f46);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 28px -18px rgba(40,224,153,.72)}
+#dlg .download-action--zip{border-color:#d8b4fe;background:linear-gradient(135deg,#6d28d9,#5b21b6);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 28px -18px rgba(166,99,255,.72)}
 #dlg .download-action:hover{transform:translateY(-2px);border-color:rgba(222,249,255,.72);background:linear-gradient(135deg,rgba(206,244,255,.3),rgba(99,203,255,.22) 52%,rgba(164,178,255,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 30px -18px rgba(67,195,255,.9)}
+#dlg .download-action--setup:hover{border-color:#a7f3d0;background:linear-gradient(135deg,#065f46,#047857);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 30px -18px rgba(40,224,153,.92)}
+#dlg .download-action--zip:hover{border-color:#e9d5ff;background:linear-gradient(135deg,#5b21b6,#6d28d9);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 30px -18px rgba(166,99,255,.92)}
 :root[data-theme="light"] #dlg .download-action{border-color:rgba(71,137,176,.3);background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(199,238,255,.84) 52%,rgba(226,233,255,.86));color:#12334a;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(83,143,179,.12),0 10px 24px -16px rgba(50,119,164,.48)}
-:root[data-theme="light"] #dlg .download-action--zip{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(205,235,255,.82) 48%,rgba(229,224,255,.86))}
+:root[data-theme="light"] #dlg .download-action--setup{border-color:#6ee7b7;background:linear-gradient(135deg,#047857,#065f46);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 10px 24px -16px rgba(31,145,98,.5)}
+:root[data-theme="light"] #dlg .download-action--zip{border-color:#d8b4fe;background:linear-gradient(135deg,#6d28d9,#5b21b6);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 10px 24px -16px rgba(125,75,183,.5)}
 :root[data-theme="light"] #dlg .download-action:hover{border-color:rgba(57,128,171,.55);background:linear-gradient(135deg,#fff,rgba(188,231,251,.94) 52%,rgba(216,221,255,.94));box-shadow:inset 0 1px 0 #fff,0 14px 28px -16px rgba(50,119,164,.6)}
+:root[data-theme="light"] #dlg .download-action--setup:hover{border-color:#a7f3d0;background:linear-gradient(135deg,#065f46,#047857);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 28px -16px rgba(31,145,98,.62)}
+:root[data-theme="light"] #dlg .download-action--zip:hover{border-color:#e9d5ff;background:linear-gradient(135deg,#5b21b6,#6d28d9);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 28px -16px rgba(125,75,183,.62)}
 .download-action-copy{display:grid;gap:3px;min-width:0}
 .download-action-copy strong{font-size:.76rem;line-height:1.3}
 .download-action-copy small{overflow-wrap:anywhere;color:rgba(232,249,255,.78);font:500 .59rem/1.35 "JetBrains Mono",ui-monospace,monospace}
 :root[data-theme="light"] .download-action-copy small{color:#48677b}
 .download-action-icon{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .download-action-icon-wrap{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid rgba(224,248,255,.28);border-radius:50%;background:rgba(226,248,255,.13);color:inherit;transition:transform .25s,background .25s}
+#dlg .download-action--setup .download-action-icon-wrap{border-color:#6ee7b7;background:#059669;color:#fff}
+#dlg .download-action--zip .download-action-icon-wrap{border-color:#d8b4fe;background:#7c3aed;color:#fff}
 #dlg .download-action:hover .download-action-icon-wrap{transform:translateY(-1px);background:rgba(226,248,255,.24)}
+#dlg .download-action--setup:hover .download-action-icon-wrap{background:#047857}
+#dlg .download-action--zip:hover .download-action-icon-wrap{background:#6d28d9}
 :root[data-theme="light"] .download-action-icon-wrap{border-color:rgba(67,128,162,.22);background:rgba(255,255,255,.58)}
+.download-progress{display:grid;gap:12px;padding:14px;border:1px solid color-mix(in srgb,var(--ac2) 28%,var(--gb));border-radius:18px;background:color-mix(in srgb,var(--ac2) 6%,var(--bg2))}
+.download-progress[hidden]{display:none}
+.download-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.72rem;font-weight:700}
+.download-progress-count{color:var(--ac2);font:700 .65rem/1 "JetBrains Mono",ui-monospace,monospace}
+.download-progress-track{height:4px;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--tx) 12%,transparent)}
+.download-progress-track>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--ac3),var(--ac2));box-shadow:0 0 12px color-mix(in srgb,var(--ac2) 65%,transparent);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.download-progress-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.download-progress-steps li{display:flex;align-items:center;gap:6px;min-width:0;color:var(--t2);font:500 .58rem/1.35 "JetBrains Mono",ui-monospace,monospace;transition:color .2s}
+.download-step-marker{display:grid;place-items:center;flex:none;width:19px;height:19px;border:1px solid var(--gb);border-radius:50%;font-size:.58rem}
+.download-progress-steps li.is-current{color:var(--tx)}
+.download-progress-steps li.is-current .download-step-marker{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 18%,transparent);color:var(--ac2);box-shadow:0 0 12px color-mix(in srgb,var(--ac2) 32%,transparent)}
+.download-progress-steps li.is-done .download-step-marker{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.download-action[aria-disabled="true"]{opacity:1;pointer-events:none;cursor:progress}
+.cmd-guide-shell{border-color:color-mix(in srgb,var(--ac2) 28%,var(--gb));background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--ac2) 9%,transparent),transparent 42%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--ac3) 9%,transparent),transparent 44%),var(--gl)}
+.cmd-guide-title{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.12}
+.cmd-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:20px}
+.cmd-guide-card{min-width:0;padding:clamp(14px,1.5vw,20px);border:1px solid var(--gb);border-radius:18px;background:color-mix(in srgb,var(--bg2) 72%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 10%,transparent),0 16px 38px -28px var(--sh)}
+.cmd-guide-card h3{margin:9px 0 5px;font-size:1.05rem;font-weight:800;letter-spacing:-.025em}
+.cmd-guide-card>p{margin:0;color:var(--t2);font-size:.81rem;line-height:1.55}
+.cmd-guide-code{overflow:hidden;margin-top:12px;border:1px solid color-mix(in srgb,var(--ac2) 23%,var(--gb));border-radius:14px;background:color-mix(in srgb,#030712 86%,var(--bg2))}
+.cmd-guide-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-bottom:1px solid var(--gb);color:var(--t2);font:600 .58rem/1.35 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.025em}
+.cmd-guide-code-head>span{min-width:0;overflow-wrap:anywhere}
+.cmd-guide-copy{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:38px;padding:6px 9px;border:1px solid color-mix(in srgb,var(--ac2) 36%,var(--gb));border-radius:999px;background:color-mix(in srgb,var(--ac2) 11%,var(--bg2));color:var(--tx);font:700 .65rem/1 "Inter",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.cmd-guide-copy:hover{transform:translateY(-1px);border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 19%,var(--bg2))}
+.cmd-guide-code pre{overflow-x:auto;margin:0;padding:11px 12px;color:var(--ac2);font:500 clamp(.62rem,.72vw,.69rem)/1.65 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.cmd-guide-code code{padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:700}
+.cmd-guide-note{margin-top:16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ok) 24%,var(--gb));border-radius:16px;background:color-mix(in srgb,var(--ok) 5%,transparent);color:var(--t2);font-size:.78rem;line-height:1.55}
+.cmd-guide-note strong{color:var(--tx)}
+@media(max-width:767px){.cmd-guide-grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}.cmd-guide-code-head{font-size:.55rem}.cmd-guide-copy{min-height:42px;padding-inline:8px}.cmd-guide-code pre{font-size:.63rem;padding:10px}.cmd-guide-note{padding:11px 12px}}
+@media(max-width:380px){.cmd-guide-code-head{gap:5px;padding:6px 7px}.cmd-guide-code-head>span{font-size:.52rem}.cmd-guide-copy{gap:4px;padding-inline:7px;font-size:.61rem}.cmd-guide-code pre{font-size:.59rem;padding:9px}}
 .modal-surface{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
 .folder-card{min-width:0;text-align:left;cursor:pointer}
 .folder-card:focus-visible{outline-offset:4px}
@@ -227,8 +268,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .dev-profile-badge .i{width:.9rem;height:.9rem;color:var(--ok)}
 .dev-stack-chip{display:inline-flex;align-items:center;gap:.45rem}
 .dev-stack-chip .i{width:1rem;height:1rem;color:var(--ac2)}
-#dev .developer-bio{font-family:"Caveat","Segoe Print",cursive;font-size:clamp(1.2rem,2vw,1.45rem);font-weight:500;line-height:1.45;letter-spacing:.01em}
-@media(max-width:767px){#dev .dev-profile-head{flex-direction:column;gap:1.35rem;text-align:center}#dev .dev-profile-meta{display:flex;flex-direction:column;align-items:center}}
+#dev .developer-bio{font-family:"Handlee","Segoe Print",cursive;font-size:clamp(1.2rem,2vw,1.45rem);font-weight:400;line-height:1.45;letter-spacing:.01em}
+#dev .developer-bio-name{font-weight:700;color:var(--tx)}
+@media(max-width:767px){#dev .dev-profile-head{flex-direction:column;gap:1.35rem;text-align:center}#dev .dev-profile-meta{display:flex;flex-direction:column;align-items:center}#dev .developer-bio{font-size:clamp(1.3rem,5.3vw,1.45rem);line-height:1.4}}
+#feedback .mqm{padding-block:8px 14px}
+#feedback .mq{align-items:flex-start}
+#feedback .feedback-message-row{display:flex;align-items:flex-start;gap:8px;flex:none;width:min(360px,88vw)}
+#feedback .feedback-bubble{position:relative;isolation:isolate;overflow:visible;flex:1;min-width:0;padding:11px 14px;border:1px solid color-mix(in srgb,var(--ok) 20%,var(--gb));border-radius:5px 18px 18px 18px;background:linear-gradient(145deg,color-mix(in srgb,var(--bg2) 90%,var(--gl)),color-mix(in srgb,var(--ok) 8%,var(--bg2)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 15%,transparent),0 10px 24px -19px color-mix(in srgb,var(--ok) 26%,var(--sh))}
+#feedback .feedback-bubble::after{border-radius:inherit}
+#feedback .feedback-bubble::before{position:absolute;top:8px;left:-5px;width:10px;height:10px;background:color-mix(in srgb,var(--bg2) 90%,var(--gl));clip-path:polygon(100% 0,100% 100%,0 0);content:"";pointer-events:none}
+#feedback .feedback-bubble>*{position:relative;z-index:1}
+#feedback .feedback-message,#feedback .feedback-author{font-family:"Itim","Segoe Print",cursive;font-size:clamp(.98rem,1.02vw,1.08rem);line-height:1.38;letter-spacing:0}
+#feedback .feedback-message{font-weight:400}
+#feedback .feedback-author{margin:0 0 5px;color:var(--ok);font-weight:700}
+#feedback .feedback-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-top:3px;border:1px solid color-mix(in srgb,var(--ok) 38%,var(--gb));border-radius:50%;background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 19%,var(--bg2)),color-mix(in srgb,var(--ac2) 12%,var(--bg2)));color:var(--ok);font:700 .72rem/1 "Inter",sans-serif;box-shadow:0 4px 12px -8px var(--sh)}
+@media(max-width:767px){#feedback .feedback-message-row{width:min(340px,88vw);gap:7px}#feedback .feedback-bubble{padding:10px 12px}#feedback .feedback-message,#feedback .feedback-author{font-size:.98rem}#feedback .feedback-avatar{width:27px;height:27px}}
 .footer-link{display:inline-flex;align-items:center;min-height:26px;transition:color .2s,transform .2s}
 .footer-link:hover{color:var(--tx);transform:translateX(3px)}
 .footer-heading{color:var(--tx);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -911,7 +965,48 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   <h2 class="mt-4 text-4xl md:text-5xl font-black tracking-tight">Get <span class="vector-wordmark">Ghost Eye</span> <span class="grad">8.0</span></h2>
   <p class="mt-3" style="color:var(--t2)">Ghost Eye 8.0 installer includes the app and bundled Python runtime; no separate Python install is needed. Request your machine-bound license after installation.</p>
   <button id="dlb" class="btn pri text-lg mt-7 mg"><svg class="i"><use href="#dl"/></svg>Download for Windows</button>
+  <p class="mt-4 text-sm" style="color:var(--t2)">Prefer Command Prompt? <a class="text-[var(--ac2)] underline underline-offset-4" href="#cmd-guide">View copy-ready CMD instructions</a>.</p>
   <div class="mt-8 grid sm:grid-cols-3 gap-3 text-sm text-left" id="req"></div>
+ </div>
+</section>
+
+<!-- COMMAND-LINE DOWNLOAD & TRANSFER GUIDE -->
+<section id="cmd-guide" class="max-w-6xl mx-auto px-4 sm:px-5 py-8 md:py-12" aria-labelledby="cmdGuideTitle">
+ <div class="cmd-guide-shell rv g rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8">
+  <div class="max-w-3xl">
+   <div class="eyebrow"><svg class="i"><use href="#cmd"/></svg>Command Prompt guide</div>
+   <h2 id="cmdGuideTitle" class="cmd-guide-title mt-2 font-black tracking-tight">Download or copy the setup <span class="grad">with commands.</span></h2>
+   <p class="mt-2 max-w-2xl text-sm leading-relaxed" style="color:var(--t2)">Open Command Prompt with <code class="mono">Win+R</code> → type <code class="mono">cmd</code> → Enter. Choose an option, click <strong>Copy</strong>, click inside CMD, paste with <code class="mono">Ctrl+V</code>, then press Enter. The installer is saved in this PC's Downloads folder.</p>
+  </div>
+  <div class="cmd-guide-grid">
+   <article class="cmd-guide-card">
+    <span class="tag">Option 1 · Internet</span>
+    <h3>Download from the official site</h3>
+    <p>Use this when the PC has internet access. It downloads to a temporary file first, then reports success and displays the saved file's path and size.</p>
+    <div class="cmd-guide-code">
+     <div class="cmd-guide-code-head"><span>CMD · paste, then press Enter</span><button class="cmd-guide-copy" type="button" data-copy-command="cmdDownloadCommand" aria-label="Copy download command"><svg class="i"><use href="#cp"/></svg><span>Copy</span></button></div>
+     <pre><code id="cmdDownloadCommand">if not exist "%USERPROFILE%\Downloads" mkdir "%USERPROFILE%\Downloads"
+curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe.part" "https://phoenix28-company.github.io/Ghost-Eye/downloads/Ghost_Eye-setup.exe" &amp;&amp; move /y "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe.part" "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe" &gt;nul &amp;&amp; echo Download successful. Saved to: "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe" &amp;&amp; dir /-c "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe"</code></pre>
+    </div>
+   </article>
+   <article class="cmd-guide-card">
+    <span class="tag">Option 2 · USB or shared folder</span>
+    <h3>Copy an existing installer to this PC</h3>
+    <p>Use this when the installer is already on a USB drive or in a trusted shared folder. After pasting and pressing Enter, type the full source path at the prompt and press Enter again. Enter the path without surrounding quotes.</p>
+    <div class="cmd-guide-code">
+     <div class="cmd-guide-code-head"><span>CMD · paste, then enter source path</span><button class="cmd-guide-copy" type="button" data-copy-command="cmdCopyCommand" aria-label="Copy file transfer command"><svg class="i"><use href="#cp"/></svg><span>Copy</span></button></div>
+     <pre><code id="cmdCopyCommand">powershell.exe -NoProfile -Command "$source = Read-Host 'Full path to Ghost_Eye-setup.exe on USB/shared folder'; if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw 'Installer not found at that path.' }; $destination = Join-Path $env:USERPROFILE 'Downloads\Ghost_Eye-setup.exe'; New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null; Copy-Item -LiteralPath $source -Destination $destination -Force -ErrorAction Stop; $file = Get-Item -LiteralPath $destination; Write-Host ('Copy successful (' + $file.Length + ' bytes). Saved to: ' + $file.FullName)"</code></pre>
+    </div>
+    <p class="mt-3 text-xs" style="color:var(--t2)">Example source path: <code class="mono">E:\Ghost_Eye-setup.exe</code>. If a file with that name is already in Downloads, this replaces it.</p>
+   </article>
+  </div>
+  <div class="cmd-guide-note"><strong>Where it goes:</strong> after a successful download or copy, the installer is saved as <code class="mono">%USERPROFILE%\Downloads\Ghost_Eye-setup.exe</code>. The success message displays that full path; the download option also lists the file size. Click <strong>Copy command</strong> below, paste it into the same Command Prompt window, and press Enter to open the setup wizard.
+   <div class="cmd-guide-code">
+    <div class="cmd-guide-code-head"><span>CMD · launch setup wizard</span><button class="cmd-guide-copy" type="button" data-copy-command="cmdLaunchCommand" aria-label="Copy launch command"><svg class="i"><use href="#cp"/></svg><span>Copy</span></button></div>
+    <pre><code id="cmdLaunchCommand">start "" "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe"</code></pre>
+   </div>
+   <p class="mt-3 mb-0">This path is where the installer file is saved, not the app's installation folder. After you run setup, the default app folder is <code class="mono">%LOCALAPPDATA%\Programs\Ghost Eye</code>; the installer may let you choose another location. The copy option transfers a file already accessible to this PC; use a USB drive or trusted shared folder to move it between PCs. These commands do not install silently or bypass Windows security warnings. The current installer is unsigned.</p>
+  </div>
  </div>
 </section>
 
@@ -1049,6 +1144,16 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   <a id="setupDownload" href="./downloads/Ghost_Eye-setup.exe" download="Ghost_Eye-setup.exe" class="btn pri download-action download-action--setup"><span class="download-action-copy"><strong>Download installer</strong><small>Ghost_Eye-setup.exe</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
   <a id="dla" href="./downloads/Ghost_Eye-Release.zip" download="Ghost_Eye-Release.zip" class="btn cy download-action download-action--zip"><span class="download-action-copy"><strong>Download ZIP</strong><small>Includes installer + README</small></span><span class="download-action-icon-wrap" aria-hidden="true"><svg class="download-action-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span></a>
  </div>
+ <div id="downloadProgress" class="download-progress mt-4" role="status" aria-live="polite" hidden>
+  <div class="download-progress-heading"><span id="downloadProgressLabel">Preparing download</span><span id="downloadProgressCount" class="download-progress-count">01 / 03</span></div>
+  <div class="download-progress-track" role="progressbar" aria-label="Download preparation" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="downloadProgressBar"></span></div>
+  <ol class="download-progress-steps">
+   <li data-download-step="0"><span class="download-step-marker">1</span><span>Confirm file</span></li>
+   <li data-download-step="1"><span class="download-step-marker">2</span><span>Prepare link</span></li>
+   <li data-download-step="2"><span class="download-step-marker">3</span><span>Start download</span></li>
+  </ol>
+ </div>
+ <p class="mt-3 text-[11px] leading-relaxed" style="color:var(--t2)">Prefer Command Prompt? <a href="#cmd-guide">See copy-ready commands</a>.</p>
  <p class="mt-3 text-[11px] leading-relaxed" style="color:var(--t2)">A license is not included. After installation, request a machine-bound license for this PC.</p>
 </div></dialog>
 
@@ -1118,6 +1223,18 @@ const ic=(n,c='')=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HOVER=matchMedia('(hover:hover)').matches;
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const toast=m=>{$('#tt').textContent=m;const t=$('#toast');t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+$$('[data-copy-command]').forEach(button=>button.addEventListener('click',async()=>{
+ const command=$(`#${button.dataset.copyCommand}`);
+ if(!command){console.error('Ghost Eye could not find the command to copy.');toast('Could not find that command');return}
+ if(!navigator.clipboard||!navigator.clipboard.writeText){toast('Clipboard unavailable. Select the command and copy it manually.');return}
+ try{
+  await navigator.clipboard.writeText(command.textContent.trim());
+  const label=$('span',button);label.textContent='Copied!';
+  button.setAttribute('aria-label','Command copied to clipboard');
+  toast('Command copied to clipboard');
+  setTimeout(()=>{label.textContent='Copy';button.setAttribute('aria-label','Copy command')},1800);
+ }catch(error){console.warn('Ghost Eye could not copy the command.',error);toast('Could not copy. Select the command and copy it manually.')}
+}));
 addEventListener('ghost-eye-accent-change',e=>toast(e.detail.name+' accent applied'));
 
 /* ===== EDIT ME ===== */
@@ -1393,12 +1510,13 @@ const lk=(h,i,l)=>h?`<a href="${esc(h)}" target="_blank" rel="noopener" class="b
 const kk=s=>`<span style="color:var(--ac2)">"${s}"</span>`,vv=s=>`<span style="color:var(--ok)">"${esc(s)}"</span>`;
 const jl=['<span style="color:var(--t2)">{</span>',`  ${kk('name')}: ${vv(DEV.name)},`,`  ${kk('ships')}: ${vv('Ghost Eye 8.0')},`,`  ${kk('values')}: [${DEV.values.map(vv).join(', ')}],`,`  ${kk('contact')}: ${vv(CONTACT_EMAIL)}`,'<span class="ty" style="color:var(--t2)">}</span>'].join('\n');
 const stackIcons=['win','code','lock','key','cap'];
-$('#dev').innerHTML=`<div class="rv g beam rounded-[2rem] p-7 md:p-9 lg:col-span-2 flex flex-col"><div class="dev-profile-head"><div class="ava"><span class="dev-avatar-icon dev-avatar-icon--code" aria-hidden="true">${ic('code')}</span><span class="dev-avatar-icon dev-avatar-icon--cpu" aria-hidden="true">${ic('cpu')}</span><img src="./images/Developer.png" alt="${esc(DEV.name)}, ${esc(DEV.role)}" width="106" height="106" loading="lazy" decoding="async"></div><div class="dev-profile-meta"><div class="dev-profile-kicker">${ic('term')}<span>GHOST EYE / TECH PROFILE</span></div><h3 class="mt-3 text-3xl font-black tracking-tight">${esc(DEV.name)}</h3><div class="dev-profile-role">${ic('cpu')}<span>${esc(DEV.role)}</span></div><span class="dev-profile-badge">${ic('lock')}<span>Windows 10/11 · Local-first</span></span></div></div><p class="developer-bio mt-5 text-sm leading-relaxed" style="color:var(--t2)">${esc(DEV.bio)}</p><div class="mt-6 flex flex-wrap gap-2"><a href="${gmailCompose()}" target="_blank" rel="noopener" class="btn cy !py-2.5 text-sm">${ic('mail')}Email</a>${lk(DEV.links.github,'code','GitHub')}${lk(DEV.links.website,'globe','Website')}${lk(DEV.links.linkedin,'users','LinkedIn')}</div></div>
+const developerBio=esc(DEV.bio).replace(esc(DEV.name),`<strong class="developer-bio-name">${esc(DEV.name)}</strong>`).replace(esc('Ghost Eye 8.0'),'<strong class="developer-bio-name">Ghost Eye 8.0</strong>');
+$('#dev').innerHTML=`<div class="rv g beam rounded-[2rem] p-7 md:p-9 lg:col-span-2 flex flex-col"><div class="dev-profile-head"><div class="ava"><span class="dev-avatar-icon dev-avatar-icon--code" aria-hidden="true">${ic('code')}</span><span class="dev-avatar-icon dev-avatar-icon--cpu" aria-hidden="true">${ic('cpu')}</span><img src="./images/Developer.png" alt="${esc(DEV.name)}, ${esc(DEV.role)}" width="106" height="106" loading="lazy" decoding="async"></div><div class="dev-profile-meta"><div class="dev-profile-kicker">${ic('term')}<span>GHOST EYE / TECH PROFILE</span></div><h3 class="mt-3 text-3xl font-black tracking-tight">${esc(DEV.name)}</h3><div class="dev-profile-role">${ic('cpu')}<span>${esc(DEV.role)}</span></div><span class="dev-profile-badge">${ic('lock')}<span>Windows 10/11 · Local-first</span></span></div></div><p class="developer-bio mt-5 text-sm leading-relaxed" style="color:var(--t2)">${developerBio}</p><div class="mt-6 flex flex-wrap gap-2"><a href="${gmailCompose()}" target="_blank" rel="noopener" class="btn cy !py-2.5 text-sm">${ic('mail')}Email</a>${lk(DEV.links.github,'code','GitHub')}${lk(DEV.links.website,'globe','Website')}${lk(DEV.links.linkedin,'users','LinkedIn')}</div></div>
 <div class="lg:col-span-3 grid gap-4 content-start">
 <div class="rv g rounded-3xl overflow-hidden" style="--d:.1s"><div class="flex items-center gap-2 px-5 py-3 border-b text-xs mono" style="border-color:var(--gb);color:var(--t2)"><i class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></i><span class="ml-2">about.json</span></div><pre class="p-5 text-sm mono overflow-x-auto hs leading-7 m-0">${jl}</pre></div>
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">${[[17,'modules'],[20,'primary actions'],[31,'advanced tools'],[24,'MB setup (rounded)']].map((s,k)=>`<div class="rv g card-lift rounded-2xl p-4 text-center" style="--d:${.15+k*.06}s"><div class="text-3xl font-black" data-n="${s[0]}">0</div><div class="text-xs mt-1" style="color:var(--t2)">${s[1]}</div></div>`).join('')}</div>
 <div class="rv g rounded-3xl p-6" style="--d:.2s"><div class="font-semibold flex items-center gap-2">${ic('wr','text-[var(--ac2)]')}Built around</div><div class="mt-4 flex flex-wrap gap-2">${DEV.stack.map((s,k)=>`<span class="chip dev-stack-chip rounded-full px-3.5 py-1.5 text-sm">${ic(stackIcons[k])}<span>${esc(s)}</span></span>`).join('')}</div></div></div>`;
-const tc=TESTI.map(t=>`<figure class="g rounded-3xl p-6 w-[290px] md:w-[360px] flex-none m-0"><div class="flex justify-between items-center"><div class="flex gap-0.5 text-[var(--ac)] [&_svg]:fill-current">${ic('star','!w-4 !h-4').repeat(5)}</div><span class="tag">sample</span></div><blockquote class="mt-3 text-sm m-0 whitespace-normal">${esc(t[1])}</blockquote><figcaption class="mt-4 text-xs font-semibold" style="color:var(--t2)">${esc(t[0])}</figcaption></figure>`).join('');
+const tc=TESTI.map(t=>`<figure class="feedback-message-row m-0"><span class="feedback-avatar" aria-hidden="true">${esc(t[0].charAt(0))}</span><div class="feedback-bubble g"><div class="feedback-author">${esc(t[0])}</div><blockquote class="feedback-message m-0 whitespace-normal">${esc(t[1])}</blockquote></div></figure>`).join('');
 $('#tm').innerHTML=tc+tc;
 
 const tw=(el,a,b,d,sfx='')=>{const t0=performance.now();(function f(t){const p=Math.min((t-t0)/d,1);el.textContent=Math.round(a+(b-a)*(1-Math.pow(1-p,3)))+sfx;p<1&&requestAnimationFrame(f)})(t0)};
@@ -1470,6 +1588,38 @@ $('#thMobile').onclick=flip;
 const dlg=$('#dlg');
 $('#dlb').onclick=()=>dlg.showModal();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const downloadLinks=$$('#setupDownload, #dla'),downloadProgress=$('#downloadProgress'),downloadProgressLabel=$('#downloadProgressLabel'),downloadProgressCount=$('#downloadProgressCount'),downloadProgressBar=$('#downloadProgressBar'),downloadProgressTrack=$('[role=progressbar]',downloadProgress);
+const downloadStages=['Confirming your file','Preparing your download link','Starting your download'];
+let downloadTimer,downloadRun=0,downloadPreparing=false,allowDownloadClick=false;
+const resetDownloadProgress=()=>{
+ clearTimeout(downloadTimer);downloadTimer=undefined;downloadRun++;downloadPreparing=false;
+ downloadLinks.forEach(link=>link.setAttribute('aria-disabled','false'));
+ downloadProgress.hidden=true;downloadProgressLabel.textContent=downloadStages[0];downloadProgressCount.textContent='01 / 03';downloadProgressBar.style.width='0%';downloadProgressTrack.setAttribute('aria-valuenow','0');
+ $$('[data-download-step]',downloadProgress).forEach((step,index)=>{step.classList.remove('is-current','is-done');step.removeAttribute('aria-current');if(index===0)step.setAttribute('aria-current','step')});
+};
+const showDownloadStage=index=>{
+ downloadProgressLabel.textContent=downloadStages[index];downloadProgressCount.textContent=`0${index+1} / 03`;downloadProgressBar.style.width=`${(index+1)/downloadStages.length*100}%`;downloadProgressTrack.setAttribute('aria-valuenow',String(index+1));
+ $$('[data-download-step]',downloadProgress).forEach((step,stepIndex)=>{step.classList.toggle('is-current',stepIndex===index);step.classList.toggle('is-done',stepIndex<index);if(stepIndex===index)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current')});
+};
+downloadLinks.forEach(link=>link.addEventListener('click',event=>{
+ if(allowDownloadClick)return;
+ event.preventDefault();
+ if(downloadPreparing)return;
+ downloadPreparing=true;downloadProgress.hidden=false;downloadLinks.forEach(item=>item.setAttribute('aria-disabled','true'));
+ const run=++downloadRun;
+ const advance=index=>{
+  if(run!==downloadRun)return;
+  showDownloadStage(index);
+  if(index<downloadStages.length-1){downloadTimer=setTimeout(()=>advance(index+1),650);return}
+  downloadTimer=setTimeout(()=>{
+   if(run!==downloadRun)return;
+   downloadPreparing=false;downloadLinks.forEach(item=>item.setAttribute('aria-disabled','false'));
+   downloadProgressLabel.textContent='Your download is starting';allowDownloadClick=true;link.click();allowDownloadClick=false;
+  },650);
+ };
+ advance(0);
+}));
+dlg.addEventListener('close',resetDownloadProgress);
 
 /* ---- contact form (opens the visitor's email app) ---- */
 $('#cf').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),m=f.m.value.trim();if(!n||!m){toast('Please add your name and message');return}
