@@ -444,7 +444,7 @@
         }
       }
     }, true, 'install-notice');
-    setTimeout(() => dismissNotice(notice), 5000);
+    setTimeout(() => dismissNotice(notice), 3000);
   };
   addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();

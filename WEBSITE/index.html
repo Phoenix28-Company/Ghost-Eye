@@ -51,13 +51,13 @@ code{padding:.08em .3em;border:1px solid color-mix(in srgb,var(--ac2) 20%,var(--
 .site-notice p{margin:0;font-size:.88rem}
 .site-notice button{flex:none;padding:7px 12px;border:0;border-radius:999px;background:var(--ac2);color:#fff;font-weight:700;cursor:pointer}
 .site-notice .dismiss{padding:5px 9px;background:transparent;color:var(--t2)}
-.site-notice.install-notice{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;overflow:hidden;padding:15px;border:1px solid color-mix(in srgb,var(--ac2) 30%,var(--gb));border-radius:20px;background:linear-gradient(140deg,color-mix(in srgb,var(--bg2) 78%,var(--ac2) 22%),color-mix(in srgb,var(--bg2) 91%,var(--ac3) 9%));-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 30%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tx) 5%,transparent),0 22px 58px -24px var(--sh),0 0 30px -20px var(--ac2);animation:install-notice-in .42s cubic-bezier(.2,.8,.2,1) both}
-.site-notice.install-notice::before{content:"";position:absolute;z-index:1;left:15px;top:14px;width:40px;height:40px;background:url("./icons/favicon-32x32.png") center/32px no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ac2) 30%,transparent));pointer-events:none}
-.site-notice.install-notice::after{content:"GHOST EYE  /  QUICK ACCESS";position:absolute;top:21px;left:64px;color:var(--ac2);font:700 .61rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em}
-.site-notice.install-notice p{grid-column:1/-1;padding:2.1rem 2px 0;color:var(--tx);font-size:.8rem;line-height:1.55}
-.site-notice.install-notice button:not(.dismiss){grid-column:1;justify-self:start;min-height:30px;margin-top:11px;padding:6px 12px;border:1px solid color-mix(in srgb,var(--ac2) 42%,var(--gb));border-radius:999px;background:linear-gradient(130deg,color-mix(in srgb,var(--ac2) 18%,transparent),color-mix(in srgb,var(--ac3) 13%,transparent));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:var(--tx);font-size:.7rem;font-weight:800;letter-spacing:.025em;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 22%,transparent),0 5px 16px -10px var(--ac2);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.site-notice.install-notice{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;width:min(360px,100%);justify-self:end;overflow:hidden;padding:12px;border:1px solid color-mix(in srgb,var(--ac2) 30%,var(--gb));border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--bg2) 78%,var(--ac2) 22%),color-mix(in srgb,var(--bg2) 91%,var(--ac3) 9%));-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 30%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tx) 5%,transparent),0 22px 58px -24px var(--sh),0 0 30px -20px var(--ac2);animation:install-notice-in .42s cubic-bezier(.2,.8,.2,1) both}
+.site-notice.install-notice::before{content:"";position:absolute;z-index:1;left:12px;top:11px;width:34px;height:34px;background:url("./icons/favicon-32x32.png") center/28px no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ac2) 30%,transparent));pointer-events:none}
+.site-notice.install-notice::after{content:"GHOST EYE  /  QUICK ACCESS";position:absolute;top:18px;left:58px;color:var(--ac2);font:700 .59rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em}
+.site-notice.install-notice p{grid-column:1/-1;padding:1.9rem 2px 0;color:var(--tx);font-size:.78rem;line-height:1.5}
+.site-notice.install-notice button:not(.dismiss){grid-column:1;justify-self:start;min-height:28px;margin-top:9px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--ac2) 42%,var(--gb));border-radius:999px;background:linear-gradient(130deg,color-mix(in srgb,var(--ac2) 18%,transparent),color-mix(in srgb,var(--ac3) 13%,transparent));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:var(--tx);font-size:.68rem;font-weight:800;letter-spacing:.025em;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 22%,transparent),0 5px 16px -10px var(--ac2);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
 .site-notice.install-notice button:not(.dismiss):hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--ac2) 68%,var(--gb));background:linear-gradient(130deg,color-mix(in srgb,var(--ac2) 27%,transparent),color-mix(in srgb,var(--ac3) 18%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 28%,transparent),0 8px 20px -10px var(--ac2)}
-.site-notice.install-notice button.dismiss{grid-column:2;grid-row:2;align-self:end;width:30px;height:30px;padding:0;border:1px solid var(--gb);border-radius:10px;background:color-mix(in srgb,var(--bg2) 65%,transparent);color:var(--t2);font-size:1rem;line-height:1;transition:color .2s,border-color .2s,background .2s}
+.site-notice.install-notice button.dismiss{grid-column:2;grid-row:2;align-self:end;width:28px;height:28px;padding:0;border:1px solid var(--gb);border-radius:9px;background:color-mix(in srgb,var(--bg2) 65%,transparent);color:var(--t2);font-size:1rem;line-height:1;transition:color .2s,border-color .2s,background .2s}
 .site-notice.install-notice button.dismiss:hover{border-color:color-mix(in srgb,var(--ac2) 48%,var(--gb));background:color-mix(in srgb,var(--ac2) 10%,var(--bg2));color:var(--tx)}
 .site-notice.install-notice.is-shattering{overflow:visible;pointer-events:none;animation:install-card-shatter .66s ease-in forwards}
 .site-notice.install-notice.is-shattering::before,.site-notice.install-notice.is-shattering::after,.site-notice.install-notice.is-shattering>:not(.install-shard){animation:install-content-shatter .2s ease-out forwards}
@@ -77,7 +77,8 @@ code{padding:.08em .3em;border:1px solid color-mix(in srgb,var(--ac2) 20%,var(--
 @keyframes install-shard-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.98)}15%{opacity:.95}100%{opacity:0;transform:translate3d(var(--shard-x),var(--shard-y),0) rotate(var(--shard-turn)) scale(.62)}}
 .site-notice.install-notice:focus-within{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 28%,transparent),0 20px 58px -22px var(--sh),0 0 0 2px color-mix(in srgb,var(--ac2) 40%,transparent)}
 @media (max-width:1023px){.site-notices{right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 24px))}}
-@media (max-width:420px){.site-notice.install-notice{padding:14px}.site-notice.install-notice::before{left:14px;top:13px}.site-notice.install-notice::after{left:60px;top:20px}}
+@media (max-width:767px){.site-notices{width:min(310px,calc(100vw - 24px))}.site-notice.install-notice{width:min(300px,100%);padding:9px;border-radius:15px}.site-notice.install-notice::before{left:9px;top:8px;width:28px;height:28px;background-size:24px}.site-notice.install-notice::after{left:43px;top:14px;font-size:.53rem}.site-notice.install-notice p{padding:1.6rem 1px 0;font-size:.7rem;line-height:1.4}.site-notice.install-notice button:not(.dismiss){min-height:26px;margin-top:6px;padding:4px 9px;font-size:.64rem}.site-notice.install-notice button.dismiss{width:24px;height:24px;min-height:24px;padding:0;border-radius:7px}}
+@media (max-width:420px){.site-notices{width:min(290px,calc(100vw - 20px))}.site-notice.install-notice{width:min(280px,100%);padding:8px}.site-notice.install-notice::before{left:8px;top:7px}.site-notice.install-notice::after{left:42px;top:13px}}
 @media (prefers-reduced-motion:reduce){.site-notice.install-notice{animation:none}.site-notice.install-notice.is-shattering{opacity:0;animation:none}.site-notice.install-notice.is-shattering .install-shard{display:none}.site-notice.install-notice button:not(.dismiss){transition:none}}
 .i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* glass */
@@ -349,11 +350,11 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  #pl>.plan-card.is-featured::before{content:"";position:absolute;inset:-8px;z-index:-1;border:1px solid color-mix(in srgb,var(--ac2) 38%,transparent);border-radius:inherit;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac2) 6%,transparent),0 0 38px color-mix(in srgb,var(--ac2) 22%,transparent);pointer-events:none}
 }
 @media (max-width:767px){
- html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
- body{padding-top:calc(68px + env(safe-area-inset-top,0px))}
+ html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+ body{padding-top:calc(68px + env(safe-area-inset-top,0px));padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
  main>section{scroll-margin-top:16px}
  main>section:not(#feedback){padding-top:clamp(2.75rem,9vw,4rem);padding-bottom:clamp(2.75rem,9vw,4rem)}
- main>section[id="contact"]{padding-bottom:2rem}
+ main>section[id="contact"]{padding-bottom:calc(2rem + 118px + env(safe-area-inset-bottom,0px))}
  main h2{font-size:clamp(1.8rem,8vw,2.65rem);line-height:1.1}
  main p{overflow-wrap:anywhere}
  .mobile-dock a:active{transform:scale(.94)}
@@ -391,7 +392,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 #galleryDialog .gallery-modal-frame .gallery-image-placeholder{position:sticky;left:0;min-height:200px}
 @media (prefers-reduced-motion:reduce){.gallery-card{animation:none}}
 @media (max-width:380px){
- .mobile-dock{width:calc(100vw - 16px);padding:4px}
+ .mobile-dock{width:calc(100vw - 16px);max-width:460px;padding:4px}
  .mobile-dock a{min-height:44px;font-size:.58rem}
  .mobile-dock a .i{width:1.25rem;height:1.25rem}
  .dock-home-icon{width:1.25rem;height:1.25rem}
@@ -912,7 +913,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 <section id="feedback" class="py-16">
  <div class="max-w-7xl mx-auto px-5"><div class="eyebrow rv">Kind words</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight max-w-3xl">People who tried it, <span class="grad">in their words.</span></h2>
- <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Sample quotes for layout. Replace them with real feedback in the TESTI list in the script.</p></div>
+ <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Real feedback from people who have tested Ghost Eye.</p></div>
  <div class="overflow-hidden mt-10 mqm"><div class="mq" id="tm" style="animation-duration:75s"></div></div>
 </section>
 
@@ -1398,7 +1399,7 @@ $('#folderCopy').onclick=()=>{if(!navigator.clipboard){toast('Clipboard access i
 folderDlg.addEventListener('click',e=>{if(e.target===folderDlg)folderDlg.close()});
 folderDlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&activeFolder>0){e.preventDefault();showFolder(activeFolder-1)}if(e.key==='ArrowRight'&&activeFolder<FOLDERS.length-1){e.preventDefault();showFolder(activeFolder+1)}});
 $('#stats').innerHTML=[[17,'modules'],[20,'main menu actions'],[31,'advanced tools'],[256,'bit AES']].map(([n,l])=>`<div class="g rounded-2xl p-3 text-center"><div class="text-2xl font-bold" data-n="${n}">0</div><div class="text-xs" style="color:var(--t2)">${l}</div></div>`).join('');
-$('#strip').innerHTML=[['shield','AES-256','Vault encryption'],['key','Offline','Signed licensing'],['bolt','19.8 MiB','Setup installer'],['no','Zero','Telemetry required']].map(s=>`<div class="flex flex-col items-center gap-1">${ic(s[0],'!w-7 !h-7 text-[var(--ac2)]')}<div class="text-xl font-bold">${s[1]}</div><div class="text-xs" style="color:var(--t2)">${s[2]}</div></div>`).join('');
+$('#strip').innerHTML=[['shield','AES-256','Vault encryption'],['key','Offline','Signed licensing'],['bolt','23.78 MB','Setup installer'],['no','Zero','Telemetry required']].map(s=>`<div class="flex flex-col items-center gap-1">${ic(s[0],'!w-7 !h-7 text-[var(--ac2)]')}<div class="text-xl font-bold">${s[1]}</div><div class="text-xs" style="color:var(--t2)">${s[2]}</div></div>`).join('');
 $('#bento').innerHTML=F.map((f,k)=>`<article class="feature-card rv g card-lift rounded-3xl p-6" style="--d:${k*.045}s;--feature-accent:var(--${f[2]})"><div class="feature-icon grid place-items-center" aria-hidden="true">${ic(f[0],'!w-6 !h-6')}</div><h3 class="text-xl font-semibold">${f[1]}</h3><p class="text-sm mt-1" style="color:var(--t2)">${f[3]}</p><ul class="mt-4 space-y-2 text-sm">${f[4].map(t=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${t}</li>`).join('')}</ul></article>`).join('');
 const pills=a=>[...Array(2)].map(()=>a.map(x=>`<span class="g rounded-full px-4 py-2 text-sm whitespace-nowrap">${x}</span>`).join('')).join('');
 $('#mq').innerHTML=pills(ALL.map(x=>x[0]));$('#mq2').innerHTML=pills(ALL.map(x=>x[0]).reverse());
