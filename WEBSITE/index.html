@@ -145,6 +145,31 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opa
 .contact-fallback-surface::before{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--ac2) 20%,transparent),transparent 44%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--ac3) 18%,transparent),transparent 42%);pointer-events:none}
 .contact-fallback-surface>*{position:relative;z-index:1}
 .contact-fallback-mark{display:grid;place-items:center;flex:none;width:52px;height:52px;border:1px solid color-mix(in srgb,var(--ac2) 38%,var(--gb));border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 18%,var(--bg2)),color-mix(in srgb,var(--ac3) 14%,var(--bg2)));color:var(--ac2);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 20%,transparent),0 10px 24px -16px var(--ac2)}
+.email-confirmation-mark{border-color:color-mix(in srgb,var(--ok) 42%,var(--gb));background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 18%,var(--bg2)),color-mix(in srgb,var(--ac2) 12%,var(--bg2)));color:var(--ok);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 20%,transparent),0 10px 24px -16px var(--ok)}
+.email-confirmation-surface{width:min(440px,calc(100vw - 24px));padding:clamp(16px,3vw,22px);border-radius:24px}
+.email-confirmation-surface .contact-fallback-mark{width:42px;height:42px;border-radius:14px}
+.email-confirmation-surface h2{margin-top:.55rem;font-size:clamp(1.35rem,2.5vw,1.7rem);line-height:1.15}
+.email-confirmation-surface #emailConfirmationDescription{margin-top:12px;font-size:.88rem;line-height:1.5}
+.email-confirmation-note{margin-top:12px;padding:12px}
+.email-confirmation-note p{margin-top:6px;font-size:.8rem;line-height:1.45}
+.email-confirmation-surface #emailConfirmationDone{min-height:42px;margin-top:12px}
+.cf-field-wrap{position:relative}
+.cf-field-icon{position:absolute;left:1rem;top:50%;width:1rem;height:1rem;transform:translateY(-50%);color:var(--ac2);pointer-events:none}
+.cf-field-icon--top{top:1rem;transform:none}
+.cf-phone-input{font-family:"JetBrains Mono",ui-monospace,monospace;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:var(--tx)}
+.cf-phone-input::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.cf-phone-display{position:absolute;left:2.75rem;right:1rem;top:50%;overflow:hidden;transform:translateY(-50%);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.875rem;line-height:1.25;white-space:pre;color:var(--tx);pointer-events:none}
+.cf-phone-display.is-placeholder{color:var(--t2)}
+@media(max-width:767px){.cf-phone-display{font-size:16px}}
+@media(max-width:480px){
+ .email-confirmation-surface{width:calc(100vw - 32px);padding:16px;border-radius:22px}
+ .email-confirmation-surface>.flex.items-start.gap-4{gap:10px}
+ .email-confirmation-surface .contact-fallback-mark{width:38px;height:38px;border-radius:12px}
+ .email-confirmation-surface h2{font-size:clamp(1.25rem,6vw,1.5rem)}
+ .email-confirmation-surface #emailConfirmationDescription{font-size:.84rem}
+ .email-confirmation-note{padding:10px}
+ .email-confirmation-note p{font-size:.77rem}
+}
 .contact-fallback-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .contact-fallback-actions .btn{min-width:0;min-height:48px;justify-content:center;text-align:center}
 @media(max-width:420px){.contact-fallback-actions{grid-template-columns:minmax(0,1fr)}}
@@ -1049,10 +1074,74 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
   <div><div class="eyebrow">Contact</div><h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight">Need a license or help?</h2><p class="mt-3" style="color:var(--t2)">Run <code class="mono">GHOST_EYE.exe</code>, copy the fingerprint shown, and send it to the admin on WhatsApp or Gmail to request your machine-bound license.</p>
    <div class="mt-5 space-y-3 text-sm"><div class="flex items-center gap-3"><svg class="i text-[var(--ac2)]"><use href="#mail"/></svg><a id="em" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener" class="hover:underline">phoenix28.tech@gmail.com</a></div><div class="flex items-center gap-3"><svg class="i text-[var(--ok)]"><use href="#users"/></svg><a href="https://wa.me/254740312761" target="_blank" rel="noopener" class="hover:underline">WhatsApp admin · 0740312761</a></div></div></div>
   <form id="cf" class="space-y-3" novalidate>
-   <input name="n" required placeholder="Your name" class="w-full rounded-2xl px-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
-   <input name="e" type="email" required autocomplete="email" placeholder="Your email address" class="w-full rounded-2xl px-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
-    <input name="f" autocomplete="off" placeholder="Paste the fingerprint shown in GHOST_EYE.exe" class="mono w-full rounded-2xl px-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
-    <textarea name="m" required minlength="10" rows="3" placeholder="How can we help?" class="w-full rounded-2xl px-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)] resize-none" style="color:var(--tx)"></textarea>
+   <label for="cfRequestType" class="block text-xs font-semibold">What do you need?</label>
+   <div class="cf-field-wrap">
+    <svg class="i cf-field-icon"><use href="#file"/></svg>
+    <select id="cfRequestType" name="request_type" required class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+     <option value="">Choose a request type</option>
+     <option value="license_claim">Claim a paid license</option>
+     <option value="support">Support or general inquiry</option>
+    </select>
+   </div>
+   <div class="cf-field-wrap">
+    <svg class="i cf-field-icon"><use href="#users"/></svg>
+    <input name="n" required placeholder="Your name" class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+   </div>
+   <div class="cf-field-wrap">
+    <svg class="i cf-field-icon"><use href="#mail"/></svg>
+    <input name="e" type="email" required autocomplete="email" placeholder="Your email address" class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+   </div>
+   <fieldset id="cfClaimFields" class="space-y-3 rounded-2xl p-4 chip border border-[var(--gb)]" disabled hidden>
+    <legend class="px-1 text-sm font-bold">Payment and license details</legend>
+    <p class="text-xs leading-relaxed" style="color:var(--t2)">Submitting this claim does not confirm payment. We verify the transaction in our official payment records before issuing a license. Never enter an M-Pesa PIN, OTP, password, or card security code.</p>
+    <div class="cf-field-wrap">
+     <svg class="i cf-field-icon"><use href="#layers"/></svg>
+     <select name="plan" required aria-label="Package paid for" class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+      <option value="">Select the package paid for</option>
+      <option value="Personal">Personal</option>
+      <option value="Power User">Power User</option>
+      <option value="Business">Business / volume quote</option>
+     </select>
+    </div>
+    <div class="cf-field-wrap">
+     <svg class="i cf-field-icon"><use href="#brief"/></svg>
+     <select name="payment_method" required aria-label="Payment method" class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+      <option value="">Select payment method</option>
+      <option value="M-Pesa">M-Pesa</option>
+      <option value="Bank transfer">Bank transfer</option>
+      <option value="Other">Other</option>
+     </select>
+    </div>
+    <div class="cf-field-wrap">
+     <svg class="i cf-field-icon"><use href="#cp"/></svg>
+     <input name="payment_reference" required maxlength="80" autocomplete="off" placeholder="Payment transaction/reference code" class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3">
+     <div class="cf-field-wrap">
+      <svg class="i cf-field-icon"><use href="#brief"/></svg>
+      <input name="amount_paid" type="number" min="1" step="1" required inputmode="numeric" placeholder="Amount paid (KES)" class="w-full min-w-0 rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+     </div>
+     <div class="cf-field-wrap">
+      <svg class="i cf-field-icon"><use href="#clock"/></svg>
+      <input name="payment_time" type="datetime-local" required aria-label="Payment date and time" class="w-full min-w-0 rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+     </div>
+    </div>
+    <div class="cf-field-wrap">
+     <svg class="i cf-field-icon"><use href="#users"/></svg>
+     <input id="cfPayerPhone" name="payer_phone" type="tel" inputmode="numeric" autocomplete="tel" aria-label="Payer phone number" aria-describedby="cfPayerPhoneHint" placeholder="Payer phone number" class="cf-phone-input w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+     <span id="cfPayerPhoneDisplay" class="cf-phone-display is-placeholder" aria-hidden="true">Payer phone number</span>
+    </div>
+    <p id="cfPayerPhoneHint" class="text-xs leading-relaxed" style="color:var(--t2)">Digits after the first four are hidden as you type; the last three remain visible. Emails also receive the masked number.</p>
+    <p id="cfAmountHint" class="text-xs leading-relaxed" style="color:var(--t2)">Select a package to see its required payment amount.</p>
+   </fieldset>
+   <div class="cf-field-wrap">
+    <svg class="i cf-field-icon"><use href="#key"/></svg>
+    <input id="cfFingerprint" name="f" autocomplete="off" placeholder="Machine fingerprint (required for license claims)" class="mono w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)]" style="color:var(--tx)">
+   </div>
+   <div class="cf-field-wrap">
+    <svg class="i cf-field-icon cf-field-icon--top"><use href="#term"/></svg>
+    <textarea name="m" required minlength="10" rows="3" placeholder="How can we help?" class="w-full rounded-2xl pl-11 pr-4 py-3 text-sm outline-none chip border border-transparent focus:border-[var(--ac2)] resize-none" style="color:var(--tx)"></textarea>
+   </div>
    <button id="cfSubmit" class="btn cy w-full" type="submit"><svg class="i"><use href="#mail"/></svg><span>Send message</span></button>
    <p id="cfStatus" class="text-sm" role="status" aria-live="polite"></p>
   </form>
@@ -1273,6 +1362,26 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
   </div>
   <p class="mt-4 mb-0 text-xs leading-relaxed" style="color:var(--t2)">Your message details will be added to the contact link for convenience. Review them before sending.</p>
   <button type="button" id="contactFallbackBack" class="btn g w-full mt-5">Return to the form</button>
+ </section>
+</dialog>
+
+<!-- EMAIL CONFIRMATION -->
+<dialog id="emailConfirmationDialog" aria-labelledby="emailConfirmationTitle" aria-describedby="emailConfirmationDescription">
+ <section class="contact-fallback-surface email-confirmation-surface">
+  <div class="flex items-start gap-4">
+   <div class="contact-fallback-mark email-confirmation-mark" aria-hidden="true"><svg class="i !w-6 !h-6"><use href="#ck"/></svg></div>
+   <div class="min-w-0 flex-1">
+    <span class="tag">Message sent</span>
+    <h2 id="emailConfirmationTitle" class="mt-3 text-2xl sm:text-3xl font-black tracking-tight">Check your inbox</h2>
+   </div>
+   <button type="button" id="emailConfirmationClose" class="w-10 h-10 grid place-items-center rounded-full chip shrink-0" aria-label="Close email confirmation"><svg class="i"><use href="#x"/></svg></button>
+  </div>
+  <p id="emailConfirmationDescription" class="mt-4 text-sm sm:text-base leading-relaxed" style="color:var(--t2)">We sent a confirmation email to <strong id="emailConfirmationAddress" class="text-[var(--tx)]"></strong>. If it isn't in your primary inbox, check Spam or Junk. If you find it there, mark it “Not spam” so future replies are easier to find.</p>
+  <div class="email-confirmation-note rounded-2xl chip">
+   <div class="text-sm font-bold">What the confirmation means</div>
+   <p class="mt-2 mb-0 text-sm leading-relaxed" style="color:var(--t2)">It confirms that your support message was submitted and that a confirmation email was sent. Receiving it also shows this address can receive email; it is not a separate identity-verification step.</p>
+  </div>
+  <button type="button" id="emailConfirmationDone" class="btn cy w-full mt-5">Got it</button>
  </section>
 </dialog>
 
@@ -1688,32 +1797,159 @@ const EMAILJS_AUTOREPLY_TEMPLATE_ID='template_et0fxgj';
 if(window.emailjs)emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
 
 const contactFallbackDialog=$('#contactFallbackDialog');
-const openContactFallback=(name,email,fingerprint,message)=>{
- const details=`Name: ${name}\nEmail: ${email}\nMachine fingerprint: ${fingerprint||'n/a'}\n\n${message}`;
+const emailConfirmationDialog=$('#emailConfirmationDialog');
+const openContactFallback=(name,email,message)=>{
+ const details=`Name: ${name}\nEmail: ${email}\n\n${message}`;
  $('#contactFallbackWhatsApp').href=`https://wa.me/254740312761?text=${encodeURIComponent(details)}`;
  $('#contactFallbackEmail').href=gmailCompose('Ghost Eye contact request',details);
  contactFallbackDialog.showModal();
 };
+const openEmailConfirmation=email=>{
+ $('#emailConfirmationAddress').textContent=email;
+ emailConfirmationDialog.showModal();
+};
 $('#contactFallbackClose').onclick=()=>contactFallbackDialog.close();
 $('#contactFallbackBack').onclick=()=>contactFallbackDialog.close();
 contactFallbackDialog.addEventListener('click',e=>{if(e.target===contactFallbackDialog)contactFallbackDialog.close()});
+$('#emailConfirmationClose').onclick=()=>emailConfirmationDialog.close();
+$('#emailConfirmationDone').onclick=()=>emailConfirmationDialog.close();
+emailConfirmationDialog.addEventListener('click',e=>{if(e.target===emailConfirmationDialog)emailConfirmationDialog.close()});
+
+const contactForm=$('#cf');
+const requestTypeInput=contactForm.elements.namedItem('request_type');
+const claimFields=$('#cfClaimFields');
+const fingerprintInput=$('#cfFingerprint');
+const payerPhoneInput=$('#cfPayerPhone');
+const payerPhoneDisplay=$('#cfPayerPhoneDisplay');
+const messageInput=contactForm.elements.namedItem('m');
+const maskPayerPhone=value=>{
+ const digits=String(value).replace(/\D/g,'');
+ if(digits.length<=4)return digits;
+ if(digits.length<8)return `${digits.slice(0,4)}${'*'.repeat(digits.length-4)}`;
+ return `${digits.slice(0,4)}${'*'.repeat(digits.length-7)}${digits.slice(-3)}`;
+};
+const updatePayerPhoneDisplay=()=>{
+ const digits=payerPhoneInput.value.replace(/\D/g,'');
+ const hasDigits=digits.length>0;
+ payerPhoneDisplay.textContent=hasDigits?maskPayerPhone(payerPhoneInput.value):payerPhoneInput.placeholder;
+ payerPhoneDisplay.classList.toggle('is-placeholder',!hasDigits);
+};
+payerPhoneInput.addEventListener('input',updatePayerPhoneDisplay);
+contactForm.addEventListener('reset',()=>setTimeout(updatePayerPhoneDisplay,0));
+
+const planInput=contactForm.elements.namedItem('plan');
+const amountPaidInput=contactForm.elements.namedItem('amount_paid');
+const contactSubmitButton=$('#cfSubmit');
+let contactSubmitInProgress=false;
+const DEFAULT_CLAIM_MESSAGE='Hello, I have paid for a package. Kindly confirm the payment and provide the license.';
+const getClaimPrice=planName=>{
+ const plan=PLANS.find(item=>item.n===planName);
+ if(!plan||!Number.isFinite(plan.originalPrice))return null;
+ return CHRISTMAS_OFFER_ACTIVE&&Number.isFinite(plan.offerPrice)?plan.offerPrice:plan.originalPrice;
+};
+const updateClaimAmountState=()=>{
+ if(contactSubmitInProgress){contactSubmitButton.disabled=true;return}
+ if(requestTypeInput.value!=='license_claim'){contactSubmitButton.disabled=false;return}
+ const planName=planInput.value;
+ const expectedPrice=getClaimPrice(planName);
+ const amount=Number(amountPaidInput.value);
+ if(expectedPrice===null){
+  if(planName==='Business'){
+   $('#cfAmountHint').textContent='Enter the amount agreed with the admin for your Business quote; it will be verified manually.';
+   contactSubmitButton.disabled=!(Number.isInteger(amount)&&amount>0);
+  }else{
+   $('#cfAmountHint').textContent='Select a package to see its required payment amount.';
+   contactSubmitButton.disabled=true;
+  }
+  return;
+ }
+ $('#cfAmountHint').textContent=`Enter exactly ${kes(expectedPrice)} for the ${planName} package.`;
+ contactSubmitButton.disabled=!(Number.isInteger(amount)&&amount===expectedPrice);
+};
+const updateContactRequestFields=()=>{
+ const isLicenseClaim=requestTypeInput.value==='license_claim';
+ claimFields.hidden=!isLicenseClaim;
+ claimFields.disabled=!isLicenseClaim;
+ fingerprintInput.required=isLicenseClaim;
+ messageInput.required=true;
+ if(isLicenseClaim){
+  if(!messageInput.value.trim())messageInput.value=DEFAULT_CLAIM_MESSAGE;
+  messageInput.placeholder='Message to admin';
+ }else{
+  if(messageInput.value===DEFAULT_CLAIM_MESSAGE)messageInput.value='';
+  messageInput.placeholder='How can we help?';
+ }
+ $('#cfSubmit span').textContent=isLicenseClaim?'Submit license claim':'Send message';
+ updateClaimAmountState();
+};
+requestTypeInput.addEventListener('change',updateContactRequestFields);
+planInput.addEventListener('change',updateClaimAmountState);
+amountPaidInput.addEventListener('input',updateClaimAmountState);
+updatePayerPhoneDisplay();
+updateContactRequestFields();
 
 $('#cf').onsubmit=async e=>{
  e.preventDefault();
  const form=e.currentTarget;
  const name=form.n.value.trim();
  const email=form.e.value.trim();
- const fingerprint=form.f.value.trim();
+ const requestType=requestTypeInput.value;
+ const isLicenseClaim=requestType==='license_claim';
+ const fingerprint=fingerprintInput.value.trim();
  const message=form.m.value.trim();
  const fingerprintValue=fingerprint||'n/a';
- const messageWithFingerprint=`Machine fingerprint: ${fingerprintValue}\n\n${message}`;
+ const plan=isLicenseClaim?form.elements.namedItem('plan').value.trim():'';
+ const paymentMethod=isLicenseClaim?form.elements.namedItem('payment_method').value.trim():'';
+ const paymentReference=isLicenseClaim?form.elements.namedItem('payment_reference').value.trim():'';
+ const amountPaid=isLicenseClaim?form.elements.namedItem('amount_paid').value.trim():'';
+ const paymentTime=isLicenseClaim?form.elements.namedItem('payment_time').value.trim():'';
+ const payerPhoneRaw=isLicenseClaim?payerPhoneInput.value.trim():'';
+ const payerPhone=isLicenseClaim&&payerPhoneRaw?maskPayerPhone(payerPhoneRaw):'Not provided';
  const submit=$('#cfSubmit');
  const status=$('#cfStatus');
+ if(!requestType){status.textContent='Please choose a request type.';status.style.color='var(--danger, #ff6b6b)';toast('Choose a request type');requestTypeInput.focus();return}
  if(!name||!email||!message){status.textContent='Please add your name, email and message.';status.style.color='var(--danger, #ff6b6b)';toast('Please complete all required fields');return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Please enter a valid email address.';status.style.color='var(--danger, #ff6b6b)';toast('Please enter a valid email address');return}
  if(message.length<10){status.textContent='Please add at least 10 characters to your message.';status.style.color='var(--danger, #ff6b6b)';toast('Please add at least 10 characters to your message');return}
- if(!window.emailjs){status.textContent='Online contact form unavailable. Use WhatsApp or email to contact the admin.';status.style.color='var(--danger, #ff6b6b)';openContactFallback(name,email,fingerprintValue,message);return}
+ if(isLicenseClaim){
+  const requiredClaimFields=[
+   form.elements.namedItem('plan'),
+   form.elements.namedItem('payment_method'),
+   form.elements.namedItem('payment_reference'),
+   form.elements.namedItem('amount_paid'),
+   form.elements.namedItem('payment_time')
+  ];
+  const missingField=requiredClaimFields.find(field=>!field.value.trim());
+  if(missingField||!fingerprint){status.textContent='Complete the required license and payment details, including your machine fingerprint.';status.style.color='var(--danger, #ff6b6b)';toast('Complete the required license claim details');(missingField||fingerprintInput).focus();return}
+  const amount=Number(amountPaid);
+  if(!Number.isInteger(amount)||amount<=0){status.textContent='Enter a positive whole-number amount paid in KES.';status.style.color='var(--danger, #ff6b6b)';toast('Enter a valid payment amount');form.elements.namedItem('amount_paid').focus();return}
+  const expectedPrice=getClaimPrice(plan);
+  if(expectedPrice!==null&&amount!==expectedPrice){
+   status.textContent=`The ${plan} package requires exactly ${kes(expectedPrice)}.`;
+   status.style.color='var(--danger, #ff6b6b)';
+   toast(`Enter exactly ${kes(expectedPrice)}`);
+   amountPaidInput.focus();
+   return;
+  }
+ }
+ const requestLabel=isLicenseClaim?'License claim — payment verification requested':'Support or general inquiry';
+ const submissionMessage=[
+  `Request type: ${requestLabel}`,
+  ...(isLicenseClaim?[
+   `Package: ${plan}`,
+   `Payment method: ${paymentMethod}`,
+   `Transaction/reference code: ${paymentReference}`,
+   `Amount reported: KES ${Number(amountPaid).toLocaleString('en-KE')}`,
+   `Payment date and time (local): ${paymentTime.replace('T',' ')}`,
+   `Payer phone: ${payerPhone||'Not provided'}`
+  ]:[]),
+  `Machine fingerprint: ${fingerprintValue}`,
+  '',
+  `Additional message: ${message||'None provided.'}`
+ ].join('\n');
+ if(!window.emailjs){status.textContent='Online contact form unavailable. Use WhatsApp or email to contact the admin.';status.style.color='var(--danger, #ff6b6b)';openContactFallback(name,email,submissionMessage);return}
 
+ contactSubmitInProgress=true;
  submit.disabled=true;
  submit.setAttribute('aria-busy','true');
  submit.querySelector('span').textContent='Sending...';
@@ -1726,9 +1962,16 @@ $('#cf').onsubmit=async e=>{
    name:name,
    from_email:email,
    reply_to:email,
+   request_type:requestLabel,
+   plan:plan||'n/a',
+   payment_method:paymentMethod||'n/a',
+   payment_reference:paymentReference||'n/a',
+   amount_paid:amountPaid?`KES ${Number(amountPaid).toLocaleString('en-KE')}`:'n/a',
+   payment_time:paymentTime||'n/a',
+   payer_phone:payerPhone||'Not provided',
    fingerprint:fingerprintValue,
-   message:messageWithFingerprint,
-   subject:'Ghost Eye license/support request'
+   message:message||'No additional message provided.',
+   subject:isLicenseClaim?'Ghost Eye license claim — payment verification requested':'Ghost Eye support request'
   });
   try{
    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_AUTOREPLY_TEMPLATE_ID,{
@@ -1743,28 +1986,38 @@ $('#cf').onsubmit=async e=>{
      contact_message:message,
      user_message:message,
      full_message:`Machine fingerprint: ${fingerprintValue}\n\n${message}`,
-    subject:'Ghost Eye support request received'
+    request_type:requestLabel,
+    plan:plan||'n/a',
+    payment_method:paymentMethod||'n/a',
+    payment_reference:paymentReference||'n/a',
+    amount_paid:amountPaid?`KES ${Number(amountPaid).toLocaleString('en-KE')}`:'n/a',
+    payment_time:paymentTime?paymentTime.replace('T',' ')+' (local time)':'n/a',
+    payer_phone:payerPhone||'Not provided',
+    subject:isLicenseClaim?'Ghost Eye license claim received':'Ghost Eye support request received'
    });
    autoReplySent=true;
   }catch(autoReplyError){
    console.warn('Ghost Eye message was sent, but the EmailJS auto-reply failed.',autoReplyError);
   }
   form.reset();
+  updateContactRequestFields();
   status.textContent=autoReplySent
-   ?'Message sent successfully. A confirmation email was sent to you.'
+   ?'Message sent. Check your email for confirmation.'
    :'Message sent successfully, but the confirmation email could not be sent.';
   status.style.color='var(--ok)';
-  toast('Message sent successfully');
+  if(autoReplySent)openEmailConfirmation(email);
+  else toast('Message sent successfully');
  }catch(error){
   console.error('Ghost Eye EmailJS submission failed.',error);
   status.textContent='Message not sent. Please contact the admin using WhatsApp or email.';
   status.style.color='var(--danger, #ff6b6b)';
   toast('Could not send message');
-  openContactFallback(name,email,fingerprintValue,message);
+  openContactFallback(name,email,submissionMessage);
  }finally{
-  submit.disabled=false;
+  contactSubmitInProgress=false;
+  updateClaimAmountState();
   submit.removeAttribute('aria-busy');
-  submit.querySelector('span').textContent='Send message';
+  submit.querySelector('span').textContent=requestTypeInput.value==='license_claim'?'Submit license claim':'Send message';
  }
 };
 
