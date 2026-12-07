@@ -57,14 +57,16 @@ pre code{padding:0;border:0;border-radius:0;background:transparent;color:inherit
 .site-footer-cta .tag{font-family:inherit}
 .site-footer-cta p{margin:.25rem 0 0;font-size:.75rem;line-height:1.55}
 .site-footer-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.site-footer-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.55rem .9rem;border:1px solid var(--gb);border-radius:999px;background:var(--gl);color:var(--tx);font-size:.75rem;font-weight:700;text-decoration:none;transition:transform .2s,border-color .2s}
+.site-footer-button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.55rem .9rem;border:1px solid var(--gb);border-radius:999px;background:var(--gl);color:var(--tx);font-size:.75rem;font-weight:700;text-decoration:none;transition:transform .2s,border-color .2s}
 .site-footer-button.primary{border-color:transparent;background:linear-gradient(135deg,var(--ac),#ff7a45);color:#fff}
 .site-footer-button:hover{transform:translateY(-1px);border-color:var(--ac2);color:var(--tx)}
 .site-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.5rem}
 .site-footer-links nav{min-width:0}
 .site-footer-heading{color:var(--tx);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .site-footer-list{display:grid;gap:.25rem;margin-top:.25rem}
-.site-footer-link{display:inline-flex;align-items:center;min-height:26px;color:var(--t2);line-height:1.45;text-decoration:none;transition:color .2s,transform .2s}
+.site-footer-link{display:inline-flex;align-items:center;gap:.45rem;min-height:26px;color:var(--t2);line-height:1.45;text-decoration:none;transition:color .2s,transform .2s}
+.site-footer-link-icon{width:.9rem;height:.9rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--ac2)}
+.site-footer-link:hover .site-footer-link-icon,.site-footer-button:hover .site-footer-link-icon{color:var(--ac)}
 .site-footer-link:hover{transform:translateX(3px);color:var(--tx)}
 .site-footer-bottom{display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;margin-top:.75rem;padding-top:.5rem;border-top:1px solid var(--gb)}
 .site-footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;font-size:.75rem}
@@ -72,7 +74,7 @@ pre code{padding:0;border:0;border-radius:0;background:transparent;color:inherit
 .site-footer-accent{display:flex;align-items:center;gap:.75rem}
 .site-footer-accent>span{font-size:.75rem}
 .footer-accent-swatches{display:flex;gap:.5rem}
-.footer-accent-swatch{width:24px;height:24px;padding:0;border:2px solid var(--gb);border-radius:999px;background:linear-gradient(135deg,var(--swatch-a),var(--swatch-b));cursor:pointer;transition:transform .2s}
+.footer-accent-swatch{width:24px;height:24px;padding:0;border:2px solid var(--gb);border-radius:999px;background:linear-gradient(135deg,var(--swatch-a),var(--swatch-b) 50%,var(--swatch-c));cursor:pointer;transition:transform .2s}
 .footer-accent-swatch:hover{transform:scale(1.1)}
 .footer-accent-swatch[aria-pressed=true]{outline:2px solid var(--tx);outline-offset:2px}
 .site-notices{position:fixed;right:20px;bottom:20px;z-index:110;display:grid;gap:8px;width:min(390px,calc(100vw - 40px))}
@@ -115,7 +117,7 @@ pre code{padding:0;border:0;border-radius:0;background:transparent;color:inherit
 @media(min-width:768px){.site-footer-trademark{display:inline}}
 @media(min-width:768px){.site-footer-surface{padding:1.25rem 2.25rem}}
 @media(min-width:1280px){.site-footer-links{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:767px){.site-footer-main{grid-template-columns:1fr;gap:.75rem}}
+@media(max-width:767px){.site-footer-main{grid-template-columns:1fr;gap:.75rem}.footer-accent-swatches{display:flex;flex-wrap:nowrap;gap:clamp(2px,1vw,4px)}.footer-accent-swatch{flex:none;width:clamp(16px,5.5vw,20px);height:clamp(16px,5.5vw,20px)}}
 @media(max-width:380px){.site-footer-links{gap:.5rem .6rem}}
 @media(prefers-reduced-motion:reduce){.site-footer-link:hover,.site-footer-button:hover,.footer-accent-swatch:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

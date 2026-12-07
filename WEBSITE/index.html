@@ -160,6 +160,11 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opa
 .cf-phone-input::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}
 .cf-phone-display{position:absolute;left:2.75rem;right:1rem;top:50%;overflow:hidden;transform:translateY(-50%);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.875rem;line-height:1.25;white-space:pre;color:var(--tx);pointer-events:none}
 .cf-phone-display.is-placeholder{color:var(--t2)}
+.btn.g.btn-brand-whatsapp{border:1px solid #128c4a;background:#25d366;color:#073b20;box-shadow:0 8px 22px -14px #075e54}
+.btn.g.btn-brand-whatsapp:hover{border-color:#075e54;background:#20bd5a;box-shadow:0 10px 24px -14px #075e54}
+.btn.g.btn-brand-gmail{border:1px solid #c5221f;background:#ea4335;color:#3c0d09;box-shadow:0 8px 22px -14px #ea4335}
+.btn.g.btn-brand-gmail:hover{border-color:#a50e0e;background:#d93025;box-shadow:0 10px 24px -14px #c5221f}
+.btn.g.btn-brand-whatsapp:focus-visible,.btn.g.btn-brand-gmail:focus-visible{outline:3px solid color-mix(in srgb,var(--tx) 72%,transparent);outline-offset:3px}
 @media(max-width:767px){.cf-phone-display{font-size:16px}}
 @media(max-width:480px){
  .email-confirmation-surface{width:calc(100vw - 32px);padding:16px;border-radius:22px}
@@ -318,14 +323,17 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #feedback .feedback-author{margin:0 0 5px;color:var(--ok);font-weight:700}
 #feedback .feedback-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-top:3px;border:1px solid color-mix(in srgb,var(--ok) 38%,var(--gb));border-radius:50%;background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 19%,var(--bg2)),color-mix(in srgb,var(--ac2) 12%,var(--bg2)));color:var(--ok);font:700 .72rem/1 "Inter",sans-serif;box-shadow:0 4px 12px -8px var(--sh)}
 @media(max-width:767px){#feedback .feedback-message-row{width:min(340px,88vw);gap:7px}#feedback .feedback-bubble{padding:10px 12px}#feedback .feedback-message,#feedback .feedback-author{font-size:.98rem}#feedback .feedback-avatar{width:27px;height:27px}}
-.footer-link{display:inline-flex;align-items:center;min-height:26px;transition:color .2s,transform .2s}
+.footer-link{display:inline-flex;align-items:center;gap:.45rem;min-height:26px;transition:color .2s,transform .2s}
+.footer-link-icon{width:.9rem;height:.9rem;flex:none;color:var(--ac2)}
+.footer-link:hover .footer-link-icon{color:var(--ac)}
 .footer-link:hover{color:var(--tx);transform:translateX(3px)}
 .footer-heading{color:var(--tx);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.footer-accent-swatch{width:24px;height:24px;padding:0;border:2px solid var(--gb);border-radius:999px;background:linear-gradient(135deg,var(--swatch-a),var(--swatch-b));cursor:pointer;transition:transform .2s}
+.footer-accent-swatch{width:24px;height:24px;padding:0;border:2px solid var(--gb);border-radius:999px;background:linear-gradient(135deg,var(--swatch-a),var(--swatch-b) 50%,var(--swatch-c));cursor:pointer;transition:transform .2s}
 .footer-accent-swatch:hover{transform:scale(1.1)}
 .footer-accent-swatch[aria-pressed=true]{outline:2px solid var(--tx);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.footer-link{transition:none}.footer-link:hover{transform:none}}
 #sw button[aria-pressed=true]{outline:2px solid var(--tx);outline-offset:2px}
+@media(max-width:767px){.footer-accent-swatches{display:flex;flex-wrap:nowrap;gap:clamp(2px,1vw,4px)}.footer-accent-swatch{flex:none;width:clamp(16px,5.5vw,20px);height:clamp(16px,5.5vw,20px)}}
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 .hero-title{font-size:clamp(2.4rem,8.5vw,4.6rem);overflow-wrap:anywhere}
@@ -401,7 +409,12 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  #dlg>.download-modal{overflow-y:auto;overscroll-behavior:contain}
  #folderContents>*{min-width:0;overflow-wrap:anywhere;word-break:break-word}
  #folderTitle{min-width:0;overflow-wrap:anywhere;word-break:break-word}
- .pre-card .text-3xl{font-size:clamp(1.6rem,8vw,1.875rem)}
+ .pre-card{width:min(360px,calc(100vw - 32px))}
+ .pre-visual{width:96px;height:96px;margin-bottom:16px}
+ .pre-visual::after{inset:9px}
+ .pre-visual img{width:58px;height:58px}
+ .pre-card .text-3xl{font-size:clamp(1.35rem,6.6vw,1.55rem)}
+ .pre-track{margin-top:16px}
  .btn{min-height:44px}
  input,textarea,select{font-size:16px!important}
  #toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
@@ -466,6 +479,12 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 .hero-icon-stage::before{width:min(86%,390px);background:radial-gradient(circle at 50% 0%,var(--ac2) 0 3px,transparent 4px),radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--ac) 90%,transparent) 0 2px,transparent 3px);border:1px solid color-mix(in srgb,var(--ac2) 25%,transparent);box-shadow:0 0 36px -24px var(--ac2);animation:hero-orbit 16s linear infinite}
 .hero-icon-stage::after{width:min(70%,318px);border:1px dashed color-mix(in srgb,var(--ac3) 34%,transparent);box-shadow:0 0 55px -38px var(--ac3);animation:hero-orbit 24s linear infinite reverse}
 .hero-app-icon{position:relative;z-index:2;width:min(64%,300px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 28px 42px rgba(0,212,255,.28)) drop-shadow(0 14px 28px rgba(255,45,111,.18));animation:hero-icon-float 5s ease-in-out infinite}
+#stats>.hero-stat-card{display:flex;align-items:center;gap:.65rem;min-width:0;min-height:68px;padding:.65rem .75rem;text-align:left}
+#stats .hero-stat-icon{display:grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;border-radius:.75rem;background:color-mix(in srgb,var(--stat-accent) 14%,transparent);color:var(--stat-accent)}
+#stats .hero-stat-icon .i{width:1.1rem;height:1.1rem}
+#stats .hero-stat-copy{min-width:0}
+#stats .hero-stat-value{font-size:clamp(1.1rem,2.4vw,1.4rem);font-weight:900;line-height:1;letter-spacing:-.04em}
+#stats .hero-stat-label{margin-top:.28rem;color:var(--t2);font-size:.65rem;line-height:1.2;overflow-wrap:anywhere}
 @keyframes hero-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes hero-icon-float{50%{transform:translateY(-12px) scale(1.025)}}
 @media (min-width:1024px){
@@ -625,6 +644,14 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  #main-content .text-2xl{font-size:1.35rem}
  #main-content .text-3xl{font-size:1.65rem}
  #main-content .text-4xl{font-size:2rem}
+ #stats{gap:.5rem}
+ #stats>.hero-stat-card{min-height:60px;padding:.5rem .55rem;gap:.5rem}
+ #stats .hero-stat-icon{width:1.85rem;height:1.85rem;border-radius:.65rem}
+ #stats .hero-stat-icon .i{width:1rem;height:1rem}
+ #stats .hero-stat-value{font-size:clamp(1.05rem,4.7vw,1.25rem)}
+ #stats .hero-stat-label{margin-top:.2rem;font-size:.6rem;line-height:1.15}
+ .hero-icon-stage::before{width:min(74%,260px)}
+ .hero-icon-stage::after{width:min(62%,220px)}
  #main-content .p-5,#main-content .p-6{padding:1rem}
  #main-content .p-4{padding:.8rem}
  .btn{min-height:38px;padding:.55rem .95rem;gap:.4rem;font-size:.86rem}
@@ -639,6 +666,12 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  .faq-filters{gap:.35rem}
  .faq-filter{padding:.42rem .65rem;font-size:.68rem}
  .gallery-card{flex-basis:min(86vw,360px)}
+ #contact>.rv{gap:1rem;padding:.85rem!important}
+ #contact form.space-y-3>:not(:first-child){margin-top:.55rem}
+ #contact #cfClaimFields{padding:.65rem}
+ #contact #cfClaimFields.space-y-3>:not(:first-child){margin-top:.5rem}
+ #contact form .cf-field-wrap input,#contact form .cf-field-wrap select,#contact form .cf-field-wrap textarea{padding-top:.6rem!important;padding-bottom:.6rem!important}
+ #contact form .cf-field-wrap textarea{min-height:76px}
 }
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 ::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
@@ -771,14 +804,14 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
  <div class="rv g rounded-3xl p-5 md:p-6 grid grid-cols-2 md:grid-cols-4 gap-5 text-center" id="strip"></div>
 </section>
 
-<!-- LIVE DEMO DASHBOARD -->
+<!-- LIVE DASHBOARD -->
 <section id="demo" class="max-w-7xl mx-auto px-5 py-20">
  <div class="eyebrow rv">Live preview</div>
  <h2 class="rv mt-3 text-4xl md:text-6xl font-black tracking-tight max-w-3xl">Watch your system <span class="grad">breathe.</span></h2>
  <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Explore the System Monitor interface with animated sample CPU, memory, and network graphs, all in one glass window.</p>
  <div class="mt-10 grid lg:grid-cols-3 gap-4" id="mon"></div>
  <div class="rv g rounded-3xl mt-4 p-5 md:p-6">
-  <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div class="font-semibold flex items-center gap-2"><svg class="i text-[var(--ac2)]"><use href="#act"/></svg>Top processes</div><span class="tag">Sample data</span></div>
+  <div class="mb-4 font-semibold flex items-center gap-2"><svg class="i text-[var(--ac2)]"><use href="#act"/></svg>Top processes</div>
   <div class="overflow-x-auto hs"><table class="w-full text-sm min-w-[460px]"><thead style="color:var(--t2)"><tr class="text-left"><th class="pb-2 font-medium">Process</th><th class="pb-2 font-medium">CPU</th><th class="pb-2 font-medium">Memory</th><th class="pb-2 font-medium text-right">Action</th></tr></thead><tbody id="proc"></tbody></table></div>
  </div>
 </section>
@@ -915,8 +948,8 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   <svg class="i !w-7 !h-7 text-[var(--ac)]"><use href="#lock"/></svg>
   <div class="flex-1 min-w-[200px]"><div class="font-semibold">Example machine fingerprint</div><code class="mono text-sm" style="color:var(--ac2)">GE-7F3A-91C2-B04D-5E68</code><p class="mt-2 text-sm" style="color:var(--t2)">Example only. Your actual fingerprint appears when you run <code class="mono">GHOST_EYE.exe</code>. Copy it and send it to the admin using WhatsApp or Gmail below.</p></div>
   <div class="flex flex-wrap gap-2">
-   <a class="btn g !py-2.5 text-sm" href="https://wa.me/254740312761" target="_blank" rel="noopener">WhatsApp · 0740312761</a>
-   <a class="btn g !py-2.5 text-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener">Gmail admin</a>
+   <a class="btn g btn-brand-whatsapp !py-2.5 text-sm" href="https://wa.me/254740312761" target="_blank" rel="noopener">WhatsApp · 0740312761</a>
+   <a class="btn g btn-brand-gmail !py-2.5 text-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener">Gmail admin</a>
   </div>
  </div>
 </section>
@@ -1169,45 +1202,45 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
     <nav aria-label="Explore Ghost Eye">
      <h2 class="footer-heading">Explore</h2>
      <div class="mt-1 grid gap-1">
-      <a class="footer-link" href="#features">Features</a>
-      <a class="footer-link" href="#screenshots">Screenshots</a>
-      <a class="footer-link" href="#tools">All modules</a>
-      <a class="footer-link" href="#workspace">Workspace</a>
+      <a class="footer-link" href="#features"><svg class="i footer-link-icon" aria-hidden="true"><use href="#sp"/></svg>Features</a>
+      <a class="footer-link" href="#screenshots"><svg class="i footer-link-icon" aria-hidden="true"><use href="#eye"/></svg>Screenshots</a>
+      <a class="footer-link" href="#tools"><svg class="i footer-link-icon" aria-hidden="true"><use href="#wr"/></svg>All modules</a>
+      <a class="footer-link" href="#workspace"><svg class="i footer-link-icon" aria-hidden="true"><use href="#folder"/></svg>Workspace</a>
      </div>
     </nav>
     <nav aria-label="Footer downloads and licensing">
      <h2 class="footer-heading">Get started</h2>
      <div class="mt-1 grid gap-1">
-      <a class="footer-link" href="#download">Download</a>
-      <a class="footer-link" href="#plans">License plans</a>
-      <a class="footer-link" href="#license">How licensing works</a>
-      <a class="footer-link" href="./installation/">Installation &amp; rollback</a>
+      <a class="footer-link" href="#download"><svg class="i footer-link-icon" aria-hidden="true"><use href="#dl"/></svg>Download</a>
+      <a class="footer-link" href="#plans"><svg class="i footer-link-icon" aria-hidden="true"><use href="#star"/></svg>License plans</a>
+      <a class="footer-link" href="#license"><svg class="i footer-link-icon" aria-hidden="true"><use href="#key"/></svg>How licensing works</a>
+      <a class="footer-link" href="./installation/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#hdd"/></svg>Installation &amp; rollback</a>
      </div>
     </nav>
     <nav aria-label="Footer guides">
      <h2 class="footer-heading">Guides</h2>
      <div class="mt-1 grid gap-1">
-      <a class="footer-link" href="./what-changes/">Maintenance changes</a>
-      <a class="footer-link" href="./restore-backup/">Restore &amp; backup</a>
-      <a class="footer-link" href="./download-verification/">Download verification</a>
+      <a class="footer-link" href="./what-changes/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#bolt"/></svg>Maintenance changes</a>
+      <a class="footer-link" href="./restore-backup/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#archive"/></svg>Restore &amp; backup</a>
+      <a class="footer-link" href="./download-verification/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#shield"/></svg>Download verification</a>
      </div>
     </nav>
     <nav aria-label="Footer support">
      <h2 class="footer-heading">Support</h2>
      <div class="mt-1 grid gap-1">
-      <a class="footer-link" href="#faq">FAQ</a>
-      <a class="footer-link" href="#roadmap">Roadmap</a>
-      <a class="footer-link" href="#contact">Contact support</a>
-      <a class="footer-link" href="#developer">About the developer</a>
+      <a class="footer-link" href="#faq"><svg class="i footer-link-icon" aria-hidden="true"><use href="#search"/></svg>FAQ</a>
+      <a class="footer-link" href="#roadmap"><svg class="i footer-link-icon" aria-hidden="true"><use href="#clock"/></svg>Roadmap</a>
+      <a class="footer-link" href="#contact"><svg class="i footer-link-icon" aria-hidden="true"><use href="#mail"/></svg>Contact support</a>
+      <a class="footer-link" href="#developer"><svg class="i footer-link-icon" aria-hidden="true"><use href="#users"/></svg>About the developer</a>
      </div>
     </nav>
     <nav aria-label="Footer policies">
      <h2 class="footer-heading">Policies</h2>
      <div class="mt-1 grid gap-1">
-      <a class="footer-link" href="./privacy/">Privacy policy</a>
-      <a class="footer-link" href="./license/">License &amp; refunds</a>
-      <a class="footer-link" href="./security/">Security &amp; disclosure</a>
-      <a class="footer-link" href="./disclaimer/">Safety disclaimer</a>
+      <a class="footer-link" href="./privacy/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#shield"/></svg>Privacy policy</a>
+      <a class="footer-link" href="./license/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#file"/></svg>License &amp; refunds</a>
+      <a class="footer-link" href="./security/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#lock"/></svg>Security &amp; disclosure</a>
+      <a class="footer-link" href="./disclaimer/"><svg class="i footer-link-icon" aria-hidden="true"><use href="#shield"/></svg>Safety disclaimer</a>
      </div>
     </nav>
    </div>
@@ -1219,7 +1252,7 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
     <span><span class="vector-wordmark">Ghost Eye</span> 8.0</span>
     <span aria-hidden="true" class="hidden md:inline">·</span>
     <span class="hidden md:inline">Windows is a trademark of Microsoft</span>
-    <a class="footer-link sm:ml-1" href="#home">Back to top ↑</a>
+    <a class="footer-link sm:ml-1" href="#home"><svg class="i footer-link-icon" aria-hidden="true"><use href="#up"/></svg>Back to top</a>
    </div>
    <div class="flex items-center gap-3" role="group" aria-label="Choose accent color"><span class="text-xs">Accent</span><div id="sw" class="footer-accent-swatches"></div></div>
   </div>
@@ -1430,7 +1463,8 @@ const F=[
 ['pad','Gamer optimizer','ac3','Smoother frames, fewer stutters.',['Gaming profiles','Power plan optimizer','Close background apps','Quick launch shortcuts']],
 ['lock','Encryption center','ok','Protect what matters.',['AES-256 file and folder encryption','Secure delete','Encrypted vault manager','USB port guard']],
 ['act','Diagnostics','ac2','See inside your PC.',['System information','Battery health report','Reliability monitor','Storage analyzer','Startup manager','Autoruns audit']],
-['cap','Student mode','ac3','Plan, study, stay on budget.',['GPA and CGPA calculator','Assignment tracker','Pomodoro study timer','Notes vault and PDF toolbox','Semester dashboard','Secure student vault']]];
+['cap','Student mode','ac3','Plan, study, stay on budget.',['GPA and CGPA calculator','Assignment tracker','Pomodoro study timer','Notes vault and PDF toolbox','Semester dashboard','Secure student vault']],
+['wr','Explore the full toolkit','ac2','Ghost Eye includes additional tools beyond these featured highlights. Browse the Tools section and get familiar with what each new tool does before using it.',['Explore the complete Tools section','Learn what each tool does','Review prompts before system changes']]];
 const T=[['Clean',0,['RAM cache purger|Clear active memory and standby cache','Disk cleaner|Remove junk and temporary files','System cleaner|Broader temp and cache cleanup','Chrome cache cleaner|Every Chrome profile','Maintenance center|Combined automated workflows','Duplicate finder|Exact matches with a read-only report']],
 ['Network',1,['Network optimizer|Tune the TCP/IP stack','Wi-Fi control|Manage settings and diagnostics','Bluetooth toggle|Enable, disable or reset','Firewall controls|Configure Windows Defender Firewall']],
 ['Gaming',2,['Gamer optimizer|Stability and power tuning','Power plan optimizer|Schemes and battery profiles','Background cleanup|Stop optional apps','Close open tabs|End browser processes']],
@@ -1565,11 +1599,12 @@ $('#folderNext').onclick=()=>showFolder(activeFolder+1);
 $('#folderCopy').onclick=()=>{if(!navigator.clipboard){toast('Clipboard access is unavailable in this browser');return}navigator.clipboard.writeText(FOLDERS[activeFolder].path).then(()=>toast('Folder path copied')).catch(()=>toast('Could not copy folder path'))};
 folderDlg.addEventListener('click',e=>{if(e.target===folderDlg)folderDlg.close()});
 folderDlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&activeFolder>0){e.preventDefault();showFolder(activeFolder-1)}if(e.key==='ArrowRight'&&activeFolder<FOLDERS.length-1){e.preventDefault();showFolder(activeFolder+1)}});
-$('#stats').innerHTML=[[17,'modules'],[20,'main menu actions'],[31,'advanced tools'],[256,'bit AES']].map(([n,l])=>`<div class="g rounded-2xl p-3 text-center"><div class="text-2xl font-bold" data-n="${n}">0</div><div class="text-xs" style="color:var(--t2)">${l}</div></div>`).join('');
+$('#stats').innerHTML=[[17,'modules','layers','ac2'],[20,'main menu actions','term','ac'],[31,'advanced tools','wr','ac3'],[256,'bit AES','lock','ok']].map(([n,l,icon,accent])=>`<div class="hero-stat-card g card-lift rounded-2xl" style="--stat-accent:var(--${accent})"><span class="hero-stat-icon" aria-hidden="true">${ic(icon)}</span><span class="hero-stat-copy"><span class="hero-stat-value block" data-n="${n}">0</span><span class="hero-stat-label block">${l}</span></span></div>`).join('');
 $('#strip').innerHTML=[['shield','AES-256','Vault encryption'],['key','Offline','Signed licensing'],['bolt','23.78 MB','Setup installer'],['no','Zero','Telemetry required']].map(s=>`<div class="flex flex-col items-center gap-1">${ic(s[0],'!w-7 !h-7 text-[var(--ac2)]')}<div class="text-xl font-bold">${s[1]}</div><div class="text-xs" style="color:var(--t2)">${s[2]}</div></div>`).join('');
 $('#bento').innerHTML=F.map((f,k)=>`<article class="feature-card rv g card-lift rounded-3xl p-6" style="--d:${k*.045}s;--feature-accent:var(--${f[2]})"><div class="feature-icon grid place-items-center" aria-hidden="true">${ic(f[0],'!w-6 !h-6')}</div><h3 class="text-xl font-semibold">${f[1]}</h3><p class="text-sm mt-1" style="color:var(--t2)">${f[3]}</p><ul class="mt-4 space-y-2 text-sm">${f[4].map(t=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${t}</li>`).join('')}</ul></article>`).join('');
-const pills=a=>[...Array(2)].map(()=>a.map(x=>`<span class="g rounded-full px-4 py-2 text-sm whitespace-nowrap">${x}</span>`).join('')).join('');
-$('#mq').innerHTML=pills(ALL.map(x=>x[0]));$('#mq2').innerHTML=pills(ALL.map(x=>x[0]).reverse());
+const marqueeIcons=Object.fromEntries(T.map(([category,index])=>[category,F[index][0]]));
+const pills=items=>[...Array(2)].map(()=>items.map(([name,,category])=>`<span class="g inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm whitespace-nowrap">${ic(marqueeIcons[category],'!w-4 !h-4 shrink-0 text-[var(--ac2)]')}<span>${name}</span></span>`).join('')).join('');
+$('#mq').innerHTML=pills(ALL);$('#mq2').innerHTML=pills([...ALL].reverse());
 $('#tabs').innerHTML=T.map((t,k)=>`<button role="tab" aria-label="${t[0]}" title="${t[0]}" aria-selected="${!k}" data-k="${k}" class="tab g rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap flex items-center gap-2">${ic(F[t[1]][0],'!w-4 !h-4')}<span class="tab-label">${t[0]}</span></button>`).join('');
 const card=(a,b,tag)=>`<article class="module-card card-lift"><div class="module-card-heading"><h3>${a}</h3>${tag?`<span class="tag">${tag}</span>`:''}</div><p>${b}</p></article>`;
 const show=k=>{$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));$('#panel').innerHTML=T[k][2].map(x=>{const[a,b]=x.split('|');return card(a,b)}).join('')};

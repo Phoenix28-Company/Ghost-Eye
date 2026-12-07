@@ -32,12 +32,20 @@
       alert: '<path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z"/><path d="M12 9v4m0 3h.01"/>',
       document: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
       download: '<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+      folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',
       key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3m-6 0 3 3"/>',
       lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
       monitor: '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>',
       restore: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
       shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
-      settings: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>'
+      settings: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>',
+      sparkle: '<path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+      star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+      up: '<path d="M12 19V5m-7 7 7-7 7 7"/>'
     };
     const pageIcons = {
       privacy: 'lock',
@@ -57,6 +65,33 @@
       svg.innerHTML = iconPaths[name] || iconPaths.document;
       return svg;
     };
+    const footerLinkIcons = {
+      '../#features': 'sparkle',
+      '../#screenshots': 'monitor',
+      '../#tools': 'settings',
+      '../#workspace': 'folder',
+      '../#download': 'download',
+      '../#plans': 'star',
+      '../#license': 'key',
+      '../installation/': 'monitor',
+      '../what-changes/': 'settings',
+      '../restore-backup/': 'restore',
+      '../download-verification/': 'download',
+      '../#faq': 'search',
+      '../#roadmap': 'clock',
+      '../#contact': 'mail',
+      '../#developer': 'users',
+      '../privacy/': 'lock',
+      '../license/': 'key',
+      '../security/': 'shield',
+      '../disclaimer/': 'alert',
+      '../#home': 'up'
+    };
+    document.querySelectorAll('footer.site-footer .site-footer-link, footer.site-footer .site-footer-button').forEach((link) => {
+      const iconName = footerLinkIcons[link.getAttribute('href')];
+      if (!iconName || link.querySelector('svg')) return;
+      link.prepend(createGuideIcon(iconName, 'site-footer-link-icon'));
+    });
     const pageSlug = location.pathname.split('/').filter(Boolean).pop() || '';
     const hero = guidePage.querySelector('.hero');
     const heroIcon = pageIcons[pageSlug];
@@ -91,7 +126,11 @@
     ['Crimson', '#ff2d6f', '#00d4ff', '#a855f7'],
     ['Aurora', '#14d6a0', '#38bdf8', '#818cf8'],
     ['Solar', '#ff9f1c', '#ff4d6d', '#c77dff'],
-    ['Ice', '#7dd3fc', '#a5b4fc', '#f0abfc']
+    ['Ice', '#7dd3fc', '#a5b4fc', '#f0abfc'],
+    ['Emerald', '#16a34a', '#22c55e', '#84cc16'],
+    ['Ocean', '#2563eb', '#06b6d4', '#14b8a6'],
+    ['Violet', '#7c3aed', '#a855f7', '#ec4899'],
+    ['Amber', '#d97706', '#f59e0b', '#ef4444']
   ];
   const accentPicker = document.querySelector('#sw');
   if (accentPicker) {
@@ -111,7 +150,7 @@
       }
       if (announce) root.dispatchEvent(new CustomEvent('ghost-eye-accent-change', { detail: { name: accent[0] } }));
     };
-    accentPicker.replaceChildren(...accents.map(([name, first, second]) => {
+    accentPicker.replaceChildren(...accents.map(([name, first, second, third]) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'footer-accent-swatch';
@@ -119,6 +158,7 @@
       button.title = `${name} accent`;
       button.style.setProperty('--swatch-a', first);
       button.style.setProperty('--swatch-b', second);
+      button.style.setProperty('--swatch-c', third);
       return button;
     }));
     accentPicker.addEventListener('click', (event) => {
