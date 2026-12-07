@@ -92,6 +92,8 @@ code{padding:.08em .3em;border:1px solid color-mix(in srgb,var(--ac2) 20%,var(--
 @keyframes spin{to{--ang:360deg}}
 /* background */
 .aur{position:fixed;inset:0;width:100vw;max-width:100vw;z-index:-2;overflow:hidden;background:var(--bg)}
+.aur::after{position:absolute;inset:0;background:url("./icons/roster-icon-512.png") 11% 17%/104px no-repeat,url("./icons/roster-icon-512.png") 85% 13%/82px no-repeat,url("./icons/roster-icon-512.png") 73% 48%/124px no-repeat,url("./icons/roster-icon-512.png") 20% 67%/94px no-repeat,url("./icons/roster-icon-512.png") 91% 84%/88px no-repeat,url("./icons/roster-icon-512.png") 46% 92%/110px no-repeat,url("./icons/roster-icon-512.png") 53% 24%/72px no-repeat,url("./icons/roster-icon-512.png") 8% 44%/74px no-repeat;filter:drop-shadow(0 0 42px color-mix(in srgb,var(--ac2) 28%,transparent)) drop-shadow(0 0 56px color-mix(in srgb,var(--ac) 18%,transparent));opacity:.065;content:"";pointer-events:none}
+@media(max-width:640px){.aur::after{background:url("./icons/roster-icon-512.png") 12% 16%/68px no-repeat,url("./icons/roster-icon-512.png") 86% 38%/76px no-repeat,url("./icons/roster-icon-512.png") 17% 78%/62px no-repeat,url("./icons/roster-icon-512.png") 88% 88%/70px no-repeat;opacity:.055}}
 .aur i{position:absolute;border-radius:50%;filter:blur(100px);opacity:.38;animation:dr 24s ease-in-out infinite alternate;will-change:transform}
 .aur i:nth-child(1){width:46vw;height:46vw;background:var(--ac);left:-10vw;top:-12vw}
 .aur i:nth-child(2){width:42vw;height:42vw;background:var(--ac2);right:-10vw;top:22vh;animation-delay:-7s}
@@ -226,7 +228,7 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opa
 .cmd-guide-title{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.12}
 .cmd-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:20px}
 .cmd-guide-card{min-width:0;padding:clamp(14px,1.5vw,20px);border:1px solid var(--gb);border-radius:18px;background:color-mix(in srgb,var(--bg2) 72%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 10%,transparent),0 16px 38px -28px var(--sh)}
-.cmd-guide-card h3{margin:9px 0 5px;font-size:1.05rem;font-weight:800;letter-spacing:-.025em}
+.cmd-guide-card h3{display:flex;align-items:center;gap:.55rem;margin:9px 0 5px;font-size:1.05rem;font-weight:800;letter-spacing:-.025em}
 .cmd-guide-card>p{margin:0;color:var(--t2);font-size:.81rem;line-height:1.55}
 .cmd-guide-code{overflow:hidden;margin-top:12px;border:1px solid color-mix(in srgb,var(--ac2) 23%,var(--gb));border-radius:14px;background:color-mix(in srgb,#030712 86%,var(--bg2))}
 .cmd-guide-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-bottom:1px solid var(--gb);color:var(--t2);font:600 .58rem/1.35 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.025em}
@@ -478,7 +480,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 .hero-icon-stage::before,.hero-icon-stage::after{content:"";position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 .hero-icon-stage::before{width:min(86%,390px);background:radial-gradient(circle at 50% 0%,var(--ac2) 0 3px,transparent 4px),radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--ac) 90%,transparent) 0 2px,transparent 3px);border:1px solid color-mix(in srgb,var(--ac2) 25%,transparent);box-shadow:0 0 36px -24px var(--ac2);animation:hero-orbit 16s linear infinite}
 .hero-icon-stage::after{width:min(70%,318px);border:1px dashed color-mix(in srgb,var(--ac3) 34%,transparent);box-shadow:0 0 55px -38px var(--ac3);animation:hero-orbit 24s linear infinite reverse}
-.hero-app-icon{position:relative;z-index:2;width:min(64%,300px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 28px 42px rgba(0,212,255,.28)) drop-shadow(0 14px 28px rgba(255,45,111,.18));animation:hero-icon-float 5s ease-in-out infinite}
+.hero-app-icon{position:relative;z-index:2;width:min(64%,300px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 28px 42px color-mix(in srgb,var(--ac2) 28%,transparent)) drop-shadow(0 14px 28px color-mix(in srgb,var(--ac) 18%,transparent));animation:hero-icon-float 5s ease-in-out infinite}
 #stats>.hero-stat-card{display:flex;align-items:center;gap:.65rem;min-width:0;min-height:68px;padding:.65rem .75rem;text-align:left}
 #stats .hero-stat-icon{display:grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;border-radius:.75rem;background:color-mix(in srgb,var(--stat-accent) 14%,transparent);color:var(--stat-accent)}
 #stats .hero-stat-icon .i{width:1.1rem;height:1.1rem}
@@ -517,7 +519,7 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 .faq-item:hover,.faq-item[open]{border-color:color-mix(in srgb,var(--ac2) 42%,var(--gb));background:linear-gradient(145deg,color-mix(in srgb,var(--gl) 78%,var(--ac2) 22%),color-mix(in srgb,var(--gl) 84%,var(--ac3) 16%));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--hl) 92%,transparent),0 18px 42px -26px color-mix(in srgb,var(--ac2) 28%,var(--sh))}
 .faq-item:hover{transform:translateY(-2px)}
 .faq-item>summary{display:grid;grid-template-columns:2.1rem minmax(0,1fr) 1.8rem;align-items:center;gap:.7rem;min-height:86px;padding:1rem 1.05rem}
-.faq-index{align-self:start;padding-top:.12rem;color:var(--ac2);font-size:.68rem;font-weight:700}
+.faq-question-icon{display:grid;place-items:center;align-self:start;width:2.1rem;height:2.1rem;border:1px solid color-mix(in srgb,var(--ac2) 28%,var(--gb));border-radius:.7rem;background:color-mix(in srgb,var(--ac2) 9%,transparent);color:var(--ac2)}
 .faq-question{font-size:.92rem;font-weight:700;line-height:1.45}
 .faq-toggle{display:grid;place-items:center;width:1.8rem;height:1.8rem;border:1px solid color-mix(in srgb,var(--tx) 14%,var(--gb));border-radius:50%;background:color-mix(in srgb,var(--gl) 80%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--hl) 75%,transparent);color:var(--ac2);font-size:1.2rem;font-weight:400;transition:transform .25s,background .25s,color .25s}
 .faq-item[open] .faq-toggle{transform:rotate(45deg);background:var(--ac2);color:#05060d}
@@ -607,8 +609,9 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 #bento>.feature-card>ul>*{margin-top:0}
 #panel>.module-card{position:relative;display:grid;align-content:start;gap:.55rem;min-width:0;min-height:108px;padding:.95rem 1rem .95rem 1.15rem;border-radius:1rem;overflow:hidden;transition:transform .22s ease,border-color .2s ease,box-shadow .2s ease}
 #panel>.module-card::before{content:"";position:absolute;top:.8rem;bottom:.8rem;left:0;width:2px;border-radius:999px;background:linear-gradient(var(--ac2),var(--ac3));opacity:.5;transition:opacity .2s ease}
-#panel>.module-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
-#panel>.module-card-heading h3{flex:1}
+#panel .module-card-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#panel .module-card-heading h3{flex:1}
+#panel .module-card-icon{display:grid;flex:none;place-items:center;width:1.75rem;height:1.75rem;border:1px solid color-mix(in srgb,var(--module-icon-color) 25%,var(--gb));border-radius:.55rem;background:color-mix(in srgb,var(--module-icon-color) 10%,transparent);color:var(--module-icon-color)}
 #panel>.module-card h3{min-width:0;font-size:.88rem;line-height:1.35;font-weight:700}
 #panel>.module-card p{margin:0;color:var(--t2);font-size:.76rem;line-height:1.5}
 #panel>.module-card .tag{flex:none;font-size:.58rem}
@@ -721,6 +724,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 <symbol id="cmd" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
 <symbol id="no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
 <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.1 1.1-1.9 1.3-1.9 3.2M12 17.5h.01"/></symbol>
 <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></symbol>
 <symbol id="archive" viewBox="0 0 24 24"><path d="M4 4h16v5H4zM5 9v11h14V9M10 13h4"/></symbol>
 <symbol id="file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8M8 17h8"/></symbol>
@@ -757,8 +761,8 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
  <a data-s="tools" href="#tools" class="nv flex flex-col md:flex-row items-center gap-1 rounded-full px-2.5 md:px-4 py-2"><svg class="i md:hidden"><use href="#wr"/></svg><span class="text-[10px] md:text-sm">Tools</span></a>
  <a data-s="workspace" href="#workspace" class="nv hidden lg:flex items-center gap-1 rounded-full px-4 py-2"><svg class="i !w-4 !h-4"><use href="#folder"/></svg><span>Workspace</span></a>
  <a data-s="plans" href="#plans" class="nv flex flex-col md:flex-row items-center gap-1 rounded-full px-2.5 md:px-4 py-2"><svg class="i md:hidden"><use href="#key"/></svg><span class="text-[10px] md:text-sm">Plans</span></a>
- <a data-s="faq" href="#faq" class="nv hidden md:flex items-center gap-1 rounded-full px-4 py-2"><span>FAQ</span></a>
- <a data-s="developer" href="#developer" class="nv hidden lg:flex items-center gap-1 rounded-full px-4 py-2"><span>Developer</span></a>
+ <a data-s="faq" href="#faq" class="nv hidden md:flex items-center gap-1 rounded-full px-4 py-2"><svg class="i !w-4 !h-4"><use href="#help"/></svg><span>FAQ</span></a>
+ <a data-s="developer" href="#developer" class="nv hidden lg:flex items-center gap-1 rounded-full px-4 py-2"><svg class="i !w-4 !h-4"><use href="#code"/></svg><span>Developer</span></a>
  <button id="kb" class="hidden md:flex items-center gap-2 rounded-full px-3 py-2 chip text-xs" style="color:var(--t2)" aria-label="Open command palette"><svg class="i !w-4 !h-4"><use href="#search"/></svg>Search <kbd class="mono px-1.5 rounded bg-black/20 text-[10px]">Ctrl K</kbd></button>
  <a href="#download" class="btn pri !py-2 !px-3.5 md:!px-4 text-sm flex-col md:flex-row !gap-1 !rounded-full"><svg class="i"><use href="#dl"/></svg><span class="text-[10px] md:text-sm">Get</span></a>
  <button id="th" class="grid place-items-center w-9 h-9 rounded-full" aria-label="Toggle theme"><svg class="i"><use href="#sun"/></svg></button>
@@ -806,7 +810,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 
 <!-- LIVE DASHBOARD -->
 <section id="demo" class="max-w-7xl mx-auto px-5 py-20">
- <div class="eyebrow rv">Live preview</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#act"/></svg>Live preview</div>
  <h2 class="rv mt-3 text-4xl md:text-6xl font-black tracking-tight max-w-3xl">Watch your system <span class="grad">breathe.</span></h2>
  <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Explore the System Monitor interface with animated sample CPU, memory, and network graphs, all in one glass window.</p>
  <div class="mt-10 grid lg:grid-cols-3 gap-4" id="mon"></div>
@@ -820,7 +824,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 <section id="screenshots" class="max-w-7xl mx-auto px-5 py-20">
  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
   <div>
-   <div class="eyebrow rv">Inside Ghost Eye</div>
+   <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#eye"/></svg>Inside Ghost Eye</div>
    <h2 class="rv mt-3 text-4xl md:text-6xl font-black tracking-tight max-w-3xl">A closer look at <span class="grad">the console.</span></h2>
    <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Explore the screens in the same order you’ll encounter them, from sign-in through the core tools.</p>
   </div>
@@ -839,7 +843,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 <section id="results" class="max-w-7xl mx-auto px-5 py-16">
  <div class="grid lg:grid-cols-2 gap-10 items-center">
   <div>
-   <div class="eyebrow rv">Before and after</div>
+   <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#rf"/></svg>Before and after</div>
    <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Drag to feel the <span class="grad">difference.</span></h2>
    <p class="rv mt-4 text-lg" style="color:var(--t2)">Slide from a cluttered machine to a freshly tuned one. Figures are sample results from a typical clean-up; your numbers will vary with your hardware and habits.</p>
    <ul class="rv mt-6 space-y-3 text-sm">
@@ -858,7 +862,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 
 <!-- FEATURES -->
 <section id="features" class="max-w-7xl mx-auto px-5 py-20">
- <div class="eyebrow rv">Features</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#sp"/></svg>Features</div>
  <h2 class="rv mt-3 text-4xl md:text-6xl font-black tracking-tight max-w-3xl">Everything your PC needs, in one <span class="grad">glass window.</span></h2>
  <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Six major toolkits built from the real Ghost Eye menu: maintenance, network, gaming, security, diagnostics and student productivity. The primary console contains 20 main actions, and the Advanced Tools menu contains 31 additional utilities. Hover a card and the light follows you.</p>
  <div id="bento" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -866,7 +870,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 
 <!-- TOOLS EXPLORER -->
 <section id="tools" class="max-w-7xl mx-auto px-5 py-16">
- <div class="eyebrow rv">Module explorer</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#layers"/></svg>Module explorer</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Explore all 17 modules.</h2>
  <p class="rv mt-4 text-base max-w-3xl" style="color:var(--t2)">Version 8.0 (build 2026.11.25) includes 20 primary menu choices, 31 advanced utilities, 17 Student Mode tools and 12 Maintenance Center workflows. Search below for individual actions and grouped toolkits.</p>
  <div class="rv g rounded-[2rem] mt-8 p-4 md:p-6">
@@ -899,7 +903,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
    <button type="button" class="folder-sequence btn g w-full mt-4 !py-3 text-sm"><svg class="i"><use href="#layers"/></svg>Explore all workspace folders<svg class="i !w-4 !h-4"><use href="#up"/></svg></button>
   </div>
   <div>
-   <div class="eyebrow rv">Workspace &amp; exports</div>
+   <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#folder"/></svg>Workspace &amp; exports</div>
    <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Every output has <span class="grad">a place.</span></h2>
    <p class="rv mt-5 text-lg max-w-2xl" style="color:var(--t2)">Keep reports, backups, security data and student files organized in Ghost Eye’s real export structure. These folders are created alongside the Windows app.</p>
   </div>
@@ -908,39 +912,39 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
  <p class="rv mt-6 text-sm" style="color:var(--t2)">Select any folder to see its location, typical contents and handling notes.</p>
  <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="folderGrid"></div>
  <div class="rv g rounded-[2rem] mt-5 p-6 md:p-8 grid md:grid-cols-[1fr,1fr] gap-7 items-center">
-  <div><div class="eyebrow">Version 8.0 release</div><h3 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight">A ready-to-install package.</h3><p class="mt-2 text-sm leading-relaxed" style="color:var(--t2)">The release ZIP contains Ghost_Eye-setup.exe and README.txt. The installer includes the application and bundled Python runtime, so Python does not need to be installed separately.</p></div>
+  <div><div class="eyebrow"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#dl"/></svg>Version 8.0 release</div><h3 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight">A ready-to-install package.</h3><p class="mt-2 text-sm leading-relaxed" style="color:var(--t2)">The release ZIP contains Ghost_Eye-setup.exe and README.txt. The installer includes the application and bundled Python runtime, so Python does not need to be installed separately.</p></div>
   <div class="rounded-2xl p-5 chip"><div class="flex items-center gap-2 font-semibold"><svg class="i text-[var(--ac2)]"><use href="#shield"/></svg>License and signing files stay private</div><p class="mt-2 text-sm leading-relaxed" style="color:var(--t2)">The installer does not include a license. Request a machine-bound license after setup; do not distribute the project source, ADMIN folder, private signing keys, or another machine’s license.</p></div>
  </div>
  <div class="rv g rounded-[2rem] mt-5 p-6 md:p-8">
-  <div class="eyebrow">Console inventory</div>
+  <div class="eyebrow"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#term"/></svg>Console inventory</div>
   <h3 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight">Ghost Eye 8.0 · build 2026.11.25</h3>
   <p class="mt-3 text-sm leading-relaxed" style="color:var(--t2)">The Windows release exposes a 20-option primary menu plus focused workspaces for technician diagnosis, Windows and Office setup, read-only auditing, and license status. The Advanced Tools workspace adds 31 utilities, including hardware and disk reports, services, firewall, startup, update, Defender, backup, USB guarding, autoruns, duplicate finding and background-task controls.</p>
   <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-   <div class="rounded-2xl p-4 chip"><div class="mono text-2xl font-black text-[var(--ac2)]">20</div><div class="mt-1 text-xs" style="color:var(--t2)">primary console actions</div></div>
-   <div class="rounded-2xl p-4 chip"><div class="mono text-2xl font-black text-[var(--ac3)]">31</div><div class="mt-1 text-xs" style="color:var(--t2)">advanced utilities</div></div>
-   <div class="rounded-2xl p-4 chip"><div class="mono text-2xl font-black text-[var(--ok)]">17</div><div class="mt-1 text-xs" style="color:var(--t2)">Student Mode tools</div></div>
-   <div class="rounded-2xl p-4 chip"><div class="mono text-2xl font-black text-[var(--ac)]">12</div><div class="mt-1 text-xs" style="color:var(--t2)">Maintenance workflows</div></div>
+   <div class="rounded-2xl p-4 chip"><div class="flex items-center justify-between gap-2"><div class="mono text-2xl font-black text-[var(--ac2)]">20</div><svg class="i !w-5 !h-5 text-[var(--ac2)]" aria-hidden="true"><use href="#term"/></svg></div><div class="mt-1 text-xs" style="color:var(--t2)">primary console actions</div></div>
+   <div class="rounded-2xl p-4 chip"><div class="flex items-center justify-between gap-2"><div class="mono text-2xl font-black text-[var(--ac3)]">31</div><svg class="i !w-5 !h-5 text-[var(--ac3)]" aria-hidden="true"><use href="#wr"/></svg></div><div class="mt-1 text-xs" style="color:var(--t2)">advanced utilities</div></div>
+   <div class="rounded-2xl p-4 chip"><div class="flex items-center justify-between gap-2"><div class="mono text-2xl font-black text-[var(--ok)]">17</div><svg class="i !w-5 !h-5 text-[var(--ok)]" aria-hidden="true"><use href="#cap"/></svg></div><div class="mt-1 text-xs" style="color:var(--t2)">Student Mode tools</div></div>
+   <div class="rounded-2xl p-4 chip"><div class="flex items-center justify-between gap-2"><div class="mono text-2xl font-black text-[var(--ac)]">12</div><svg class="i !w-5 !h-5 text-[var(--ac)]" aria-hidden="true"><use href="#clock"/></svg></div><div class="mt-1 text-xs" style="color:var(--t2)">Maintenance workflows</div></div>
   </div>
  </div>
 </section>
 
 <!-- USE CASES -->
 <section class="max-w-7xl mx-auto px-5 py-16">
- <div class="eyebrow rv">Made for you</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#users"/></svg>Made for you</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight max-w-3xl">One tool, four ways to <span class="grad">work.</span></h2>
  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="uses"></div>
 </section>
 
 <!-- COMPARISON -->
 <section class="max-w-5xl mx-auto px-5 py-16">
- <div class="text-center"><div class="eyebrow rv">Why <span class="vector-wordmark">Ghost Eye</span></div>
+ <div class="text-center"><div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#help"/></svg>Why <span class="vector-wordmark">Ghost Eye</span></div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Manual upkeep vs <span class="vector-wordmark">Ghost Eye.</span></h2></div>
  <div class="rv g rounded-3xl mt-10 overflow-hidden"><div class="overflow-x-auto hs"><table class="w-full table-fixed text-sm min-w-[520px]" id="cmp"></table></div></div>
 </section>
 
 <!-- LICENSE -->
 <section id="license" class="max-w-7xl mx-auto px-5 py-20">
- <div class="eyebrow rv">Licensing</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#key"/></svg>Licensing</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight max-w-3xl">An offline license that <span class="grad">belongs to your machine.</span></h2>
  <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">No account, no always-on connection. Each license is signed, tied to your PC’s fingerprint and verified locally.</p>
  <div class="mt-10 grid md:grid-cols-4 gap-4 relative" id="steps"></div>
@@ -956,7 +960,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 
 <!-- PLANS -->
 <section id="plans" class="max-w-7xl mx-auto px-5 py-16">
- <div class="text-center"><div class="eyebrow rv">License plans</div>
+ <div class="text-center"><div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#star"/></svg>License plans</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Pay once. <span class="grad">Own it.</span></h2>
  <p class="rv mt-4 text-lg max-w-2xl mx-auto" style="color:var(--t2)">One-time licenses, no subscription. Christmas offers end 31 December 2026; Business volume discounts are up to 26% with a custom quote.</p></div>
  <div class="mt-10 grid md:grid-cols-3 gap-4 items-stretch" id="pl"></div>
@@ -964,21 +968,21 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 
 <!-- SECURITY -->
 <section class="max-w-7xl mx-auto px-5 py-10 grid md:grid-cols-3 gap-4">
- <div class="rv g rounded-3xl p-7 md:col-span-2"><h3 class="text-3xl font-bold tracking-tight">Built to be trusted.</h3><div class="mt-5 grid sm:grid-cols-2 gap-5" id="trust"></div></div>
+ <div class="rv g rounded-3xl p-7 md:col-span-2"><h3 class="flex items-center gap-3 text-3xl font-bold tracking-tight"><svg class="i !w-7 !h-7 text-[var(--ac2)]" aria-hidden="true"><use href="#shield"/></svg>Built to be trusted.</h3><div class="mt-5 grid sm:grid-cols-2 gap-5" id="trust"></div></div>
  <div class="rv g beam rounded-3xl p-7" style="--d:.15s"><svg class="i !w-8 !h-8 text-[var(--ac3)]"><use href="#cap"/></svg><h3 class="mt-3 text-2xl font-semibold">Student Mode</h3><p class="mt-2" style="color:var(--t2)">GPA calculator, deadline calendar, Pomodoro timer, notes vault, budget manager and a secure vault for your documents.</p>
  <div class="mt-5 flex items-center gap-3"><div class="relative w-14 h-14"><svg viewBox="0 0 36 36" class="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="3"/><circle id="pom" cx="18" cy="18" r="15" fill="none" stroke="var(--ac3)" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"/></svg></div><div><div id="pomt" class="mono text-xl font-bold">25:00</div><button id="pomb" class="text-xs underline" style="color:var(--t2)">Try the Pomodoro timer</button></div></div></div>
 </section>
 
 <!-- ROADMAP -->
 <section id="roadmap" class="max-w-4xl mx-auto px-5 py-20">
- <div class="eyebrow rv">Changelog and roadmap</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#clock"/></svg>Changelog and roadmap</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">What’s new, what’s next.</h2>
  <div class="tl mt-10 space-y-6" id="rm"></div>
 </section>
 
 <!-- FEEDBACK -->
 <section id="feedback" class="py-16">
- <div class="max-w-7xl mx-auto px-5"><div class="eyebrow rv">Kind words</div>
+ <div class="max-w-7xl mx-auto px-5"><div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#users"/></svg>Kind words</div>
  <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight max-w-3xl">People who tried it, <span class="grad">in their words.</span></h2>
  <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Real feedback from people who have tested Ghost Eye.</p></div>
  <div class="overflow-hidden mt-10 mqm"><div class="mq" id="tm" style="animation-duration:75s"></div></div>
@@ -986,7 +990,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 
 <!-- DEVELOPER -->
 <section id="developer" class="max-w-7xl mx-auto px-5 py-20">
- <div class="eyebrow rv">The developer</div>
+ <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#code"/></svg>The developer</div>
  <h2 class="rv mt-3 text-4xl md:text-6xl font-black tracking-tight max-w-3xl">Designed and built by <span class="grad" id="dn"></span></h2>
  <p class="rv mt-4 text-lg max-w-2xl" style="color:var(--t2)">Bronzy Maina develops and designs Ghost Eye, a Windows toolkit for maintenance, diagnostics, security, backups and student productivity.</p>
  <div class="mt-10 grid lg:grid-cols-5 gap-4" id="dev"></div>
@@ -996,7 +1000,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 <section id="faq" class="max-w-7xl mx-auto px-5 py-20">
  <div class="faq-heading">
   <div class="faq-heading-copy">
-   <div class="eyebrow rv">Support node / 08</div>
+   <div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#help"/></svg>Support node / 08</div>
    <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Questions, answered.</h2>
    <p class="rv mt-3 max-w-2xl leading-relaxed" style="color:var(--t2)">A quick-reference console for setup, licensing, features and your exported files.</p>
   </div>
@@ -1050,7 +1054,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   <div class="cmd-guide-grid">
    <article class="cmd-guide-card">
     <span class="tag">Option 1 · Internet</span>
-    <h3>Download from the official site</h3>
+     <h3><svg class="i !w-5 !h-5 text-[var(--ac2)]" aria-hidden="true"><use href="#globe"/></svg>Download from the official site</h3>
     <p>Use this when the PC has internet access. It downloads to a temporary file first, then reports success and displays the saved file's path and size.</p>
     <div class="cmd-guide-code">
      <div class="cmd-guide-code-head"><span>CMD · paste, then press Enter</span><button class="cmd-guide-copy" type="button" data-copy-command="cmdDownloadCommand" aria-label="Copy download command"><svg class="i"><use href="#cp"/></svg><span>Copy</span></button></div>
@@ -1060,7 +1064,7 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
    </article>
    <article class="cmd-guide-card">
     <span class="tag">Option 2 · USB or shared folder</span>
-    <h3>Copy an existing installer to this PC</h3>
+     <h3><svg class="i !w-5 !h-5 text-[var(--ac2)]" aria-hidden="true"><use href="#hdd"/></svg>Copy an existing installer to this PC</h3>
     <p>Use this when the installer is already on a USB drive or in a trusted shared folder. After pasting and pressing Enter, type the full source path at the prompt and press Enter again. Enter the path without surrounding quotes.</p>
     <div class="cmd-guide-code">
      <div class="cmd-guide-code-head"><span>CMD · paste, then enter source path</span><button class="cmd-guide-copy" type="button" data-copy-command="cmdCopyCommand" aria-label="Copy file transfer command"><svg class="i"><use href="#cp"/></svg><span>Copy</span></button></div>
@@ -1083,7 +1087,7 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
 <section id="smartscreen-help" class="max-w-6xl mx-auto px-5 py-10 md:py-14" aria-labelledby="smartScreenHelpTitle">
  <div class="rv g rounded-[2rem] p-6 md:p-9">
   <div class="max-w-3xl">
-   <div class="eyebrow">Windows download help</div>
+   <div class="eyebrow"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#shield"/></svg>Windows download help</div>
    <h2 id="smartScreenHelpTitle" class="mt-3 text-3xl md:text-4xl font-black tracking-tight">If you see a SmartScreen warning</h2>
    <p class="mt-3 text-sm leading-relaxed" style="color:var(--t2)">The current installer is unsigned, so Windows may show “Windows protected your PC” and identify the publisher as unknown. A warning is not proof of malware, but it is not proof of safety either. Only continue if you intentionally downloaded the installer from this official website and have independently decided to trust it.</p>
   </div>
@@ -1104,7 +1108,7 @@ curl.exe --fail --location --retry 3 --output "%USERPROFILE%\Downloads\Ghost_Eye
 <!-- CONTACT -->
 <section id="contact" class="max-w-5xl mx-auto px-5 pb-24">
  <div class="rv g rounded-[2rem] p-6 md:p-10 grid md:grid-cols-2 gap-8">
-  <div><div class="eyebrow">Contact</div><h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight">Need a license or help?</h2><p class="mt-3" style="color:var(--t2)">Run <code class="mono">GHOST_EYE.exe</code>, copy the fingerprint shown, and send it to the admin on WhatsApp or Gmail to request your machine-bound license.</p>
+  <div><div class="eyebrow"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#mail"/></svg>Contact</div><h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight">Need a license or help?</h2><p class="mt-3" style="color:var(--t2)">Run <code class="mono">GHOST_EYE.exe</code>, copy the fingerprint shown, and send it to the admin on WhatsApp or Gmail to request your machine-bound license.</p>
    <div class="mt-5 space-y-3 text-sm"><div class="flex items-center gap-3"><svg class="i text-[var(--ac2)]"><use href="#mail"/></svg><a id="em" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phoenix28.tech%40gmail.com" target="_blank" rel="noopener" class="hover:underline">phoenix28.tech@gmail.com</a></div><div class="flex items-center gap-3"><svg class="i text-[var(--ok)]"><use href="#users"/></svg><a href="https://wa.me/254740312761" target="_blank" rel="noopener" class="hover:underline">WhatsApp admin · 0740312761</a></div></div></div>
   <form id="cf" class="space-y-3" novalidate>
    <label for="cfRequestType" class="block text-xs font-semibold">What do you need?</label>
@@ -1446,9 +1450,9 @@ const CHRISTMAS_OFFER_END_LABEL='31 Dec 2026';
 const CHRISTMAS_OFFER_ACTIVE=Date.now()<CHRISTMAS_OFFER_END;
 const kes=n=>`KES ${n.toLocaleString('en-KE')}`;
 const PLANS=[
- {n:'Personal',originalPrice:1500,offerPrice:800,s:'one-time',pc:1,hot:0,f:['1 Windows PC','All 17 modules','Offline signed license','Free minor updates']},
- {n:'Power User',originalPrice:3500,offerPrice:2200,s:'one-time',pc:3,hot:1,f:['Up to 3 PCs','All 17 modules','Priority license issue','Automation and scheduling','Free updates for 2 years']},
- {n:'Business',priceLabel:'Contact us',discountCap:26,s:'volume',pc:10,hot:0,f:['10+ PCs','Admin license management application','Priority support','Custom maintenance profiles']}];
+ {n:'Personal',icon:'users',originalPrice:1500,offerPrice:800,s:'one-time',pc:1,hot:0,f:['1 Windows PC','All 17 modules','Offline signed license','Free minor updates']},
+ {n:'Power User',icon:'bolt',originalPrice:3500,offerPrice:2200,s:'one-time',pc:3,hot:1,f:['Up to 3 PCs','All 17 modules','Priority license issue','Automation and scheduling','Free updates for 2 years']},
+ {n:'Business',icon:'brief',priceLabel:'Contact us',discountCap:26,s:'volume',pc:10,hot:0,f:['10+ PCs','Admin license management application','Priority support','Custom maintenance profiles']}];
 const DEV={name:'Bronzy Maina',role:'Developer and designer of Ghost Eye',initials:'BM',
  bio:'Bronzy Maina is the developer and designer behind Ghost Eye, a Windows toolkit that brings system maintenance, diagnostics, backup tools, and student productivity features together in one app. With Ghost Eye 8.0, he aims to make everyday PC care more approachable through local-first tools, offline machine-bound licensing, and clear guidance about system changes—so users can review what an action does before choosing to run it.',
  links:{github:'',website:'',linkedin:''},
@@ -1606,10 +1610,11 @@ const marqueeIcons=Object.fromEntries(T.map(([category,index])=>[category,F[inde
 const pills=items=>[...Array(2)].map(()=>items.map(([name,,category])=>`<span class="g inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm whitespace-nowrap">${ic(marqueeIcons[category],'!w-4 !h-4 shrink-0 text-[var(--ac2)]')}<span>${name}</span></span>`).join('')).join('');
 $('#mq').innerHTML=pills(ALL);$('#mq2').innerHTML=pills([...ALL].reverse());
 $('#tabs').innerHTML=T.map((t,k)=>`<button role="tab" aria-label="${t[0]}" title="${t[0]}" aria-selected="${!k}" data-k="${k}" class="tab g rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap flex items-center gap-2">${ic(F[t[1]][0],'!w-4 !h-4')}<span class="tab-label">${t[0]}</span></button>`).join('');
-const card=(a,b,tag)=>`<article class="module-card card-lift"><div class="module-card-heading"><h3>${a}</h3>${tag?`<span class="tag">${tag}</span>`:''}</div><p>${b}</p></article>`;
-const show=k=>{$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));$('#panel').innerHTML=T[k][2].map(x=>{const[a,b]=x.split('|');return card(a,b)}).join('')};
+const marqueeAccents=Object.fromEntries(T.map(([category,index])=>[category,F[index][2]]));
+const card=(a,b,tag,icon,accent)=>`<article class="module-card card-lift"><div class="module-card-heading"><span class="module-card-icon" style="--module-icon-color:var(--${accent})" aria-hidden="true">${ic(icon,'!w-4 !h-4')}</span><h3>${a}</h3>${tag?`<span class="tag">${tag}</span>`:''}</div><p>${b}</p></article>`;
+const show=k=>{$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));$('#panel').innerHTML=T[k][2].map(x=>{const[a,b]=x.split('|');return card(a,b,undefined,F[T[k][1]][0],F[T[k][1]][2])}).join('')};
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){$('#ms').value='';show(b.dataset.k)}};show(0);
-$('#ms').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q){show(0);return}$$('.tab').forEach(b=>b.setAttribute('aria-selected','false'));const r=ALL.filter(x=>(x[0]+x[1]).toLowerCase().includes(q));$('#panel').innerHTML=r.length?r.map(x=>card(x[0],x[1],x[2])).join(''):`<div class="col-span-full text-center py-8" style="color:var(--t2)">No tools match “${q.replace(/[<>&]/g,'')}”.</div>`};
+$('#ms').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q){show(0);return}$$('.tab').forEach(b=>b.setAttribute('aria-selected','false'));const r=ALL.filter(x=>(x[0]+x[1]).toLowerCase().includes(q));$('#panel').innerHTML=r.length?r.map(x=>card(x[0],x[1],x[2],marqueeIcons[x[2]],marqueeAccents[x[2]])).join(''):`<div class="col-span-full text-center py-8" style="color:var(--t2)">No tools match “${q.replace(/[<>&]/g,'')}”.</div>`};
 $('#uses').innerHTML=[['pad','Gamers','ac3','Free RAM, switch power plans and close background apps before you launch.'],['cap','Students','ac2','Track deadlines, GPA and budget while keeping notes encrypted.'],['code','Freelancers','ac','Keep a work machine lean, backed up and protected between client projects.'],['brief','IT admins','ok','Automate maintenance with command-line modes and signed per-machine licenses.']].map((u,k)=>`<div class="rv g card-lift rounded-3xl p-6" style="--d:${k*.08}s"><div class="w-12 h-12 rounded-2xl grid place-items-center" style="background:color-mix(in srgb,var(--${u[2]}) 22%,transparent);color:var(--${u[2]})">${ic(u[0],'!w-6 !h-6')}</div><h3 class="mt-4 text-xl font-semibold">${u[1]}</h3><p class="mt-2 text-sm" style="color:var(--t2)">${u[3]}</p></div>`).join('');
 const CR=[['cpu','Clear RAM and temp files',0,1],['wifi','Tune network settings',0,1],['lock','Encrypt sensitive files',0,1],['plug','Block unknown USB storage',0,1],['clock','Schedule hands-free upkeep',0,1],['globe','Works offline',1,1],['cap','Student tools included',0,1]];
 $('#cmp').innerHTML=`<colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr style="color:var(--t2)"><th scope="col" class="p-4 text-left font-medium">Task</th><th scope="col" class="p-3 text-center font-medium"><span class="inline-flex items-center justify-center gap-2">${ic('clock','!w-4 !h-4')}<span>By hand</span></span></th><th scope="col" class="p-3 text-center font-semibold text-[var(--ac2)]"><span class="inline-flex items-center justify-center gap-2">${ic('eye','!w-4 !h-4')}<span>Ghost Eye</span></span></th></tr></thead><tbody>`+CR.map(r=>`<tr class="border-t align-middle" style="border-color:var(--gb)"><th scope="row" class="p-3 sm:p-4 text-left font-medium"><span class="flex items-center gap-3">${ic(r[0],'!w-4 !h-4 shrink-0 text-[var(--ac2)]')}<span>${r[1]}</span></span></th><td aria-label="${r[2]?'Available':'Not available'}" class="p-3 sm:p-4 text-center">${r[2]?ic('ck','!w-5 !h-5 mx-auto text-[var(--ok)]'):ic('x','!w-5 !h-5 mx-auto text-[var(--ac)]')}</td><td aria-label="Available" class="p-3 sm:p-4 text-center" style="background:color-mix(in srgb,var(--ac2) 5%,transparent)">${ic('ck','!w-5 !h-5 mx-auto text-[var(--ok)]')}</td></tr>`).join('')+'</tbody>';
@@ -1623,7 +1628,7 @@ $('#pl').innerHTML=PLANS.map((p,k)=>{
  const price=offer
   ?`<div class="mt-4 flex flex-wrap items-center gap-2"><span class="plan-old-price text-lg">${kes(p.originalPrice)}</span><span class="plan-save-badge">SAVE ${percent}%</span></div><div class="mt-2 flex items-baseline gap-2"><span class="plan-price-now">${kes(p.offerPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div><p class="mt-2 text-xs font-semibold text-[var(--ok)]">You save ${kes(saving)} · Ends ${CHRISTMAS_OFFER_END_LABEL}</p>`
   :`<div class="mt-4 flex items-baseline gap-2"><span class="plan-price-now">${p.priceLabel||kes(p.originalPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div>${seasonal&&p.discountCap!==undefined?`<p class="mt-2 text-xs font-semibold text-[var(--ok)]">Christmas volume offer · up to ${p.discountCap}% off · Ends ${CHRISTMAS_OFFER_END_LABEL}</p>`:''}`;
- return `<article class="rv g plan-card ${p.hot?'is-featured':''} ${seasonal?'is-christmas':''} rounded-3xl p-6 md:p-7" style="--d:${k*.1}s">${seasonal?`<span class="plan-ribbon-wrap"><span class="plan-ribbon">${ribbon}</span></span><div class="plan-holiday-glow" aria-hidden="true"></div>`:''}<div class="flex flex-wrap items-center justify-end gap-2 min-h-8">${p.priceLabel?'<span class="tag">Volume licensing</span>':seasonal?'':'<span class="tag">License plan</span>'}${p.hot?'<span class="tag">Most popular</span>':''}</div><h3 class="mt-5 text-2xl font-bold tracking-tight">${p.n}${seasonal?'<span class="plan-santa-hat" aria-hidden="true"><i></i></span>':''}</h3>${price}<ul class="mt-6 space-y-3 text-sm flex-1">${p.f.map(f=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${f}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'pri':'g'} w-full mt-7 mg" data-plan="${k}" aria-haspopup="dialog" aria-controls="planDialog">${p.priceLabel?'Request a quote':`Choose ${p.n}`}</button></article>`;
+ return `<article class="rv g plan-card ${p.hot?'is-featured':''} ${seasonal?'is-christmas':''} rounded-3xl p-6 md:p-7" style="--d:${k*.1}s">${seasonal?`<span class="plan-ribbon-wrap"><span class="plan-ribbon">${ribbon}</span></span><div class="plan-holiday-glow" aria-hidden="true"></div>`:''}<div class="flex flex-wrap items-center justify-end gap-2 min-h-8">${p.priceLabel?'<span class="tag">Volume licensing</span>':seasonal?'':'<span class="tag">License plan</span>'}${p.hot?'<span class="tag">Most popular</span>':''}</div><div class="mt-5 flex items-center gap-3"><span class="w-11 h-11 rounded-xl grid place-items-center shrink-0" style="background:color-mix(in srgb,var(--ac2) 12%,transparent);color:var(--ac2)">${ic(p.icon,'!w-5 !h-5')}</span><h3 class="text-2xl font-bold tracking-tight">${p.n}${seasonal?'<span class="plan-santa-hat" aria-hidden="true"><i></i></span>':''}</h3></div>${price}<ul class="mt-6 space-y-3 text-sm flex-1">${p.f.map(f=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${f}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'pri':'g'} w-full mt-7 mg" data-plan="${k}" aria-haspopup="dialog" aria-controls="planDialog">${p.priceLabel?'Request a quote':`Choose ${p.n}`}</button></article>`;
 }).join('');
 const planDialog=$('#planDialog'),planTabs=[$('#planOverviewTab'),$('#planProcessTab')];
 const setPlanTab=index=>{planTabs.forEach((tab,k)=>{tab.setAttribute('aria-selected',String(k===index));tab.tabIndex=k===index?0:-1});$('#planOverviewPanel').hidden=index!==0;$('#planProcessPanel').hidden=index!==1};
@@ -1679,8 +1684,9 @@ const FAQ_ITEMS=[
  ['Can it activate Windows or install Office?','The app has dedicated Windows Activation and Office Setup menus. Activation requires a genuine valid license or product key. Ghost Eye also offers redacted activation reports and Windows activation troubleshooting links.','Features'],
  ['How are exports organized?','Ghost Eye creates exports under SHADOW_EYE\\Ghost_Eye_Exports\\ with folders for backups, driver backups, logs, profiles, reports, security data, snapshots and student data.','Files']
 ];
+const faqIcons={Features:'sp',Setup:'dl',Licensing:'key',Files:'folder'};
 $('#fq').innerHTML=FAQ_ITEMS.map(([q,a,category],index)=>`<details class="faq-item rv" style="--faq-index:${index}" data-faq-category="${category}" data-faq-search="${(q+' '+a).toLowerCase()}">
- <summary aria-controls="faq-answer-${index+1}"><span class="faq-index mono">${String(index+1).padStart(2,'0')}</span><span class="faq-question">${q}</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
+ <summary aria-controls="faq-answer-${index+1}"><span class="faq-question-icon" aria-hidden="true">${ic(faqIcons[category],'!w-4 !h-4')}</span><span class="faq-question">${q}</span><span class="faq-toggle" aria-hidden="true">+</span></summary>
  <div class="faq-answer" id="faq-answer-${index+1}"><div class="faq-answer-label mono">RESPONSE // ${String(index+1).padStart(2,'0')}</div><p>${a}</p></div>
 </details>`).join('');
 let activeFAQFilter='All';
@@ -1717,7 +1723,7 @@ const developerBio=esc(DEV.bio).replace(esc(DEV.name),`<strong class="developer-
 $('#dev').innerHTML=`<div class="rv g beam rounded-[2rem] p-7 md:p-9 lg:col-span-2 flex flex-col"><div class="dev-profile-head"><div class="ava"><span class="dev-avatar-icon dev-avatar-icon--code" aria-hidden="true">${ic('code')}</span><span class="dev-avatar-icon dev-avatar-icon--cpu" aria-hidden="true">${ic('cpu')}</span><img src="./images/Developer.png" alt="${esc(DEV.name)}, ${esc(DEV.role)}" width="106" height="106" loading="lazy" decoding="async"></div><div class="dev-profile-meta"><div class="dev-profile-kicker">${ic('term')}<span>GHOST EYE / TECH PROFILE</span></div><h3 class="mt-3 text-3xl font-black tracking-tight">${esc(DEV.name)}</h3><div class="dev-profile-role">${ic('cpu')}<span>${esc(DEV.role)}</span></div><span class="dev-profile-badge">${ic('lock')}<span>Windows 10/11 · Local-first</span></span></div></div><p class="developer-bio mt-5 text-sm leading-relaxed" style="color:var(--t2)">${developerBio}</p><div class="mt-6 flex flex-wrap gap-2"><a href="${gmailCompose()}" target="_blank" rel="noopener" class="btn cy !py-2.5 text-sm">${ic('mail')}Email</a>${lk(DEV.links.github,'code','GitHub')}${lk(DEV.links.website,'globe','Website')}${lk(DEV.links.linkedin,'users','LinkedIn')}</div></div>
 <div class="lg:col-span-3 grid gap-4 content-start">
 <div class="rv g rounded-3xl overflow-hidden" style="--d:.1s"><div class="flex items-center gap-2 px-5 py-3 border-b text-xs mono" style="border-color:var(--gb);color:var(--t2)"><i class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></i><span class="ml-2">about.json</span></div><pre class="p-5 text-sm mono overflow-x-auto hs leading-7 m-0">${jl}</pre></div>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">${[[17,'modules'],[20,'primary actions'],[31,'advanced tools'],[24,'MB setup (rounded)']].map((s,k)=>`<div class="rv g card-lift rounded-2xl p-4 text-center" style="--d:${.15+k*.06}s"><div class="text-3xl font-black" data-n="${s[0]}">0</div><div class="text-xs mt-1" style="color:var(--t2)">${s[1]}</div></div>`).join('')}</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">${[['layers',17,'modules','ac2'],['term',20,'primary actions','ac'],['wr',31,'advanced tools','ac3'],['hdd',24,'MB setup (rounded)','ok']].map((s,k)=>`<div class="rv g card-lift rounded-2xl p-4 text-center" style="--d:${.15+k*.06}s"><div class="flex items-center justify-center gap-2"><svg class="i !w-4 !h-4 text-[var(--${s[3]})]" aria-hidden="true"><use href="#${s[0]}"/></svg><div class="text-3xl font-black" data-n="${s[1]}">0</div></div><div class="text-xs mt-1" style="color:var(--t2)">${s[2]}</div></div>`).join('')}</div>
 <div class="rv g rounded-3xl p-6" style="--d:.2s"><div class="font-semibold flex items-center gap-2">${ic('wr','text-[var(--ac2)]')}Built around</div><div class="mt-4 flex flex-wrap gap-2">${DEV.stack.map((s,k)=>`<span class="chip dev-stack-chip rounded-full px-3.5 py-1.5 text-sm">${ic(stackIcons[k])}<span>${esc(s)}</span></span>`).join('')}</div></div></div>`;
 const tc=TESTI.map(t=>`<figure class="feedback-message-row m-0"><span class="feedback-avatar" aria-hidden="true">${esc(t[0].charAt(0))}</span><div class="feedback-bubble g"><div class="feedback-author">${esc(t[0])}</div><blockquote class="feedback-message m-0 whitespace-normal">${esc(t[1])}</blockquote></div></figure>`).join('');
 $('#tm').innerHTML=tc+tc;
@@ -1740,9 +1746,9 @@ $('#proc').innerHTML=PR.map((p,k)=>`<tr class="border-t" style="border-color:var
 $('#proc').onclick=e=>{const b=e.target.closest('.endp');if(!b)return;const tr=b.closest('tr');tr.style.transition='all .5s';tr.style.opacity='0';tr.style.transform='translateX(30px)';setTimeout(()=>tr.remove(),500);toast('Demo: process ended')};
 
 /* ---- before / after ---- */
-const BA=[['Boot time',48,19,'s'],['RAM in use',78,41,'%'],['Junk files',12.4,0.3,' GB'],['Startup apps',38,14,'']];
-$('#bars').innerHTML=BA.map((b,k)=>`<div><div class="flex justify-between text-sm mb-1.5"><span>${b[0]}</span><b class="mono" id="bv${k}">${b[1]}${b[3]}</b></div><div class="h-2.5 rounded-full chip overflow-hidden"><div id="bb${k}" class="h-full rounded-full bg-gradient-to-r from-[var(--ac)] to-[var(--ac2)]" style="width:100%"></div></div></div>`).join('');
-const upd=v=>{const t=v/100;BA.forEach((b,k)=>{const val=b[1]+(b[2]-b[1])*t;$('#bv'+k).textContent=(b[1]<20?val.toFixed(1):Math.round(val))+b[3];$('#bb'+k).style.width=Math.max(3,val/b[1]*100)+'%'})};
+const BA=[['clock','Boot time',48,19,'s'],['cpu','RAM in use',78,41,'%'],['trash','Junk files',12.4,0.3,' GB'],['bolt','Startup apps',38,14,'']];
+$('#bars').innerHTML=BA.map((b,k)=>`<div><div class="flex justify-between text-sm mb-1.5"><span class="flex items-center gap-2">${ic(b[0],'!w-4 !h-4 text-[var(--ac2)]')}<span>${b[1]}</span></span><b class="mono" id="bv${k}">${b[2]}${b[4]}</b></div><div class="h-2.5 rounded-full chip overflow-hidden"><div id="bb${k}" class="h-full rounded-full bg-gradient-to-r from-[var(--ac)] to-[var(--ac2)]" style="width:100%"></div></div></div>`).join('');
+const upd=v=>{const t=v/100;BA.forEach((b,k)=>{const val=b[2]+(b[3]-b[2])*t;$('#bv'+k).textContent=(b[2]<20?val.toFixed(1):Math.round(val))+b[4];$('#bb'+k).style.width=Math.max(3,val/b[2]*100)+'%'})};
 $('#ba').oninput=e=>upd(+e.target.value);upd(0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!RM){o.disconnect();let v=0;const s=setInterval(()=>{v+=2;$('#ba').value=v;upd(v);if(v>=100){clearInterval(s);setTimeout(()=>{$('#ba').value=0;upd(0)},1200)}},18)}},{threshold:.5}).observe($('#ba'));
 

@@ -495,6 +495,14 @@
   });
 
   const appRoot = new URL(document.documentElement.dataset.appRoot || './', location.href);
+  const offlinePageUrl = new URL('404.html', appRoot);
+  offlinePageUrl.searchParams.set('offline', '1');
+  const redirectToOfflinePage = () => {
+    if (location.pathname !== offlinePageUrl.pathname) location.replace(offlinePageUrl.href);
+  };
+  if (!navigator.onLine) redirectToOfflinePage();
+  addEventListener('offline', redirectToOfflinePage);
+
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register(new URL('service-worker.js', appRoot), { scope: appRoot.pathname }).then((registration) => {
       const offerUpdate = (worker) => {
@@ -522,6 +530,5 @@
   }
 
   document.querySelectorAll('[data-year]').forEach((element) => { element.textContent = String(new Date().getFullYear()); });
-  addEventListener('offline', () => addNotice('You are offline. Cached guidance pages remain available.', null, null, true, 'offline-notice'));
   addEventListener('online', () => document.querySelectorAll('.offline-notice').forEach((notice) => notice.remove()));
 })();

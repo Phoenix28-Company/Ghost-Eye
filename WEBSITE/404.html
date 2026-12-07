@@ -8,6 +8,16 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="manifest" href="./manifest.json">
   <title>Page Not Found | Ghost Eye</title>
+  <script>
+    (() => {
+      if (new URLSearchParams(location.search).get('offline') !== '1') return;
+      const redirectHome = () => {
+        if (navigator.onLine) location.replace(new URL('./', location.href).href);
+      };
+      addEventListener('online', redirectHome);
+      redirectHome();
+    })();
+  </script>
   <style>
     /* ============================================================
        RESET & TOKENS
@@ -83,6 +93,33 @@
       background-size: 56px 56px;
       -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 38%, #000 15%, transparent 72%);
       mask-image: radial-gradient(ellipse 65% 55% at 50% 38%, #000 15%, transparent 72%);
+    }
+    .bg-scan::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        url("./icons/roster-icon-512.png") 11% 17% / 104px no-repeat,
+        url("./icons/roster-icon-512.png") 85% 13% / 82px no-repeat,
+        url("./icons/roster-icon-512.png") 73% 48% / 124px no-repeat,
+        url("./icons/roster-icon-512.png") 20% 67% / 94px no-repeat,
+        url("./icons/roster-icon-512.png") 91% 84% / 88px no-repeat,
+        url("./icons/roster-icon-512.png") 46% 92% / 110px no-repeat,
+        url("./icons/roster-icon-512.png") 53% 24% / 72px no-repeat,
+        url("./icons/roster-icon-512.png") 8% 44% / 74px no-repeat;
+      filter: drop-shadow(0 0 42px color-mix(in srgb, var(--cy) 28%, transparent)) drop-shadow(0 0 56px color-mix(in srgb, var(--vi) 18%, transparent));
+      opacity: .13;
+    }
+
+    @media (max-width: 640px) {
+      .bg-scan::after {
+        background:
+          url("./icons/roster-icon-512.png") 12% 16% / 68px no-repeat,
+          url("./icons/roster-icon-512.png") 86% 38% / 76px no-repeat,
+          url("./icons/roster-icon-512.png") 17% 78% / 62px no-repeat,
+          url("./icons/roster-icon-512.png") 88% 88% / 70px no-repeat;
+        opacity: .11;
+      }
     }
 
     .bg-glow {

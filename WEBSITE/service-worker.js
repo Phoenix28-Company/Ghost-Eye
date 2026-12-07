@@ -1,5 +1,7 @@
-const CACHE_NAME = 'ghost-eye-site-v10';
+const CACHE_NAME = 'ghost-eye-site-v12';
 const APP_ROOT = new URL('./', self.location.href);
+const OFFLINE_PAGE_URL = new URL('./404.html', APP_ROOT);
+const OFFLINE_REDIRECT_URL = new URL('./404.html?offline=1', APP_ROOT);
 const APP_FILES = [
   './index.html',
   './404.html',
@@ -52,10 +54,10 @@ self.addEventListener('fetch', (event) => {
       if (!response.ok) return response;
       return caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()).then(() => response));
     }).catch(async () => {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-      const fallback = await caches.match(new URL('./404.html', APP_ROOT).href);
-      return fallback || caches.match(new URL('./index.html', APP_ROOT).href);
+      if (requestUrl.pathname === OFFLINE_PAGE_URL.pathname) {
+        return (await caches.match(OFFLINE_PAGE_URL.href)) || Response.error();
+      }
+      return Response.redirect(OFFLINE_REDIRECT_URL.href, 302);
     }));
     return;
   }
