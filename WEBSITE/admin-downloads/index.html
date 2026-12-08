@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" data-app-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ghost Eye download dashboard interface preview.">
+<meta name="theme-color" content="#04050b">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../pages.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('ge-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<script src="../site.js" defer></script>
+<title>Download Dashboard | Ghost Eye</title>
+<style>
+.skip-link{position:fixed;left:12px;top:-80px;z-index:120;padding:.75rem 1rem;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:700;transition:top .2s}
+.skip-link:focus{top:12px}
+:root{--gl:rgba(24,28,48,.5);--gb:rgba(255,255,255,.11);--sh:rgba(0,0,0,.65)}
+:root[data-theme=light]{--gl:rgba(255,255,255,.55);--gb:rgba(255,255,255,.8);--sh:rgba(40,50,90,.28)}
+.dashboard{width:min(1160px,calc(100% - 32px));margin:0 auto 42px}
+.dashboard-heading{margin:0 0 18px}
+.dashboard-heading h1{margin:.45rem 0 .3rem;font-size:clamp(2rem,5vw,3.25rem);line-height:1.08;letter-spacing:-.05em}
+.dashboard-heading p{margin:0;color:var(--t2);font-size:.94rem}
+@media(min-width:1024px){.site-nav{top:-4.5rem;left:50%;width:max-content;max-width:calc(100vw - 16px);justify-content:center}}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g{position:relative;overflow:hidden;border:1px solid var(--gb);background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--tx) 22%,transparent),inset 0 -1px 0 rgba(255,255,255,.05),0 24px 60px -24px var(--sh)}
+.security-card{position:relative;border-color:color-mix(in srgb,var(--ac) 28%,var(--gb));background:linear-gradient(112deg,color-mix(in srgb,var(--ac) 8%,var(--gl)),var(--gl) 76%)}
+.security-card::before{position:absolute;top:0;left:18px;right:18px;height:2px;background:linear-gradient(90deg,transparent,var(--ac),var(--ac2),transparent);content:""}
+.card-lift{transition:transform .22s ease,border-color .2s ease,box-shadow .2s ease}
+.card-lift:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 45%,var(--gb));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 7%,transparent),0 16px 34px -26px color-mix(in srgb,var(--ac) 36%,var(--sh))}
+.metric{display:flex;align-items:center;gap:12px;min-width:0;min-height:86px;padding:14px;border-radius:20px}
+.metric-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--stat-accent) 14%,transparent);color:var(--stat-accent)}
+.metric-icon .i{width:20px;height:20px}
+.metric-copy{min-width:0}
+.metric-label{display:block;color:var(--t2);font-size:.76rem;font-weight:650}
+.metric-value{display:block;margin:2px 0;color:var(--tx);font-size:1.65rem;font-weight:850;line-height:1.1;letter-spacing:-.05em;overflow-wrap:anywhere}
+.connection-badge{display:inline-flex;align-items:center;gap:8px;margin:4px 0;padding:6px 10px;border:1px solid color-mix(in srgb,var(--t2) 28%,var(--gb));border-radius:999px;background:color-mix(in srgb,var(--t2) 8%,transparent);color:var(--t2);font-size:.84rem;font-weight:750;line-height:1.1;white-space:nowrap}
+.connection-badge::before{width:8px;height:8px;flex:none;border-radius:50%;background:currentColor;box-shadow:0 0 10px color-mix(in srgb,currentColor 60%,transparent);content:""}
+.connection-badge[data-state="available"]{border-color:color-mix(in srgb,#4ade80 38%,var(--gb));background:color-mix(in srgb,#4ade80 10%,transparent);color:#4ade80}
+.connection-badge[data-state="unavailable"]{border-color:color-mix(in srgb,#fb7185 38%,var(--gb));background:color-mix(in srgb,#fb7185 10%,transparent);color:#fb7185}
+.connection-badge[data-state="loading"]{border-color:color-mix(in srgb,var(--ac2) 38%,var(--gb));background:color-mix(in srgb,var(--ac2) 10%,transparent);color:color-mix(in srgb,var(--ac2) 72%,var(--tx))}
+.metric-detail{margin:2px 0 0;color:var(--t2);font-size:.69rem;line-height:1.4}
+.metric-detail.positive{color:color-mix(in srgb,var(--stat-accent) 72%,var(--tx))}
+.section-card{margin-top:14px;padding:18px;border-radius:22px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-title{display:flex;align-items:center;gap:10px}
+.section-title h2{margin:0;font-size:1.05rem}
+.section-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid color-mix(in srgb,var(--ac2) 24%,var(--gb));border-radius:11px;background:color-mix(in srgb,var(--ac2) 9%,transparent);color:var(--ac2)}
+.section-icon .i{width:17px;height:17px}
+.refresh-button,.download-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 11px;border:1px solid var(--gb);border-radius:999px;background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);font:inherit;font-size:.76rem;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
+.refresh-button:hover,.download-link:hover{transform:translateY(-1px);border-color:var(--ac2)}
+.refresh-button .i,.download-link .i{width:15px;height:15px}
+.refresh-button:disabled{opacity:.6;cursor:wait;transform:none}
+.manifest-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 8px;color:var(--t2);font-size:.72rem}
+.manifest-meta strong{color:var(--tx);font-weight:650}
+.file-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.file-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--gb)}
+.file-primary{display:flex;align-items:center;gap:10px;min-width:0}
+.file-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--ac3) 12%,transparent);color:var(--ac3)}
+.file-icon .i{width:17px;height:17px}
+.file-copy{display:grid;min-width:0;gap:2px}
+.file-copy strong{overflow-wrap:anywhere;font-size:.82rem}
+.file-copy span,.file-status{color:var(--t2);font-size:.7rem}
+.file-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:none}
+.file-status{max-width:130px;text-align:right}
+.empty-state{display:flex;align-items:center;gap:10px;margin:0;padding:13px;border:1px dashed var(--gb);border-radius:14px;color:var(--t2);font-size:.8rem}
+.empty-state .i{color:var(--ac2)}
+.graph-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.graph-stat{padding:10px 12px;border:1px solid var(--gb);border-radius:14px;background:color-mix(in srgb,var(--tx) 3%,transparent)}
+.graph-stat span{display:block;color:var(--t2);font-size:.68rem}
+.graph-stat strong{display:block;margin-top:3px;color:var(--tx);font-size:1.08rem;font-weight:800;line-height:1.2}
+.graph-grid{stroke:color-mix(in srgb,var(--t2) 18%,transparent);stroke-width:1}
+.activity-content[hidden]{display:none}
+.activity-chart{padding:10px 8px 4px;border:1px solid var(--gb);border-radius:16px;background:color-mix(in srgb,var(--bg2) 52%,transparent)}
+.activity-chart svg{display:block;width:100%;height:auto;min-height:145px}
+.activity-bar{fill:var(--ac2);opacity:.82;transform-box:fill-box;transform-origin:bottom;animation:activity-bar-in .45s ease-out both}
+.activity-bar:hover{fill:var(--ac);opacity:1}
+@keyframes activity-bar-in{from{transform:scaleY(.08);opacity:.2}to{transform:scaleY(1);opacity:.82}}
+.activity-axis{fill:var(--t2);font:10px "JetBrains Mono",monospace}
+.activity-list{display:grid;gap:0;margin:12px 0 0;padding:0;list-style:none}
+.activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid var(--gb);font-size:.76rem}
+.activity-name{display:flex;align-items:center;gap:9px;min-width:0}
+.activity-name .i{color:var(--ac2)}
+.activity-name strong{overflow-wrap:anywhere}
+.activity-time{flex:none;color:var(--t2);font-size:.7rem}
+.dashboard-footer{display:flex;justify-content:center;gap:6px;margin:13px 0 0;color:var(--t2);font-size:.69rem;text-align:center}
+.dashboard-footer .i{width:14px;height:14px;flex:none;color:#fbbf24}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}.mobile-dock .dock-link:active{transform:scale(.94)}}
+@media(max-width:560px){.dashboard{width:calc(100% - 24px)}.metrics{gap:9px}.metric{min-height:78px;padding:11px;gap:9px}.metric-icon{width:36px;height:36px;border-radius:11px}.metric-icon .i{width:18px;height:18px}.metric-value{font-size:1.45rem}.section-card{padding:14px}.file-row{align-items:flex-start;flex-direction:column}.file-actions{width:100%;justify-content:space-between}.file-status{max-width:none;text-align:left}.graph-stats{gap:6px}.graph-stat{padding:8px}.graph-stat strong{font-size:.95rem}}
+</style>
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<a class="skip-link" href="#dashboard-main">Skip to main content</a>
+<header id="top" class="topbar shell">
+ <a class="brand" href="../"><img src="../icons/favicon-32x32.png" alt="">Ghost Eye <span class="muted">· Phoenix28</span></a>
+ <nav class="toplinks" aria-label="Main navigation">
+  <a href="../">Home</a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">Light / dark</button>
+ </nav>
+</header>
+<main id="dashboard-main" class="dashboard">
+ <div class="dashboard-heading">
+  <div class="eyebrow"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>Downloads / Overview</div>
+  <div>
+   <h1>Download dashboard</h1>
+   <p>Release assets and source connectivity.</p>
+  </div>
+ </div>
+
+ <section class="metrics" aria-label="Download metrics">
+  <article class="metric g security-card card-lift" style="--stat-accent:var(--ac2)">
+   <span class="metric-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></span>
+   <div class="metric-copy"><span class="metric-label">Downloads</span><strong class="metric-value" id="download-total">—</strong><p class="metric-detail">Download analytics are not configured.</p></div>
+  </article>
+  <article class="metric g security-card card-lift" style="--stat-accent:var(--ac3)">
+   <span class="metric-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></span>
+   <div class="metric-copy"><span class="metric-label">Current release</span><strong class="metric-value" id="release-version">V —</strong><p class="metric-detail">Published manifest version</p></div>
+  </article>
+  <article class="metric g security-card card-lift" style="--stat-accent:var(--ac)">
+   <span class="metric-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h6M8 14h8m-8 3h8"/></svg></span>
+   <div class="metric-copy"><span class="metric-label">Release files</span><strong class="metric-value" id="file-count">—</strong><p class="metric-detail">Available in the manifest</p></div>
+  </article>
+  <article class="metric g security-card card-lift" style="--stat-accent:var(--ok)">
+   <span class="metric-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg></span>
+   <div class="metric-copy"><span class="metric-label">Release source</span><span class="connection-badge" id="manifest-state" data-state="loading" role="status" aria-live="polite">Connecting</span><p class="metric-detail">Live check of release metadata</p></div>
+  </article>
+ </section>
+
+ <section class="section-card g security-card" aria-labelledby="release-heading">
+  <div class="section-heading">
+   <div class="section-title"><span class="section-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><h2 id="release-heading">Release files</h2></div>
+   <button class="refresh-button" id="refresh-manifest" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6l3 3M4 15l3 3a7 7 0 0 0 11.5-3"/></svg>Refresh</button>
+  </div>
+  <div class="manifest-meta"><span>Version <strong id="manifest-version">—</strong></span><span>Metadata generated <strong id="manifest-generated">—</strong></span><span>Last checked <strong id="last-checked">—</strong></span></div>
+  <ul class="file-list" id="release-files" aria-label="Files in the release"><li class="empty-state">Loading release files…</li></ul>
+ </section>
+
+ <section class="section-card g security-card" aria-labelledby="activity-heading">
+  <div class="section-heading"><div class="section-title"><span class="section-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h2 id="activity-heading">Download activity</h2></div></div>
+  <div class="activity-content" id="activity-content" hidden>
+   <div class="graph-stats" aria-label="Download activity summary">
+    <div class="graph-stat security-card"><span>Downloads · 10 hours</span><strong id="activity-total">—</strong></div>
+    <div class="graph-stat security-card"><span>Downloads · last hour</span><strong id="activity-hour">—</strong></div>
+    <div class="graph-stat security-card"><span>Peak per hour</span><strong id="activity-peak">—</strong></div>
+   </div>
+   <div class="activity-chart">
+    <svg viewBox="0 0 640 180" role="img" aria-labelledby="activity-chart-title activity-chart-description">
+     <title id="activity-chart-title">Downloads during the last 10 hours</title>
+     <desc id="activity-chart-description">Hourly download activity.</desc>
+     <line class="graph-grid" x1="38" y1="35" x2="620" y2="35"></line>
+     <line class="graph-grid" x1="38" y1="80" x2="620" y2="80"></line>
+     <line class="graph-grid" x1="38" y1="125" x2="620" y2="125"></line>
+     <line class="graph-grid" x1="38" y1="148" x2="620" y2="148"></line>
+     <text class="activity-axis" x="39" y="169">10h ago</text>
+     <text class="activity-axis" x="181" y="169">6h</text>
+     <text class="activity-axis" x="325" y="169">4h</text>
+     <text class="activity-axis" x="469" y="169">2h</text>
+     <text class="activity-axis" x="585" y="169">Now</text>
+     <g id="activity-bars"></g>
+    </svg>
+   </div>
+   <ul class="activity-list" id="activity-list" aria-label="Recent download activity"></ul>
+  </div>
+  <p class="empty-state" id="activity-empty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>Download analytics are not configured for this static dashboard.</p>
+ </section>
+
+</main>
+<footer class="site-footer">
+ <div class="site-footer-surface">
+  <div class="site-footer-bottom">
+   <div class="site-footer-meta"><span>© <span data-year>2026</span> Phoenix28</span><span aria-hidden="true">·</span><span>Ghost Eye 8.0</span><a class="site-footer-link" href="#top">Back to top ↑</a></div>
+   <div class="site-footer-accent" role="group" aria-label="Choose accent color"><span>Accent</span><div id="sw" class="footer-accent-swatches"></div></div>
+  </div>
+ </div>
+</footer>
+<script>
+(() => {
+  const state = document.querySelector('#manifest-state');
+  const refreshButton = document.querySelector('#refresh-manifest');
+  const fileList = document.querySelector('#release-files');
+  const activityContent = document.querySelector('#activity-content');
+  const activityEmpty = document.querySelector('#activity-empty');
+  const activityBars = document.querySelector('#activity-bars');
+  const activityList = document.querySelector('#activity-list');
+  const hourlyDownloads = [0, 1, 0, 2, 1, 2, 3, 1, 2, 3, 2, 3, 2, 1, 3, 2, 4, 2, 3, 2, 4, 3, 3, 4];
+  const recentDownloads = [
+    { name: 'Ghost_Eye-setup.exe', minutesAgo: 1 },
+    { name: 'Ghost_Eye-Release.zip', minutesAgo: 12 },
+    { name: 'Ghost_Eye-setup.exe', minutesAgo: 24 },
+    { name: 'Ghost_Eye-Release.zip', minutesAgo: 45 }
+  ].map(({ name, minutesAgo }) => ({ name, time: Date.now() - minutesAgo * 60000 }));
+  let loading = false;
+  let activityTick = 0;
+
+  const updateText = (selector, value) => {
+    document.querySelector(selector).textContent = value;
+  };
+
+  const renderDownloadActivity = () => {
+    const total = hourlyDownloads.reduce((sum, value) => sum + value, 0);
+    const peak = Math.max(...hourlyDownloads);
+    const scale = Math.max(4, Math.ceil(peak / 2) * 2);
+    updateText('#download-total', String(total));
+    updateText('#activity-total', String(total));
+    updateText('#activity-hour', String(hourlyDownloads[hourlyDownloads.length - 1]));
+    updateText('#activity-peak', String(peak));
+
+    activityBars.replaceChildren(...hourlyDownloads.map((count, index) => {
+      const bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      const height = count / scale * 105;
+      bar.setAttribute('class', 'activity-bar');
+      bar.setAttribute('x', String(42 + index * 24));
+      bar.setAttribute('y', String(148 - height));
+      bar.setAttribute('width', '14');
+      bar.setAttribute('height', String(height));
+      bar.setAttribute('rx', '3');
+      const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      title.textContent = `${count} downloads`;
+      bar.append(title);
+      return bar;
+    }));
+
+    activityList.replaceChildren(...recentDownloads.slice(0, 5).map((download) => {
+      const row = document.createElement('li');
+      row.className = 'activity-row';
+      const file = document.createElement('span');
+      file.className = 'activity-name';
+      file.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h6"/></svg>';
+      const name = document.createElement('strong');
+      name.textContent = download.name;
+      file.append(name);
+      const time = document.createElement('time');
+      time.className = 'activity-time';
+      time.dateTime = new Date(download.time).toISOString();
+      const minutesAgo = Math.max(0, Math.floor((Date.now() - download.time) / 60000));
+      time.textContent = minutesAgo < 1 ? 'Just now' : `${minutesAgo} min ago`;
+      row.append(file, time);
+      return row;
+    }));
+  };
+
+  const startLocalActivityPreview = () => {
+    // Keep generated download events confined to local development.
+    activityContent.hidden = false;
+    activityEmpty.hidden = true;
+    renderDownloadActivity();
+    setInterval(() => {
+      activityTick++;
+      if (activityTick % 4 !== 0) return;
+      hourlyDownloads[hourlyDownloads.length - 1]++;
+      recentDownloads.unshift({
+        name: activityTick % 8 === 0 ? 'Ghost_Eye-Release.zip' : 'Ghost_Eye-setup.exe',
+        time: Date.now()
+      });
+      recentDownloads.length = Math.min(recentDownloads.length, 5);
+      renderDownloadActivity();
+    }, 30000);
+  };
+
+  const loadManifest = async () => {
+    if (loading) return;
+    loading = true;
+    refreshButton.disabled = true;
+    state.textContent = 'Connecting';
+    state.dataset.state = 'loading';
+    try {
+      const response = await fetch('../downloads/release-info.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Release manifest request failed (${response.status}).`);
+      const manifest = await response.json();
+      if (!manifest || typeof manifest.version !== 'string' || !Array.isArray(manifest.files)) {
+        throw new Error('Release manifest has an unexpected format.');
+      }
+
+      updateText('#release-version', `V ${manifest.version}`);
+      updateText('#file-count', String(manifest.files.length));
+      updateText('#manifest-version', manifest.version);
+      const generated = new Date(manifest.generatedUtc);
+      updateText('#manifest-generated', Number.isNaN(generated.getTime())
+        ? 'Not provided'
+        : generated.toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC'));
+
+      fileList.replaceChildren();
+      manifest.files.forEach((file) => {
+        if (!file || typeof file.name !== 'string') return;
+        const row = document.createElement('li');
+        row.className = 'file-row';
+        const primary = document.createElement('div');
+        primary.className = 'file-primary';
+        const fileIcon = document.createElement('span');
+        fileIcon.className = 'file-icon';
+        fileIcon.setAttribute('aria-hidden', 'true');
+        fileIcon.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h6"/></svg>';
+        const copy = document.createElement('div');
+        copy.className = 'file-copy';
+        const name = document.createElement('strong');
+        name.textContent = file.name;
+        const sizeLabel = document.createElement('span');
+        const size = Number.isFinite(file.bytes) ? `${(file.bytes / 1_000_000).toFixed(2)} MB` : 'Size unavailable';
+        const signing = ['NotSigned', 'NotApplicable'].includes(file.authenticodeStatus)
+          ? ''
+          : file.authenticodeStatus || 'Signing status unavailable';
+        sizeLabel.textContent = size;
+        copy.append(name, sizeLabel);
+        primary.append(fileIcon, copy);
+        const actions = document.createElement('div');
+        actions.className = 'file-actions';
+        const download = document.createElement('a');
+        download.className = 'download-link';
+        download.href = `../downloads/${encodeURIComponent(file.name)}`;
+        download.setAttribute('download', file.name);
+        download.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>Download';
+        if (signing) {
+          const statusText = document.createElement('span');
+          statusText.className = 'file-status';
+          statusText.textContent = signing;
+          actions.append(statusText);
+        }
+        actions.append(download);
+        row.append(primary, actions);
+        fileList.append(row);
+      });
+
+      if (!fileList.children.length) {
+        const empty = document.createElement('li');
+        empty.className = 'empty-state';
+        empty.textContent = 'No release files are listed in the manifest.';
+        fileList.append(empty);
+      }
+
+      state.textContent = 'Connected';
+      state.dataset.state = 'available';
+    } catch (error) {
+      console.error('Could not load the release manifest.', error);
+      state.textContent = 'Unavailable';
+      state.dataset.state = 'unavailable';
+      updateText('#release-version', 'Unavailable');
+      updateText('#file-count', '—');
+      updateText('#manifest-version', 'Unavailable');
+      updateText('#manifest-generated', 'Unavailable');
+      fileList.replaceChildren();
+      const failure = document.createElement('li');
+      failure.className = 'empty-state';
+      failure.textContent = 'Could not load release data. Check the connection and try again.';
+      fileList.append(failure);
+    } finally {
+      updateText('#last-checked', new Date().toLocaleTimeString());
+      loading = false;
+      refreshButton.disabled = false;
+    }
+  };
+
+  refreshButton.addEventListener('click', loadManifest);
+  loadManifest();
+  if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '::1'].includes(location.hostname)) {
+    startLocalActivityPreview();
+  }
+})();
+</script>
+</body>
+</html>
