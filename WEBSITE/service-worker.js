@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ghost-eye-site-v12';
+const CACHE_NAME = 'ghost-eye-site-v13';
 const APP_ROOT = new URL('./', self.location.href);
 const OFFLINE_PAGE_URL = new URL('./404.html', APP_ROOT);
 const OFFLINE_REDIRECT_URL = new URL('./404.html?offline=1', APP_ROOT);

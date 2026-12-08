@@ -84,6 +84,35 @@ pre code{padding:0;border:0;border-radius:0;background:transparent;color:inherit
 .site-notice p{margin:0;font-size:.88rem}
 .site-notice button{flex:none;padding:7px 12px;border:0;border-radius:999px;background:var(--ac2);color:#fff;font-weight:700;cursor:pointer}
 .site-notice .dismiss{padding:5px 9px;background:transparent;color:var(--t2)}
+.site-update-dialog{width:min(460px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid color-mix(in srgb,var(--ac2) 32%,var(--gb));border-radius:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--bg2) 94%,var(--ac2) 6%),var(--bg2));color:var(--tx);box-shadow:0 28px 100px rgba(0,0,0,.5),0 0 56px -28px var(--ac2)}
+.site-update-dialog[open]{animation:site-update-dialog-in .28s cubic-bezier(.2,.8,.2,1) both}
+.site-update-dialog::backdrop{background:rgba(4,6,16,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.site-update-dialog__content{padding:clamp(22px,6vw,32px)}
+.site-update-dialog__head{display:flex;align-items:center;gap:12px}
+.site-update-dialog__icon{display:grid;flex:none;place-items:center;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--ac2) 38%,var(--gb));border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 18%,transparent),color-mix(in srgb,var(--ac3) 14%,transparent));color:var(--ac2);box-shadow:0 8px 24px -16px var(--ac2)}
+.site-update-dialog__icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-update-dialog__kicker{flex:1;color:var(--ac2);font:700 .65rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.13em}
+.site-update-dialog__close{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--gb);border-radius:11px;background:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--t2);font-size:1.35rem;line-height:1;cursor:pointer}
+.site-update-dialog__close:hover{border-color:var(--ac2);color:var(--tx)}
+.site-update-dialog h2{margin:22px 0 8px;color:var(--tx);font-size:clamp(1.45rem,5vw,1.8rem);font-weight:850;line-height:1.16;letter-spacing:-.04em}
+.site-update-dialog__content>p:not(.site-update-dialog__status){margin:0;color:var(--t2);font-size:.92rem;line-height:1.6}
+.site-update-dialog__info{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:14px;border:1px solid color-mix(in srgb,var(--ac2) 20%,var(--gb));border-radius:16px;background:color-mix(in srgb,var(--ac2) 6%,var(--bg2))}
+.site-update-dialog__info>svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--ac2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-update-dialog__info div{display:grid;gap:4px}
+.site-update-dialog__info strong{font-size:.8rem}
+.site-update-dialog__info span{color:var(--t2);font-size:.76rem;line-height:1.5}
+.site-update-dialog__actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.site-update-dialog__actions button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid var(--gb);border-radius:13px;font-family:inherit;font-size:.85rem;font-weight:700;line-height:1.2;cursor:pointer;transition:transform .18s,border-color .18s,filter .18s}
+.site-update-dialog__actions button:hover:not(:disabled){transform:translateY(-1px)}
+.site-update-dialog__later{background:color-mix(in srgb,var(--bg) 38%,transparent);color:var(--tx)}
+.site-update-dialog__later:hover:not(:disabled){border-color:color-mix(in srgb,var(--ac2) 42%,var(--gb))}
+.site-update-dialog__reload{border-color:transparent!important;background:linear-gradient(115deg,var(--ac2),color-mix(in srgb,var(--ac3) 78%,var(--ac2)));color:#06101b}
+.site-update-dialog__reload svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.site-update-dialog__actions button:disabled{cursor:wait;opacity:.72}
+.site-update-dialog__status{min-height:1.2em;margin:10px 0 0!important;color:var(--ac2)!important;font-size:.72rem!important}
+@keyframes site-update-dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:480px){.site-update-dialog__actions{display:grid;grid-template-columns:1fr}.site-update-dialog__actions button{width:100%}.site-update-dialog__later{order:2}}
+@media(prefers-reduced-motion:reduce){.site-update-dialog[open]{animation:none}.site-update-dialog__actions button{transition:none}}
 .site-notice.install-notice{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;width:min(360px,100%);justify-self:end;overflow:hidden;padding:12px;border:1px solid color-mix(in srgb,var(--ac2) 30%,var(--gb));border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--bg2) 78%,var(--ac2) 22%),color-mix(in srgb,var(--bg2) 91%,var(--ac3) 9%));-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 30%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tx) 5%,transparent),0 22px 58px -24px var(--sh),0 0 30px -20px var(--ac2);animation:install-notice-in .42s cubic-bezier(.2,.8,.2,1) both}
 .site-notice.install-notice::before{content:"";position:absolute;z-index:1;left:12px;top:11px;width:34px;height:34px;background:url("./icons/favicon-32x32.png") center/28px no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ac2) 30%,transparent));pointer-events:none}
 .site-notice.install-notice::after{content:"GHOST EYE  /  QUICK ACCESS";position:absolute;top:18px;left:58px;color:var(--ac2);font:700 .59rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em}

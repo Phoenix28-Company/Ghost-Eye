@@ -465,6 +465,65 @@
     return notice;
   };
 
+  const showUpdateDialog = (worker) => {
+    if (document.querySelector('.site-update-dialog')) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'site-update-dialog';
+    dialog.setAttribute('aria-labelledby', 'siteUpdateTitle');
+    dialog.setAttribute('aria-describedby', 'siteUpdateDescription');
+    dialog.innerHTML = `
+      <div class="site-update-dialog__content">
+        <div class="site-update-dialog__head">
+          <span class="site-update-dialog__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
+          </span>
+          <span class="site-update-dialog__kicker">GHOST EYE / SITE UPDATE</span>
+          <button class="site-update-dialog__close" type="button" aria-label="Close update dialog">&times;</button>
+        </div>
+        <h2 id="siteUpdateTitle">A refreshed site is ready</h2>
+        <p id="siteUpdateDescription">The latest Ghost Eye website update has downloaded and is ready to apply.</p>
+        <div class="site-update-dialog__info">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+          <div><strong>What happens when you reload?</strong><span>The page refreshes to apply the update. This only updates the website, not the Ghost Eye Windows app. Your saved site preferences stay intact.</span></div>
+        </div>
+        <div class="site-update-dialog__actions">
+          <button class="site-update-dialog__later" type="button">Not now</button>
+          <button class="site-update-dialog__reload" type="button" autofocus>
+            <span>Reload site</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="site-update-dialog__status" role="status" aria-live="polite"></p>
+      </div>`;
+    document.body.append(dialog);
+
+    const closeDialog = () => dialog.close();
+    const reloadButton = dialog.querySelector('.site-update-dialog__reload');
+    const status = dialog.querySelector('.site-update-dialog__status');
+    dialog.querySelector('.site-update-dialog__close').addEventListener('click', closeDialog);
+    dialog.querySelector('.site-update-dialog__later').addEventListener('click', closeDialog);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    reloadButton.addEventListener('click', () => {
+      reloadButton.disabled = true;
+      status.textContent = 'Applying the update and reloading the page...';
+      const reloadOnControllerChange = () => location.reload();
+      navigator.serviceWorker.addEventListener('controllerchange', reloadOnControllerChange, { once: true });
+      try {
+        worker.postMessage({ type: 'SKIP_WAITING' });
+      } catch (error) {
+        navigator.serviceWorker.removeEventListener('controllerchange', reloadOnControllerChange);
+        reloadButton.disabled = false;
+        status.textContent = 'The update could not be applied. Please try again or reload manually.';
+        console.error('Ghost Eye could not apply the site update.', error);
+      }
+    });
+    dialog.showModal();
+    reloadButton.focus();
+  };
+
   const showInstallNotice = (promptEvent) => {
     let dismissed = false;
     try {
@@ -507,15 +566,7 @@
     navigator.serviceWorker.register(new URL('service-worker.js', appRoot), { scope: appRoot.pathname }).then((registration) => {
       const offerUpdate = (worker) => {
         if (!worker || !navigator.serviceWorker.controller) return;
-        addNotice('A Ghost Eye site update is ready.', 'Reload', () => {
-          worker.postMessage({ type: 'SKIP_WAITING' });
-          return new Promise((resolve) => {
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-              location.reload();
-              resolve();
-            }, { once: true });
-          });
-        }, false);
+        showUpdateDialog(worker);
       };
       if (registration.waiting) offerUpdate(registration.waiting);
       registration.addEventListener('updatefound', () => {
