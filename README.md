@@ -4,16 +4,16 @@
   <p><strong>A practical Windows toolkit for maintenance, diagnostics, backups, and student productivity.</strong></p>
   <p align="center">
     <a href="https://phoenix28-company.github.io/Ghost-Eye/">
-      <img src="https://img.shields.io/badge/Website-Explore-0f172a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore the Ghost Eye website">
+      <img src="https://img.shields.io/badge/Website-Visit-0f172a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Visit the Ghost Eye website">
     </a>
     <a href="https://phoenix28-company.github.io/Ghost-Eye/#tools">
-      <img src="https://img.shields.io/badge/Features-Explore-7c3aed?style=for-the-badge" alt="Explore Ghost Eye features">
+      <img src="https://img.shields.io/badge/Features-Browse-7c3aed?style=for-the-badge" alt="Browse Ghost Eye features">
     </a>
     <a href="#download">
-      <img src="https://img.shields.io/badge/Downloads-Get%20Ghost%20Eye-0891b2?style=for-the-badge&logo=windows&logoColor=white" alt="Jump to Ghost Eye downloads">
+      <img src="https://img.shields.io/badge/Download-Options-0891b2?style=for-the-badge&logo=windows&logoColor=white" alt="Jump to Ghost Eye download options">
     </a>
     <a href="https://phoenix28-company.github.io/Ghost-Eye/#faq">
-      <img src="https://img.shields.io/badge/FAQ-Read-475569?style=for-the-badge" alt="Read the Ghost Eye FAQ">
+      <img src="https://img.shields.io/badge/FAQ-Help-475569?style=for-the-badge" alt="Read the Ghost Eye FAQ">
     </a>
   </p>
   <p>
@@ -38,68 +38,53 @@ Ghost Eye brings everyday PC care and useful productivity tools together in one 
 - **Student Mode:** tools for study planning and organization, including a GPA calculator, deadline calendar, Pomodoro timer, notes, budget tools, and a document vault.
 - **Local-first licensing:** machine-bound license checks work offline; an internet connection is not required for ongoing license verification.
 
-Ghost Eye 8.0 includes **17 modules**, **20 primary menu actions**, **31 advanced utilities**, and **17 Student Mode tools**. Browse the [feature and module explorer](https://phoenix28-company.github.io/Ghost-Eye/#tools).
+Ghost Eye 8.0 includes **17 modules**, **20 primary menu actions**, **31 advanced utilities**, and **17 Student Mode tools**.
 
 ## Download
 
 <p align="center">
   <a href="WEBSITE/downloads/Ghost_Eye-setup.exe">
-    <img src="https://img.shields.io/badge/Windows%20Installer-Download-0891b2?style=for-the-badge&logo=windows&logoColor=white" alt="Download the Windows installer">
+    <img src="https://img.shields.io/badge/Setup%20installer%20%28EXE%29-Download-0891b2?style=for-the-badge&logo=windows&logoColor=white" alt="Download the Ghost Eye setup installer (.exe)">
   </a>
   <a href="WEBSITE/downloads/Ghost_Eye-Release.zip">
-    <img src="https://img.shields.io/badge/Release%20ZIP-Download-7c3aed?style=for-the-badge" alt="Download the release ZIP">
+    <img src="https://img.shields.io/badge/Release%20ZIP-Download-475569?style=for-the-badge" alt="Download the Ghost Eye release ZIP">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://phoenix28-company.github.io/Ghost-Eye/download-verification/">
-    <img src="https://img.shields.io/badge/Verify%20Download-SHA--256-334155?style=for-the-badge" alt="Read the download verification guide">
-  </a>
-  <a href="https://phoenix28-company.github.io/Ghost-Eye/installation/">
-    <img src="https://img.shields.io/badge/Installation-Guide-334155?style=for-the-badge" alt="Read the installation guide">
-  </a>
+  <a href="https://phoenix28-company.github.io/Ghost-Eye/download-verification/">Verify the download (SHA-256)</a>
+  &nbsp;·&nbsp;
+  <a href="https://phoenix28-company.github.io/Ghost-Eye/installation/">Installation guide</a>
 </p>
 
-- **Setup installer:** direct Windows installer.
-- **Release ZIP:** contains the installer and `README.txt`.
+<p align="center"><strong>Prefer Command Prompt?</strong> <a href="#download-from-command-prompt">Jump to the copy-ready download commands ↓</a></p>
+
 - **Release metadata:** [file sizes, SHA-256 hashes, and signing status](WEBSITE/downloads/release-info.json).
 
 ### Download from Command Prompt
 
-<blockquote>
-<strong>Quick download</strong><br>
-Open Command Prompt, expand one option below, then use the code block's copy button and paste the command into the terminal.
-</blockquote>
+> [!TIP]
+> Open Command Prompt, choose a download below, then use the code block's **Copy** button (or select and copy the command). Each command saves the file to your **Downloads** folder.
 
-<details>
-<summary><strong>Recommended: Setup installer</strong> — download the Windows installer</summary>
-
-<br>
+**Recommended: Setup installer** — download the Windows installer directly.
 
 ```bat
 curl.exe -fL "https://phoenix28-company.github.io/Ghost-Eye/downloads/Ghost_Eye-setup.exe" -o "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe"
 ```
 
-</details>
-
-<details>
-<summary><strong>Release ZIP</strong> — includes the installer and <code>README.txt</code></summary>
-
-<br>
+**Release ZIP** — includes the installer and `README.txt`.
 
 ```bat
 curl.exe -fL "https://phoenix28-company.github.io/Ghost-Eye/downloads/Ghost_Eye-Release.zip" -o "%USERPROFILE%\Downloads\Ghost_Eye-Release.zip"
 ```
 
-</details>
+The commands use Windows' built-in `curl.exe` and show download progress.
 
-Both options save to your **Downloads** folder and show download progress. They use Windows' built-in `curl.exe` (Windows 10 or 11). After downloading, verify the file using the [download verification guide](https://phoenix28-company.github.io/Ghost-Eye/download-verification/).
-
-**Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [download verification guide](https://phoenix28-company.github.io/Ghost-Eye/download-verification/) and [security information](https://phoenix28-company.github.io/Ghost-Eye/security/) before proceeding.
+**Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [security information](https://phoenix28-company.github.io/Ghost-Eye/security/) before proceeding.
 
 ## Install
 
-1. Download the release ZIP and extract it to a folder you can access.
+1. Download the setup installer, or download and extract the release ZIP.
 2. Run `Ghost_Eye-setup.exe` and follow the setup wizard.
 3. Launch Ghost Eye from the Start Menu.
 4. Follow the application’s instructions to request a machine-bound license.
@@ -108,7 +93,7 @@ The installer includes the application and its bundled Python runtime, so you do
 
 **A license is not included.** Ghost Eye requires a valid machine-bound license to run. Keep your license private and use only a license issued for your machine.
 
-For detailed instructions, see the [installation and rollback guide](https://phoenix28-company.github.io/Ghost-Eye/installation/) and the [release README](RELEASE/README.txt).
+For release-specific details, see the [release README](RELEASE/README.txt).
 
 ## Before using maintenance tools
 
@@ -136,5 +121,5 @@ Review the [license and refund information](https://phoenix28-company.github.io/
 ---
 
 <div align="center">
-  <sub>Ghost Eye 8.0 · Windows 10 and 11 (64-bit) · By Phoenix28</sub>
+  <sub>Built by Phoenix28</sub>
 </div>
