@@ -4,8 +4,6 @@
 
 <img src="WEBSITE/icons/roster-icon-512.png" alt="Ghost Eye logo" width="120">
 
-<img src="WEBSITE/images/ghost-eye-banner.svg" alt="Ghost Eye - Windows toolkit" width="100%">
-
 # Ghost Eye
 
 **A practical Windows toolkit for maintenance, diagnostics, backups, and student productivity.**
@@ -199,39 +197,35 @@ Uninstalling the application does not remove these user files. See the [privacy 
 
 ---
 
-## <img src="https://api.iconify.design/lucide/scale.svg?color=%23475569" width="24" align="top"> License and redistribution
+## <img src="WEBSITE/icons/roster-icon-192.png" width="24" align="top" alt=""> License and redistribution
 
 Review the [license and refund information](https://phoenix28-company.github.io/Ghost-Eye/license/) before use or purchase. Do not distribute private signing keys, another person's license, or materials you are not authorized to redistribute.
 
 <br>
 
-<!-- ============================ FOOTER ============================ -->
+---
 
 <div align="center">
 
-<img src="https://api.iconify.design/lucide/minus.svg?color=%237c3aed" width="48">
-<img src="https://api.iconify.design/lucide/eye.svg?color=%237c3aed" width="28">
-<img src="https://api.iconify.design/lucide/minus.svg?color=%230891b2" width="48">
-
-<br>
+<img src="WEBSITE/icons/roster-icon-192.png" alt="Ghost Eye icon" width="64">
 
 ### Ghost Eye
 
 <sub>Practical PC care, diagnostics, backups, and student tools for Windows.</sub>
 
-<br>
+<br><br>
 
-<a href="https://phoenix28-company.github.io/Ghost-Eye/"><img src="https://api.iconify.design/lucide/globe.svg?color=%230891b2" width="16" align="top"> Website</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
-<a href="#download"><img src="https://api.iconify.design/lucide/download.svg?color=%237c3aed" width="16" align="top"> Download</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
-<a href="https://phoenix28-company.github.io/Ghost-Eye/security/"><img src="https://api.iconify.design/lucide/shield-check.svg?color=%23dc2626" width="16" align="top"> Security</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
-<a href="https://phoenix28-company.github.io/Ghost-Eye/privacy/"><img src="https://api.iconify.design/lucide/lock-keyhole.svg?color=%2316a34a" width="16" align="top"> Privacy</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
-<a href="https://phoenix28-company.github.io/Ghost-Eye/license/"><img src="https://api.iconify.design/lucide/scale.svg?color=%23475569" width="16" align="top"> License</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
-<a href="mailto:phoenix28.tech@gmail.com"><img src="https://api.iconify.design/logos/google-gmail.svg" width="18" align="top" alt="Gmail"> Contact</a>
+<a href="https://phoenix28-company.github.io/Ghost-Eye/">Website</a>
+&nbsp;·&nbsp;
+<a href="#download">Download</a>
+&nbsp;·&nbsp;
+<a href="https://phoenix28-company.github.io/Ghost-Eye/security/">Security</a>
+&nbsp;·&nbsp;
+<a href="https://phoenix28-company.github.io/Ghost-Eye/privacy/">Privacy</a>
+&nbsp;·&nbsp;
+<a href="https://phoenix28-company.github.io/Ghost-Eye/license/">License</a>
+&nbsp;·&nbsp;
+<a href="mailto:phoenix28.tech@gmail.com">Contact</a>
 
 <br><br>
 
@@ -245,18 +239,10 @@ Review the [license and refund information](https://phoenix28-company.github.io/
 
 <br><br>
 
-<a href="#top"><img src="https://img.shields.io/badge/Back%20to%20top-7c3aed?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Back to top"></a>
+<a href="#top">↑ Back to top</a>
 
-<br>
+<br><br>
 
-<a href="https://github.com/phoenix28-company"><img src="https://img.shields.io/badge/BUILT%20BY-PHOENIX28-7c3aed?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=0f172a" alt="Built by Phoenix28"></a>
-
-<sub>
-<img src="https://api.iconify.design/lucide/code-xml.svg?color=%237c3aed" width="14" align="top">
-Built with care by <a href="https://github.com/phoenix28-company"><b>Phoenix28</b></a>
-&nbsp;|&nbsp;
-<img src="https://api.iconify.design/logos/google-gmail.svg" width="14" align="top" alt="Gmail">
-<a href="mailto:phoenix28.tech@gmail.com">phoenix28.tech@gmail.com</a>
-</sub>
+<sub>Built with care by <a href="https://github.com/phoenix28-company"><b>Phoenix28</b></a></sub>
 
 </div>
