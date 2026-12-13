@@ -29,22 +29,24 @@
 
 Ghost Eye brings everyday PC care and useful productivity tools together in one Windows application, with a convenient way to review and manage common system tasks.
 
-<table>
+<table width="100%">
   <tr>
-    <td align="center" width="25%">
-      <img src="https://api.iconify.design/lucide/gamepad-2.svg?color=%237c3aed" width="30"><br>
+    <td align="center" valign="middle" width="50%">
+      <img src="https://api.iconify.design/lucide/gamepad-2.svg?color=%237c3aed" width="34" height="34" alt=""><br><br>
       <b>Gamers</b>
     </td>
-    <td align="center" width="25%">
-      <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%2316a34a" width="30"><br>
+    <td align="center" valign="middle" width="50%">
+      <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%2316a34a" width="34" height="34" alt=""><br><br>
       <b>Students</b>
     </td>
-    <td align="center" width="25%">
-      <img src="https://api.iconify.design/lucide/briefcase.svg?color=%23ea580c" width="30"><br>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="50%">
+      <img src="https://api.iconify.design/lucide/briefcase.svg?color=%23ea580c" width="34" height="34" alt=""><br><br>
       <b>Freelancers</b>
     </td>
-    <td align="center" width="25%">
-      <img src="https://api.iconify.design/lucide/server-cog.svg?color=%230891b2" width="30"><br>
+    <td align="center" valign="middle" width="50%">
+      <img src="https://api.iconify.design/lucide/server-cog.svg?color=%230891b2" width="34" height="34" alt=""><br><br>
       <b>IT technicians</b>
     </td>
   </tr>
@@ -243,6 +245,6 @@ Review the [license and refund information](https://phoenix28-company.github.io/
 
 <br><br>
 
-<sub>Built with care by <a href="https://github.com/phoenix28-company"><b>Phoenix28</b></a></sub>
+<sub>Built with care by <a href="https://github.com/phoenix28-company"><b>Phoenix28-Tech Inc</b></a></sub>
 
 </div>
