@@ -64,6 +64,37 @@ Ghost Eye 8.0 includes **17 modules**, **20 primary menu actions**, **31 advance
 - **Release ZIP:** contains the installer and `README.txt`.
 - **Release metadata:** [file sizes, SHA-256 hashes, and signing status](WEBSITE/downloads/release-info.json).
 
+### Download from Command Prompt
+
+<blockquote>
+<strong>Quick download</strong><br>
+Open Command Prompt, expand one option below, then use the code block's copy button and paste the command into the terminal.
+</blockquote>
+
+<details>
+<summary><strong>Recommended: Setup installer</strong> — download the Windows installer</summary>
+
+<br>
+
+```bat
+curl.exe -fL "https://phoenix28-company.github.io/Ghost-Eye/downloads/Ghost_Eye-setup.exe" -o "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe"
+```
+
+</details>
+
+<details>
+<summary><strong>Release ZIP</strong> — includes the installer and <code>README.txt</code></summary>
+
+<br>
+
+```bat
+curl.exe -fL "https://phoenix28-company.github.io/Ghost-Eye/downloads/Ghost_Eye-Release.zip" -o "%USERPROFILE%\Downloads\Ghost_Eye-Release.zip"
+```
+
+</details>
+
+Both options save to your **Downloads** folder and show download progress. They use Windows' built-in `curl.exe` (Windows 10 or 11). After downloading, verify the file using the [download verification guide](https://phoenix28-company.github.io/Ghost-Eye/download-verification/).
+
 **Important:** The current installer is **not digitally signed**. Windows may show an unknown-publisher or SmartScreen warning. Do not disable antivirus or dismiss a warning just to install the application. Review the [download verification guide](https://phoenix28-company.github.io/Ghost-Eye/download-verification/) and [security information](https://phoenix28-company.github.io/Ghost-Eye/security/) before proceeding.
 
 ## Install
