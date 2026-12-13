@@ -45,7 +45,7 @@ Ghost Eye brings everyday PC care and useful productivity tools together in one 
     </td>
     <td align="center" width="25%">
       <img src="https://api.iconify.design/lucide/server-cog.svg?color=%230891b2" width="30"><br>
-      <b>IT Expert</b>
+      <b>Tech-nician</b>
     </td>
   </tr>
 </table>
