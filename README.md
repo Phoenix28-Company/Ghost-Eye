@@ -34,19 +34,19 @@ Ghost Eye brings everyday PC care and useful productivity tools together in one 
     <td align="center" width="25%">
       <img src="https://api.iconify.design/lucide/gamepad-2.svg?color=%237c3aed" width="30"><br>
       <b>Gamers</b>
-    </td><br>
+    </td>
     <td align="center" width="25%">
       <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%2316a34a" width="30"><br>
       <b>Students</b>
-    </td><br>
+    </td>
     <td align="center" width="25%">
       <img src="https://api.iconify.design/lucide/briefcase.svg?color=%23ea580c" width="30"><br>
       <b>Freelancers</b>
-    </td><br>
+    </td>
     <td align="center" width="25%">
       <img src="https://api.iconify.design/lucide/server-cog.svg?color=%230891b2" width="30"><br>
       <b>IT&nbsp;Expert</b>
-    </td><br>
+    </td>
   </tr>
 </table>
 
@@ -129,10 +129,6 @@ Release ZIP:
 
 ```bat
 curl.exe -fL "https://phoenix28-company.github.io/Ghost-Eye/downloads/Ghost_Eye-Release.zip" -o "%USERPROFILE%\Downloads\Ghost_Eye-Release.zip"
-```
-
-```bat
-certutil -hashfile "%USERPROFILE%\Downloads\Ghost_Eye-setup.exe" SHA256
 ```
 
 </details>
