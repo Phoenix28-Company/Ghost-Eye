@@ -45,7 +45,7 @@ Ghost Eye brings everyday PC care and useful productivity tools together in one 
     </td>
     <td align="center" width="25%">
       <img src="https://api.iconify.design/lucide/server-cog.svg?color=%230891b2" width="30"><br>
-      <b> IT </b>
+      <b>IT&nbsp;Expert</b>
     </td>
   </tr>
 </table>
@@ -215,25 +215,7 @@ Review the [license and refund information](https://phoenix28-company.github.io/
 
 <br><br>
 
-<a href="https://phoenix28-company.github.io/Ghost-Eye/">Website</a>
-&nbsp;·&nbsp;
-<a href="#download">Download</a>
-&nbsp;·&nbsp;
-<a href="https://phoenix28-company.github.io/Ghost-Eye/security/">Security</a>
-&nbsp;·&nbsp;
-<a href="https://phoenix28-company.github.io/Ghost-Eye/privacy/">Privacy</a>
-&nbsp;·&nbsp;
-<a href="https://phoenix28-company.github.io/Ghost-Eye/license/">License</a>
-&nbsp;·&nbsp;
-<a href="mailto:phoenix28.tech@gmail.com">Contact</a>
 
-<br><br>
-
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/v8.0-7c3aed?style=flat-square)
-![Offline licensing](https://img.shields.io/badge/offline%20licensing-16a34a?style=flat-square)
-
-<br>
 
 <sub>Maintenance actions can change files and settings. Back up your data first. Shield is a read-only audit tool, not antivirus software.</sub>
 
