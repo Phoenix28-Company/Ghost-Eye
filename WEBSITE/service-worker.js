@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ghost-eye-site-v14';
+const CACHE_NAME = 'ghost-eye-site-v15';
 const APP_ROOT = new URL('./', self.location.href);
 const OFFLINE_PAGE_URL = new URL('./404.html', APP_ROOT);
 const OFFLINE_REDIRECT_URL = new URL('./404.html?offline=1', APP_ROOT);
@@ -16,6 +16,9 @@ const APP_FILES = [
   './restore-backup/',
   './security/',
   './download-verification/',
+  './verify/',
+  './verify/verify.css',
+  './verify/verify.js',
   './installation/',
   './icons/favicon-16x16.png',
   './icons/favicon-32x32.png',

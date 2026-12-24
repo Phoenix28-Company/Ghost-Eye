@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-app-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Verify the signed details on an official Ghost Eye license certificate.">
+<meta name="theme-color" content="#05060d">
+<link rel="canonical" href="https://phoenix28-company.github.io/Ghost-Eye/verify/">
+<link rel="icon" href="../favicon.ico">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="verify.css">
+<script>try{const t=localStorage.getItem('ge-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<script src="../site.js" defer></script>
+<script src="verify.js" defer></script>
+<title>License Verification | Ghost Eye</title>
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<header class="topbar shell">
+  <a class="brand" href="../"><img src="../icons/favicon-32x32.png" alt="">Ghost Eye <span class="muted">· Phoenix28</span></a>
+  <nav class="toplinks" aria-label="Main navigation">
+    <a href="../">Home</a>
+    <a href="../license/">License information</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">Light / dark</button>
+  </nav>
+</header>
+<main class="shell page-layout verify-page">
+  <section class="verify-hero" aria-labelledby="pageTitle">
+    <div class="verify-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+    </div>
+    <p class="verify-eyebrow">Ghost Eye · Official license service</p>
+    <h1 id="pageTitle">License <span class="gradient">verification</span></h1>
+    <p class="verify-lede">This page checks the signed license details embedded in the certificate QR code. The result appears only after the signature is verified by this official website.</p>
+    <div class="verify-seal"><span class="verify-seal-dot" aria-hidden="true"></span> SECURE SIGNATURE CHECK · RSA / SHA-256</div>
+  </section>
+
+  <section class="verify-result" aria-labelledby="resultHeading">
+    <div class="verify-status-icon" id="statusIcon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v4m0 4h.01"/></svg>
+    </div>
+    <div class="verify-result-copy">
+      <p class="verify-eyebrow">Certificate authenticity</p>
+      <h2 id="resultHeading">Checking signed record…</h2>
+      <p id="resultMessage" role="status" aria-live="polite">The license details will appear after the cryptographic check completes.</p>
+    </div>
+    <span class="verify-status-pill" id="statusPill">CHECKING</span>
+  </section>
+
+  <section class="verify-details" id="licenseDetails" aria-labelledby="detailsHeading" hidden>
+    <div class="verify-details-heading">
+      <div>
+        <p class="verify-eyebrow">Signed license record</p>
+        <h2 id="detailsHeading">Authorization details</h2>
+      </div>
+      <span class="verify-record-version">GE-CERT / 1.0</span>
+    </div>
+    <dl class="verify-data-grid">
+      <div class="verify-data-item verify-data-item--wide"><dt>License holder</dt><dd data-value="customer"></dd></div>
+      <div class="verify-data-item"><dt>License ID</dt><dd class="verify-mono" data-value="licenseId"></dd></div>
+      <div class="verify-data-item"><dt>Current signed status</dt><dd data-value="licenseStatus"></dd></div>
+      <div class="verify-data-item"><dt>Authorized by</dt><dd data-value="issuedBy"></dd></div>
+      <div class="verify-data-item"><dt>Authorized role</dt><dd data-value="issuerRole"></dd></div>
+      <div class="verify-data-item verify-data-item--wide"><dt>Issuing organization</dt><dd data-value="issuedByOrganization"></dd></div>
+      <div class="verify-data-item"><dt>Issue date</dt><dd data-value="issued"></dd></div>
+      <div class="verify-data-item"><dt>Exact issue time (UTC)</dt><dd class="verify-mono" data-value="issuedAt"></dd></div>
+      <div class="verify-data-item"><dt>Issue time in your timezone</dt><dd data-value="issuedAtLocal"></dd></div>
+      <div class="verify-data-item"><dt>Valid through</dt><dd data-value="expires"></dd></div>
+    </dl>
+  </section>
+
+  <section class="verify-note" aria-labelledby="howHeading">
+    <div class="verify-note-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+    </div>
+    <div>
+      <h2 id="howHeading">What this check confirms</h2>
+      <p>A verified result means the displayed license details—including the named issuer and issue time—match a record signed by the Ghost Eye public signing key. Changing any signed detail makes the signature check fail.</p>
+      <p>This QR check uses the signed expiry date. It does not contact a live license or revocation database, so it cannot report a later cancellation. The time shown is the issuer's recorded system time.</p>
+      <p class="verify-safety-line">For your safety, check that your browser address begins with <span class="verify-mono">https://phoenix28-company.github.io/Ghost-Eye/verify/</span>.</p>
+    </div>
+  </section>
+</main>
+<footer class="verify-footer shell">
+  <span>© <span data-year>2026</span> Phoenix28 · Ghost Eye</span>
+  <a href="../security/">Security information</a>
+</footer>
+</body>
+</html>
