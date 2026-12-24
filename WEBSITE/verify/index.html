@@ -38,10 +38,10 @@
 
   <section class="verify-result" aria-labelledby="resultHeading">
     <div class="verify-status-icon" id="statusIcon" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v4m0 4h.01"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="verify-icon-check" d="m8.5 12 2.2 2.2 4.8-4.8"/><path class="verify-icon-alert" d="M12 8v4m0 4h.01"/></svg>
     </div>
     <div class="verify-result-copy">
-      <p class="verify-eyebrow">Certificate authenticity</p>
+      <p class="verify-eyebrow">Signature authenticity</p>
       <h2 id="resultHeading">Checking signed record…</h2>
       <p id="resultMessage" role="status" aria-live="polite">The license details will appear after the cryptographic check completes.</p>
     </div>
@@ -57,13 +57,24 @@
         <p class="verify-eyebrow">Signed license record</p>
         <h2 id="detailsHeading">Authorization details</h2>
       </div>
-      <span class="verify-record-version">GE-CERT / 1.0</span>
+      <span class="verify-record-version" data-value="recordVersion"></span>
     </div>
+    <section class="verify-license-status" id="licenseStatusCard" data-license-state="checking" aria-labelledby="licenseStatusHeading">
+      <div class="verify-license-status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path class="verify-license-icon-check" d="m8 15 2.5 2.5L16 12"/><path class="verify-license-icon-expired" d="M12 12v3m0 2h.01"/></svg>
+      </div>
+      <div class="verify-license-status-copy">
+        <p class="verify-eyebrow">License status · checked at scan</p>
+        <h3 id="licenseStatusHeading" aria-live="polite">Checking expiry date…</h3>
+        <p id="licenseStatusMessage">Comparing the signed expiry date with the current UTC date.</p>
+      </div>
+      <p class="verify-license-checked">Checked on this device<br><time id="licenseCheckedAt"></time></p>
+    </section>
     <dl class="verify-data-grid">
-      <div class="verify-data-item verify-data-item--wide"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>License holder</span></dt><dd data-value="customer"></dd></div>
+      <div class="verify-data-item verify-data-item--wide"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>License holder</span></dt><dd class="verify-holder-value"><span id="holderNameValue" data-value="customer"></span><button class="verify-holder-toggle" id="holderNameToggle" type="button" aria-controls="holderNameValue" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="holderNameToggleLabel">Show full name</span></button></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 7-2 7 2v7c0 5-7 10-7 10s-7-5-7-10z"/><path d="m9 11 2 2 4-4"/></svg><span>Signed edition</span></dt><dd data-value="licenseEdition"></dd></div>
       <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h11l5 6-8 8-8-8z"/><circle cx="9" cy="10" r="1.2"/></svg><span>Certificate serial</span></dt><dd class="verify-mono" data-value="certificateSerial"></dd></div>
       <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg><span>License ID</span></dt><dd class="verify-mono" data-value="licenseId"></dd></div>
-      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>Current signed status</span></dt><dd data-value="licenseStatus"></dd></div>
       <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5h5v8h-5zM17.5 16h2"/></svg><span>Authorized by</span></dt><dd data-value="issuedBy"></dd></div>
       <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg><span>Authorized role</span></dt><dd data-value="issuerRole"></dd></div>
       <div class="verify-data-item verify-data-item--wide"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5l8-2 8 2v15M2 20h20M8 8h1m6 0h1M8 12h1m6 0h1M10 20v-4h4v4"/></svg><span>Issuing organization</span></dt><dd data-value="issuedByOrganization"></dd></div>
@@ -95,8 +106,9 @@
     <div>
       <h2 id="howHeading">What this check confirms</h2>
       <p>A verified result means the displayed license details—including the named issuer and issue time—match a record signed by the Ghost Eye public signing key. Changing any signed detail makes the signature check fail.</p>
+      <p>The holder name is masked on this page until revealed. QR data is not encrypted, however; anyone who scans the code or receives its full link can read the original name.</p>
       <p>The gold Premium Edition seal is a visual certificate mark; it is not proof by itself. Authenticity is determined by the digital signature check above.</p>
-      <p>This QR check uses the signed expiry date. It does not contact a live license or revocation database, so it cannot report a later cancellation. The time shown is the issuer's recorded system time.</p>
+      <p>License status is calculated in your browser at scan time by comparing the signed expiry date with this device's current UTC date. The device clock may be inaccurate, and this check does not contact a live license or revocation database, so it cannot report a later cancellation. The issue time shown is the issuer's recorded system time.</p>
       <p class="verify-safety-line">For your safety, check that your browser address begins with <span class="verify-mono">https://phoenix28-company.github.io/Ghost-Eye/verify/</span>.</p>
     </div>
   </section>

@@ -24,9 +24,18 @@
   const pill = document.querySelector('#statusPill');
   const details = document.querySelector('#licenseDetails');
   const licenseSeal = document.querySelector('#licenseSeal');
+  const licenseStatusCard = document.querySelector('#licenseStatusCard');
+  const licenseStatusHeading = document.querySelector('#licenseStatusHeading');
+  const licenseStatusMessage = document.querySelector('#licenseStatusMessage');
+  const licenseCheckedAt = document.querySelector('#licenseCheckedAt');
   const verificationLink = document.querySelector('#verificationLink');
   const copyLinkStatus = document.querySelector('#copyLinkStatus');
   const copyLinkButton = document.querySelector('#copyVerificationLink');
+  const holderNameValue = document.querySelector('#holderNameValue');
+  const holderNameToggle = document.querySelector('#holderNameToggle');
+  const holderNameToggleLabel = document.querySelector('#holderNameToggleLabel');
+  let fullHolderName = '';
+  let showFullHolderName = false;
 
   const setState = (state, label, title, explanation) => {
     result.dataset.state = state;
@@ -61,7 +70,7 @@
   };
 
   const signedPayload = (record) => [
-    'version=1',
+    `version=${record.v}`,
     `licenseId=${record.licenseId}`,
     `customer=${record.customer}`,
     `issued=${record.issued}`,
@@ -69,11 +78,21 @@
     `expires=${record.expires}`,
     `issuedBy=${record.issuedBy}`,
     `issuerRole=${record.issuerRole}`,
-    `issuedByOrganization=${record.issuedByOrganization}`
+    `issuedByOrganization=${record.issuedByOrganization}`,
+    ...(record.v === 2 ? [`edition=${record.edition}`] : [])
   ].join('|');
 
+  const maskHolderName = (name) => name.split(/\s+/).filter(Boolean)
+    .map((part) => part.length > 1 ? `${part[0]}***` : '*')
+    .join(' ');
+
   const renderVerifiedRecord = async (record) => {
-    const expired = record.expires < new Date().toISOString().slice(0, 10);
+    const checkedAt = new Date();
+    const expired = record.expires < checkedAt.toISOString().slice(0, 10);
+    const expiryDate = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'long',
+      timeZone: 'UTC'
+    }).format(new Date(`${record.expires}T00:00:00Z`));
     const serialDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record.licenseId));
     const certificateSerial = `GE-CERT-${Array.from(new Uint8Array(serialDigest), (byte) => byte.toString(16).padStart(2, '0')).join('').slice(0, 12).toUpperCase()}`;
     const localIssueTime = new Intl.DateTimeFormat(undefined, {
@@ -82,9 +101,10 @@
     }).format(new Date(record.issuedAt));
     const values = {
       customer: record.customer,
+      licenseEdition: record.v === 2 ? record.edition : 'Not present in legacy signed record',
+      recordVersion: `GE-CERT / ${record.v}.0`,
       certificateSerial,
       licenseId: record.licenseId,
-      licenseStatus: expired ? 'Expired' : 'Within signed expiry date',
       issuedBy: record.issuedBy,
       issuerRole: record.issuerRole,
       issuedByOrganization: record.issuedByOrganization,
@@ -97,14 +117,26 @@
       const target = details.querySelector(`[data-value="${name}"]`);
       target.textContent = value;
     });
+    fullHolderName = record.customer;
+    showFullHolderName = false;
+    holderNameValue.textContent = maskHolderName(fullHolderName);
+    holderNameToggle.hidden = false;
+    holderNameToggle.setAttribute('aria-pressed', 'false');
+    holderNameToggleLabel.textContent = 'Show full name';
+    licenseStatusCard.dataset.licenseState = expired ? 'expired' : 'within-term';
+    licenseStatusHeading.textContent = expired ? 'Expired' : 'Within signed term';
+    licenseStatusMessage.textContent = expired
+      ? `The signed expiry date (${expiryDate}) has passed. The signature is still authentic.`
+      : `The signed expiry date has not passed. Valid through ${expiryDate}.`;
+    licenseCheckedAt.dateTime = checkedAt.toISOString();
+    licenseCheckedAt.textContent = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'long'
+    }).format(checkedAt);
     verificationLink.value = location.href;
-    licenseSeal.hidden = false;
+    licenseSeal.hidden = record.v !== 2 || record.edition !== 'Premium Edition';
     details.hidden = false;
-    if (expired) {
-      setState('expired', 'SIGNATURE VERIFIED · EXPIRED', 'Authentic record, license expired', 'The signed record is genuine, but its expiry date has passed. This page does not check for later renewal or revocation.');
-    } else {
-      setState('verified', 'SIGNATURE VERIFIED', 'Official signed license record', 'The signature is valid. The issuer and issue time shown below are authenticated by the Ghost Eye signing key.');
-    }
+    setState('verified', 'SIGNATURE VALID', 'Authentic license record', 'The digital signature matches the Ghost Eye verification key. License status is shown separately below.');
   };
 
   const verify = async () => {
@@ -119,8 +151,11 @@
 
     try {
       const record = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decodeBase64Url(location.hash.slice(1))));
-      if (!record || record.v !== 1 || requiredFields.some((field) => typeof record[field] !== 'string' || !record[field].trim() || record[field].length > 512)) {
+      if (!record || (record.v !== 1 && record.v !== 2) || requiredFields.some((field) => typeof record[field] !== 'string' || !record[field].trim() || record[field].length > 512)) {
         throw new Error('Incomplete signed record.');
+      }
+      if (record.v === 2 && (typeof record.edition !== 'string' || !record.edition.trim() || record.edition.length > 80)) {
+        throw new Error('Signed edition is missing or invalid.');
       }
       if (!validDate(record.issued) || !validDate(record.expires) || !validDate(record.issuedAt, true)) {
         throw new Error('Invalid signed dates.');
@@ -148,6 +183,12 @@
   };
 
   verificationLink.addEventListener('focus', () => verificationLink.select());
+  holderNameToggle.addEventListener('click', () => {
+    showFullHolderName = !showFullHolderName;
+    holderNameValue.textContent = showFullHolderName ? fullHolderName : maskHolderName(fullHolderName);
+    holderNameToggle.setAttribute('aria-pressed', String(showFullHolderName));
+    holderNameToggleLabel.textContent = showFullHolderName ? 'Hide full name' : 'Show full name';
+  });
   copyLinkButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(verificationLink.value);
