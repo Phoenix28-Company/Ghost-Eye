@@ -22,6 +22,7 @@
   const heading = document.querySelector('#resultHeading');
   const message = document.querySelector('#resultMessage');
   const pill = document.querySelector('#statusPill');
+  const pillLabel = document.querySelector('#statusPillLabel');
   const details = document.querySelector('#licenseDetails');
   const licenseSeal = document.querySelector('#licenseSeal');
   const licenseStatusCard = document.querySelector('#licenseStatusCard');
@@ -39,7 +40,9 @@
 
   const setState = (state, label, title, explanation) => {
     result.dataset.state = state;
-    pill.textContent = label;
+    result.setAttribute('aria-busy', 'false');
+    pill.dataset.state = state;
+    pillLabel.textContent = label;
     heading.textContent = title;
     message.textContent = explanation;
   };
@@ -86,13 +89,19 @@
     .map((part) => part.length > 1 ? `${part[0]}***` : '*')
     .join(' ');
 
-  const renderVerifiedRecord = async (record) => {
+  const renderVerifiedRecord = async (record, publicKey) => {
     const checkedAt = new Date();
     const expired = record.expires < checkedAt.toISOString().slice(0, 10);
     const expiryDate = new Intl.DateTimeFormat(undefined, {
       dateStyle: 'long',
       timeZone: 'UTC'
     }).format(new Date(`${record.expires}T00:00:00Z`));
+    const publicKeySpki = await crypto.subtle.exportKey('spki', publicKey);
+    const keyFingerprint = Array.from(
+      new Uint8Array(await crypto.subtle.digest('SHA-256', publicKeySpki)),
+      (byte) => byte.toString(16).padStart(2, '0')
+    ).join('').toUpperCase();
+    const keyId = `GE-KEY-${keyFingerprint.slice(0, 12)}`;
     const serialDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record.licenseId));
     const certificateSerial = `GE-CERT-${Array.from(new Uint8Array(serialDigest), (byte) => byte.toString(16).padStart(2, '0')).join('').slice(0, 12).toUpperCase()}`;
     const localIssueTime = new Intl.DateTimeFormat(undefined, {
@@ -105,6 +114,8 @@
       recordVersion: `GE-CERT / ${record.v}.0`,
       certificateSerial,
       licenseId: record.licenseId,
+      signingKeyId: keyId,
+      signingKeyFingerprint: keyFingerprint.match(/.{4}/g).join(' '),
       issuedBy: record.issuedBy,
       issuerRole: record.issuerRole,
       issuedByOrganization: record.issuedByOrganization,
@@ -136,7 +147,7 @@
     verificationLink.value = location.href;
     licenseSeal.hidden = record.v !== 2 || record.edition !== 'Premium Edition';
     details.hidden = false;
-    setState('verified', 'SIGNATURE VALID', 'Authentic license record', 'The digital signature matches the Ghost Eye verification key. License status is shown separately below.');
+    setState('verified', 'VERIFIED', 'Authentic license record', 'The signed license details match the Ghost Eye verification key. Expiry status is shown separately below.');
   };
 
   const verify = async () => {
@@ -164,7 +175,7 @@
       const publicKey = await crypto.subtle.importKey('jwk', SIGNING_KEY, {
         name: 'RSASSA-PKCS1-v1_5',
         hash: 'SHA-256'
-      }, false, ['verify']);
+      }, true, ['verify']);
       const valid = await crypto.subtle.verify(
         'RSASSA-PKCS1-v1_5',
         publicKey,
@@ -175,7 +186,7 @@
         setState('invalid', 'SIGNATURE INVALID', 'License could not be authenticated', 'The signed details do not match the official signing key. Do not rely on this certificate; contact Ghost Eye through its official website.');
         return;
       }
-      await renderVerifiedRecord(record);
+      await renderVerifiedRecord(record, publicKey);
     } catch (error) {
       console.warn('Ghost Eye license verification failed.', error);
       setState('invalid', 'NOT VERIFIED', 'License could not be authenticated', 'The QR data is incomplete, malformed, or could not be verified. Do not rely on this certificate.');
