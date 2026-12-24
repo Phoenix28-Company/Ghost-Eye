@@ -45,7 +45,10 @@
       <h2 id="resultHeading">Checking signed record…</h2>
       <p id="resultMessage" role="status" aria-live="polite">The license details will appear after the cryptographic check completes.</p>
     </div>
-    <span class="verify-status-pill" id="statusPill">CHECKING</span>
+    <div class="verify-result-badges">
+      <img class="verify-premium-seal" id="licenseSeal" src="../images/license-premium-seal.webp" alt="Ghost Eye Premium Edition license seal" hidden>
+      <span class="verify-status-pill" id="statusPill">CHECKING</span>
+    </div>
   </section>
 
   <section class="verify-details" id="licenseDetails" aria-labelledby="detailsHeading" hidden>
@@ -57,17 +60,32 @@
       <span class="verify-record-version">GE-CERT / 1.0</span>
     </div>
     <dl class="verify-data-grid">
-      <div class="verify-data-item verify-data-item--wide"><dt>License holder</dt><dd data-value="customer"></dd></div>
-      <div class="verify-data-item"><dt>License ID</dt><dd class="verify-mono" data-value="licenseId"></dd></div>
-      <div class="verify-data-item"><dt>Current signed status</dt><dd data-value="licenseStatus"></dd></div>
-      <div class="verify-data-item"><dt>Authorized by</dt><dd data-value="issuedBy"></dd></div>
-      <div class="verify-data-item"><dt>Authorized role</dt><dd data-value="issuerRole"></dd></div>
-      <div class="verify-data-item verify-data-item--wide"><dt>Issuing organization</dt><dd data-value="issuedByOrganization"></dd></div>
-      <div class="verify-data-item"><dt>Issue date</dt><dd data-value="issued"></dd></div>
-      <div class="verify-data-item"><dt>Exact issue time (UTC)</dt><dd class="verify-mono" data-value="issuedAt"></dd></div>
-      <div class="verify-data-item"><dt>Issue time in your timezone</dt><dd data-value="issuedAtLocal"></dd></div>
-      <div class="verify-data-item"><dt>Valid through</dt><dd data-value="expires"></dd></div>
+      <div class="verify-data-item verify-data-item--wide"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>License holder</span></dt><dd data-value="customer"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h11l5 6-8 8-8-8z"/><circle cx="9" cy="10" r="1.2"/></svg><span>Certificate serial</span></dt><dd class="verify-mono" data-value="certificateSerial"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg><span>License ID</span></dt><dd class="verify-mono" data-value="licenseId"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>Current signed status</span></dt><dd data-value="licenseStatus"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5h5v8h-5zM17.5 16h2"/></svg><span>Authorized by</span></dt><dd data-value="issuedBy"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg><span>Authorized role</span></dt><dd data-value="issuerRole"></dd></div>
+      <div class="verify-data-item verify-data-item--wide"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5l8-2 8 2v15M2 20h20M8 8h1m6 0h1M8 12h1m6 0h1M10 20v-4h4v4"/></svg><span>Issuing organization</span></dt><dd data-value="issuedByOrganization"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><span>Issue date</span></dt><dd data-value="issued"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Exact issue time (UTC)</span></dt><dd class="verify-mono" data-value="issuedAt"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Issue time in your timezone</span></dt><dd data-value="issuedAtLocal"></dd></div>
+      <div class="verify-data-item"><dt><svg class="verify-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m4 8 2 2 4-4"/></svg><span>Valid through</span></dt><dd data-value="expires"></dd></div>
     </dl>
+    <div class="verify-actions">
+      <div class="verify-share">
+        <label for="verificationLink">Full signed verification link</label>
+        <div class="verify-copy-row">
+          <input id="verificationLink" class="verify-mono" type="url" readonly>
+          <button class="verify-copy-button" id="copyVerificationLink" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            <span>Copy link</span>
+          </button>
+        </div>
+        <p>Anyone with this link can view the signed license details. Share it only with the intended recipient.</p>
+        <p id="copyLinkStatus" class="verify-copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
   </section>
 
   <section class="verify-note" aria-labelledby="howHeading">
@@ -77,6 +95,7 @@
     <div>
       <h2 id="howHeading">What this check confirms</h2>
       <p>A verified result means the displayed license details—including the named issuer and issue time—match a record signed by the Ghost Eye public signing key. Changing any signed detail makes the signature check fail.</p>
+      <p>The gold Premium Edition seal is a visual certificate mark; it is not proof by itself. Authenticity is determined by the digital signature check above.</p>
       <p>This QR check uses the signed expiry date. It does not contact a live license or revocation database, so it cannot report a later cancellation. The time shown is the issuer's recorded system time.</p>
       <p class="verify-safety-line">For your safety, check that your browser address begins with <span class="verify-mono">https://phoenix28-company.github.io/Ghost-Eye/verify/</span>.</p>
     </div>
@@ -84,6 +103,10 @@
 </main>
 <footer class="verify-footer shell">
   <span>© <span data-year>2026</span> Phoenix28 · Ghost Eye</span>
+  <a class="verify-footer-contact" href="mailto:phoenix28.tech@gmail.com?subject=Ghost%20Eye%20license%20verification">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <span>Contact license support</span>
+  </a>
   <a href="../security/">Security information</a>
 </footer>
 </body>

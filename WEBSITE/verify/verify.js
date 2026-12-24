@@ -23,6 +23,10 @@
   const message = document.querySelector('#resultMessage');
   const pill = document.querySelector('#statusPill');
   const details = document.querySelector('#licenseDetails');
+  const licenseSeal = document.querySelector('#licenseSeal');
+  const verificationLink = document.querySelector('#verificationLink');
+  const copyLinkStatus = document.querySelector('#copyLinkStatus');
+  const copyLinkButton = document.querySelector('#copyVerificationLink');
 
   const setState = (state, label, title, explanation) => {
     result.dataset.state = state;
@@ -68,14 +72,17 @@
     `issuedByOrganization=${record.issuedByOrganization}`
   ].join('|');
 
-  const renderVerifiedRecord = (record) => {
+  const renderVerifiedRecord = async (record) => {
     const expired = record.expires < new Date().toISOString().slice(0, 10);
+    const serialDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record.licenseId));
+    const certificateSerial = `GE-CERT-${Array.from(new Uint8Array(serialDigest), (byte) => byte.toString(16).padStart(2, '0')).join('').slice(0, 12).toUpperCase()}`;
     const localIssueTime = new Intl.DateTimeFormat(undefined, {
       dateStyle: 'medium',
       timeStyle: 'long'
     }).format(new Date(record.issuedAt));
     const values = {
       customer: record.customer,
+      certificateSerial,
       licenseId: record.licenseId,
       licenseStatus: expired ? 'Expired' : 'Within signed expiry date',
       issuedBy: record.issuedBy,
@@ -90,6 +97,8 @@
       const target = details.querySelector(`[data-value="${name}"]`);
       target.textContent = value;
     });
+    verificationLink.value = location.href;
+    licenseSeal.hidden = false;
     details.hidden = false;
     if (expired) {
       setState('expired', 'SIGNATURE VERIFIED · EXPIRED', 'Authentic record, license expired', 'The signed record is genuine, but its expiry date has passed. This page does not check for later renewal or revocation.');
@@ -131,12 +140,25 @@
         setState('invalid', 'SIGNATURE INVALID', 'License could not be authenticated', 'The signed details do not match the official signing key. Do not rely on this certificate; contact Ghost Eye through its official website.');
         return;
       }
-      renderVerifiedRecord(record);
+      await renderVerifiedRecord(record);
     } catch (error) {
       console.warn('Ghost Eye license verification failed.', error);
       setState('invalid', 'NOT VERIFIED', 'License could not be authenticated', 'The QR data is incomplete, malformed, or could not be verified. Do not rely on this certificate.');
     }
   };
+
+  verificationLink.addEventListener('focus', () => verificationLink.select());
+  copyLinkButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(verificationLink.value);
+      copyLinkStatus.textContent = 'Verification link copied.';
+    } catch (error) {
+      console.warn('Ghost Eye could not copy the verification link.', error);
+      verificationLink.focus();
+      verificationLink.select();
+      copyLinkStatus.textContent = 'Copy is unavailable here. The link is selected so you can copy it manually.';
+    }
+  });
 
   verify();
 })();
