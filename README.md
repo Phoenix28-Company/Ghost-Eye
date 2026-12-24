@@ -207,17 +207,12 @@ Review the [license and refund information](https://phoenix28-company.github.io/
 
 <sub>Practical PC care, diagnostics, backups, and student tools for Windows.</sub>
 
-<br><br>
-
-
+<br>
 
 <sub>Maintenance actions can change files and settings. Back up your data first. Shield is a read-only audit tool, not antivirus software.</sub>
 
-<br><br>
+<br>
 
-<a href="#top">↑ Back to top</a>
-
-<br><br>
 
 <sub>Built with care by <a href="https://github.com/phoenix28-company"><b>Phoenix28-Tech Inc</b></a></sub>
 
