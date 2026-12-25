@@ -23,6 +23,7 @@
   const message = document.querySelector('#resultMessage');
   const pill = document.querySelector('#statusPill');
   const pillLabel = document.querySelector('#statusPillLabel');
+  const statusBadge = document.querySelector('#statusBadge');
   const details = document.querySelector('#licenseDetails');
   const licenseSeal = document.querySelector('#licenseSeal');
   const licenseStatusCard = document.querySelector('#licenseStatusCard');
@@ -45,6 +46,20 @@
     pillLabel.textContent = label;
     heading.textContent = title;
     message.textContent = explanation;
+    const isVerified = state === 'verified';
+    const isUnverified = state === 'invalid' || state === 'error';
+    pill.hidden = isVerified || isUnverified;
+    statusBadge.hidden = !(isVerified || isUnverified);
+    if (isVerified) {
+      statusBadge.src = '../icons/VERIFIED.png';
+      statusBadge.alt = 'Verified license badge';
+    } else if (isUnverified) {
+      statusBadge.src = '../icons/UNVERIFIED.png';
+      statusBadge.alt = 'Unverified license badge';
+    } else {
+      statusBadge.removeAttribute('src');
+      statusBadge.alt = '';
+    }
   };
 
   const decodeBase64Url = (value) => {
