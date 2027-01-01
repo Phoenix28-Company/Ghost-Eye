@@ -110,6 +110,51 @@ code{padding:.08em .3em;border:1px solid color-mix(in srgb,var(--ac2) 20%,var(--
 @media (max-width:767px){.site-notices{width:min(310px,calc(100vw - 24px))}.site-notice.install-notice{width:min(300px,100%);padding:9px;border-radius:15px}.site-notice.install-notice::before{left:9px;top:8px;width:28px;height:28px;background-size:24px}.site-notice.install-notice::after{left:43px;top:14px;font-size:.53rem}.site-notice.install-notice p{padding:1.6rem 1px 0;font-size:.7rem;line-height:1.4}.site-notice.install-notice button:not(.dismiss){min-height:26px;margin-top:6px;padding:4px 9px;font-size:.64rem}.site-notice.install-notice button.dismiss{width:24px;height:24px;min-height:24px;padding:0;border-radius:7px}}
 @media (max-width:420px){.site-notices{width:min(290px,calc(100vw - 20px))}.site-notice.install-notice{width:min(280px,100%);padding:8px}.site-notice.install-notice::before{left:8px;top:7px}.site-notice.install-notice::after{left:42px;top:13px}}
 @media (prefers-reduced-motion:reduce){.site-notice.install-notice{animation:none}.site-notice.install-notice.is-shattering{opacity:0;animation:none}.site-notice.install-notice.is-shattering .install-shard{display:none}.site-notice.install-notice button:not(.dismiss){transition:none}}
+.launch-note-wrap{position:fixed;z-index:55;top:clamp(160px,34vh,390px);left:clamp(10px,2vw,24px);width:min(248px,calc(100vw - 24px));pointer-events:none;perspective:700px}
+.launch-note-cracks{position:absolute;z-index:0;top:-46px;left:50%;width:140px;height:104px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.42));pointer-events:none}
+.launch-note-cracks path{fill:none;stroke:rgba(26,20,16,.92);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.launch-note-cracks .crack-highlight{stroke:rgba(255,242,215,.44);stroke-width:.7}
+.launch-note-pin{position:absolute;z-index:2;top:0;left:50%;width:12px;height:12px;transform:translateX(-50%);border:1px solid rgba(104,34,25,.48);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff5dc 0 8%,#f87171 13%,#c43136 56%,#76232c 100%);box-shadow:0 2px 3px rgba(0,0,0,.4),0 0 0 3px rgba(255,255,255,.15)}
+.launch-note-pin::after{content:"";position:absolute;z-index:-1;top:10px;left:5px;width:3px;height:13px;border-radius:0 0 3px 3px;background:linear-gradient(#8f2530,#56313a);transform:rotate(12deg);box-shadow:1px 2px 2px rgba(0,0,0,.32)}
+.launch-note-paper{position:relative;z-index:1;isolation:isolate;overflow:visible;margin-top:7px;padding:11px 10px 9px 23px;border:1px solid rgba(130,92,24,.38);border-radius:3px 4px 5px 3px;background-color:#ffe98f;background-image:linear-gradient(90deg,transparent 0 16px,rgba(196,67,48,.24) 16px 17px,transparent 17px),repeating-linear-gradient(180deg,#fff1ad 0 22px,#dfce83 23px,#fff0a0 24px);color:#322913;box-shadow:6px 10px 16px rgba(28,20,7,.34),2px 3px 5px rgba(20,14,5,.2),0 0 16px rgba(255,104,24,.12),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 4px rgba(125,88,22,.12);transform-origin:50% 8px;animation:launch-note-swing 5.2s ease-in-out infinite alternate}
+.launch-note-paper::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(145,82,20,.14));opacity:.85}
+.launch-note-paper::after{content:"";position:absolute;right:0;bottom:0;width:17px;height:17px;background:linear-gradient(225deg,#d9c46f 0 48%,#b49a4e 50%,#fff0a0 64%);clip-path:polygon(0 100%,100% 0,100% 100%);filter:drop-shadow(-2px -2px 2px rgba(73,51,13,.22));pointer-events:none}
+.launch-note-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#62512c;font:800 .52rem/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.065em}
+.launch-note-pin-label{display:inline-flex;align-items:center;gap:4px;color:#9b4c23}
+.launch-note-pin-label::before{content:"";width:5px;height:5px;border-radius:50%;background:#c43136;box-shadow:0 0 6px rgba(196,49,54,.5)}
+.launch-note-version{padding:2px 5px;border:1px solid rgba(100,77,37,.22);border-radius:999px;background:rgba(255,255,255,.38);letter-spacing:.04em}
+.launch-note-title{display:grid;gap:0;margin:6px 0 1px;color:#241d11;line-height:1.02}
+.launch-note-title span:first-child{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.78rem;font-weight:950;letter-spacing:-.035em}
+.launch-note-title span:last-child{font-family:"Caveat","Segoe Print",cursive;font-size:1.3rem;font-weight:700;letter-spacing:0}
+.launch-note-message{display:inline-block;margin:1px 0 0;padding:2px 6px;border-radius:2px;background:rgba(255,255,255,.48);color:#6b431b;font:800 .53rem/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.055em}
+.launch-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:7px}
+#launchCountdown[hidden]{display:none}
+.launch-countdown-unit{padding:4px 1px 3px;border:1px solid rgba(99,75,37,.18);border-radius:4px;background:rgba(255,255,255,.4);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.launch-countdown-value{display:block;color:#3b2b15;font:900 .8rem/1 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.launch-countdown-label{display:block;margin-top:2px;color:#79643c;font:700 .41rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
+.launch-note-day{margin:6px 0 0;padding:4px 6px;border:1px solid rgba(109,76,21,.2);border-radius:5px;background:rgba(255,255,255,.38);color:#58411c;font-size:.64rem;font-weight:850;text-align:center}
+.launch-note-smoke{position:absolute;z-index:4;inset:0;overflow:visible;pointer-events:none}
+.launch-note-smoke i{position:absolute;bottom:0;width:18px;height:24px;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,.55),rgba(226,231,235,.28) 38%,rgba(197,205,212,.12) 57%,transparent 75%);filter:blur(4px);opacity:0;transform-origin:50% 100%;animation:launch-note-smoke-rise 2.3s ease-out infinite}
+.launch-note-smoke i:nth-child(1){left:2%;--smoke-drift:-7px;animation-delay:-.4s}
+.launch-note-smoke i:nth-child(2){left:9%;--smoke-drift:5px;animation-delay:-1.5s}
+.launch-note-smoke i:nth-child(3){right:9%;--smoke-drift:-5px;animation-delay:-.9s}
+.launch-note-smoke i:nth-child(4){right:2%;--smoke-drift:8px;animation-delay:-1.9s}
+.launch-note-fire{position:absolute;z-index:3;inset:0;overflow:visible;pointer-events:none}
+.launch-note-fire::before{content:"";position:absolute;right:2px;bottom:-1px;left:2px;height:8px;background:radial-gradient(ellipse at 4% 100%,rgba(28,17,12,.9),transparent 65%),radial-gradient(ellipse at 96% 100%,rgba(28,17,12,.86),transparent 65%),linear-gradient(180deg,transparent 0 25%,rgba(78,39,19,.28) 58%,rgba(28,17,12,.86) 100%);clip-path:polygon(0 34%,12% 52%,25% 28%,40% 56%,54% 36%,68% 57%,82% 29%,100% 48%,100% 100%,0 100%);filter:blur(1.5px);opacity:.72;animation:launch-note-char 2.4s ease-in-out infinite alternate}
+.launch-note-fire i{position:absolute;bottom:-7px;width:10px;height:19px;border-radius:55% 55% 42% 42%;background:linear-gradient(0deg,#c83216 0%,#ff781f 38%,#ffd166 68%,rgba(255,224,130,.48) 83%,transparent 100%);filter:drop-shadow(0 0 4px rgba(255,101,20,.7));transform-origin:50% 100%;animation:launch-note-flame .62s ease-in-out infinite alternate}
+.launch-note-fire i:nth-child(1){left:2%;height:14px;animation-delay:-.22s}
+.launch-note-fire i:nth-child(2){left:9%;height:19px;animation-delay:-.47s}
+.launch-note-fire i:nth-child(3){right:9%;height:16px;animation-delay:-.12s}
+.launch-note-fire i:nth-child(4){right:2%;height:21px;animation-delay:-.36s}
+@keyframes launch-note-flame{from{opacity:.55;transform:scaleY(.72) rotate(-7deg)}to{opacity:.95;transform:scaleY(1.12) rotate(7deg)}}
+@keyframes launch-note-char{from{height:5px;opacity:.5;transform:scaleX(.94)}to{height:12px;opacity:.88;transform:scaleX(1)}}
+@keyframes launch-note-smoke-rise{0%{opacity:0;transform:translate3d(0,0,0) scale(.45)}15%{opacity:.3}75%{opacity:.16}100%{opacity:0;transform:translate3d(var(--smoke-drift),-58px,0) scale(1.8)}}
+@keyframes launch-note-swing{0%{transform:rotate(-5.4deg)}45%{transform:rotate(2.8deg)}100%{transform:rotate(5.1deg)}}
+@keyframes launch-note-swing-mobile{0%{transform:rotate(-3.1deg)}50%{transform:rotate(1.8deg)}100%{transform:rotate(3.1deg)}}
+@media(max-width:767px){.launch-note-wrap{top:calc(clamp(78px,12vh,112px) + env(safe-area-inset-top,0px));left:clamp(8px,2vw,14px);width:min(220px,calc(100vw - 16px))}.launch-note-cracks{top:-39px;width:120px;height:89px}.launch-note-cracks path{stroke-width:1.55}.launch-note-cracks .crack-highlight{stroke-width:.6}.launch-note-paper{padding:9px 9px 8px 19px;border-radius:7px 8px 9px 6px;background-image:linear-gradient(90deg,transparent 0 13px,rgba(196,67,48,.22) 13px 14px,transparent 14px),repeating-linear-gradient(180deg,#fff1ad 0 20px,#dfce83 21px,#fff0a0 22px);box-shadow:4px 7px 12px rgba(28,20,7,.3),0 0 13px rgba(255,104,24,.1),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 4px rgba(125,88,22,.12);animation:launch-note-swing-mobile 5.2s ease-in-out infinite alternate}.launch-note-fire i{width:8px;height:15px;bottom:-6px}.launch-note-fire i:nth-child(2){height:16px}.launch-note-fire i:nth-child(4){height:17px}.launch-note-smoke i{width:14px;height:19px;filter:blur(3px)}.launch-note-head{padding-bottom:3px;border-bottom:1px dashed rgba(130,92,24,.3);font-size:.47rem;letter-spacing:.035em}.launch-note-title{margin-top:5px}.launch-note-title span:first-child{font-size:.69rem}.launch-note-title span:last-child{font-size:1.12rem}.launch-note-message{font-size:.48rem}.launch-countdown{gap:3px;margin-top:5px}.launch-countdown-unit{padding:3px 1px 2px;background:rgba(255,255,255,.52)}.launch-countdown-value{font-size:.7rem}.launch-countdown-label{font-size:.36rem;letter-spacing:.02em}.launch-note-day{margin-top:4px;padding:3px 5px;font-size:.58rem}}
+@media(max-width:380px){.launch-note-wrap{width:min(198px,calc(100vw - 16px))}.launch-note-paper{padding:8px 7px 7px 17px}.launch-note-head{font-size:.43rem}.launch-note-title span:first-child{font-size:.64rem}.launch-note-title span:last-child{font-size:1.02rem}.launch-note-message{font-size:.44rem;letter-spacing:.025em}.launch-countdown{gap:2px}.launch-countdown-value{font-size:.65rem}.launch-countdown-label{font-size:.33rem}}
+@media(max-width:767px) and (max-height:520px){.launch-note-wrap{top:calc(72px + env(safe-area-inset-top,0px));width:min(190px,calc(100vw - 16px))}.launch-note-paper{padding-top:7px;padding-bottom:6px}.launch-note-title{margin-top:4px}.launch-countdown{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.launch-note-paper{animation:none;transform:none}.launch-note-fire i,.launch-note-fire::before{animation:none;opacity:.72}.launch-note-smoke i{animation:none;opacity:.12;transform:translateY(-8px)}}
 .i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* glass */
 .g{position:relative;overflow:hidden;background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--gb);box-shadow:inset 0 1.5px 0 var(--hl),inset 0 -1px 0 rgba(255,255,255,.05),0 24px 60px -24px var(--sh)}
@@ -393,42 +438,100 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 .plan-card{position:relative;isolation:isolate;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .35s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .35s,box-shadow .35s}
 .plan-card:hover{transform:translateY(-7px)}
 .plan-card.is-featured{border-color:color-mix(in srgb,var(--ac2) 45%,var(--gb));box-shadow:inset 0 1.5px 0 var(--hl),0 26px 65px -34px color-mix(in srgb,var(--ac2) 75%,transparent)}
-.plan-card>*:not(.plan-holiday-glow):not(.plan-ribbon-wrap):not(.plan-christmas-cap):not(.christmas-click-spark){position:relative;z-index:1}
-.plan-holiday-glow{position:absolute;z-index:0;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 88% 12%,color-mix(in srgb,#22c55e 22%,transparent),transparent 30%),radial-gradient(circle at 8% 95%,color-mix(in srgb,#ef4444 17%,transparent),transparent 35%);animation:holiday-glow 5s ease-in-out infinite alternate}
-.plan-holiday-glow::before,.plan-holiday-glow::after{content:"❄";position:absolute;color:rgba(255,255,255,.82);font-size:1rem;text-shadow:0 0 12px rgba(255,255,255,.65);animation:holiday-snowfall 7s linear infinite}
-.plan-holiday-glow::before{left:62%;top:-8%}.plan-holiday-glow::after{left:83%;top:-24%;animation-delay:-3.5s}
-.plan-christmas-cap{position:absolute;z-index:4;top:0;right:2px;width:48px;height:40px;pointer-events:none;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28));transform:rotate(12deg);transform-origin:bottom center;animation:hat-bob 2.8s ease-in-out infinite}
-.plan-christmas-cap::before{content:"";position:absolute;left:9px;bottom:7px;width:34px;height:27px;border-radius:16px 16px 3px 3px;background:linear-gradient(145deg,#ef4444,#991b1b);clip-path:polygon(0 100%,18% 43%,78% 0,100% 100%)}
-.plan-christmas-cap::after{content:"";position:absolute;left:2px;bottom:2px;width:43px;height:11px;border-radius:999px;background:linear-gradient(#fff,#e5e7eb)}
-.plan-christmas-cap i{position:absolute;z-index:1;top:-1px;right:0;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.8)}
+.plan-card>*:not(.plan-ribbon-wrap):not(.new-year-click-spark):not(.plan-new-year-confetti):not(.plan-door-shadow):not(.plan-door-hinges){position:relative;z-index:1}
+.plan-holiday-glow{display:none}
 .plan-ribbon-wrap{position:absolute;top:0;left:0;z-index:3;width:158px;height:158px;overflow:hidden;border-top-left-radius:inherit;pointer-events:none}
-.plan-ribbon{position:absolute;top:30px;left:-47px;width:205px;padding:.48rem 0;transform:rotate(-45deg);border-top:1px solid rgba(255,255,255,.42);border-bottom:1px solid rgba(255,255,255,.42);background:linear-gradient(100deg,#991b1b,#dc2626 48%,#15803d);box-shadow:0 7px 18px rgba(0,0,0,.3);color:#fff;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.35);font-size:.59rem;font-weight:900;letter-spacing:.09em}
-.plan-save-badge{display:inline-flex;align-items:center;padding:.3rem .6rem;border-radius:999px;background:color-mix(in srgb,#ef4444 17%,transparent);color:#ef4444;font-size:.7rem;font-weight:800}
+.plan-ribbon{position:absolute;top:30px;left:-47px;width:205px;padding:.48rem 0;transform:rotate(-45deg);border-top:1px solid rgba(255,255,255,.42);border-bottom:1px solid rgba(255,255,255,.42);background:linear-gradient(100deg,var(--ac3),var(--ac2) 58%,#facc15);box-shadow:0 7px 18px rgba(0,0,0,.3);color:#07101a;text-align:center;text-shadow:0 1px 1px rgba(255,255,255,.4);font-size:.59rem;font-weight:900;letter-spacing:.09em}
+.plan-save-badge{display:inline-flex;align-items:center;padding:.3rem .6rem;border:1px solid color-mix(in srgb,var(--ac3) 28%,var(--gb));border-radius:999px;background:color-mix(in srgb,var(--ac3) 14%,transparent);color:var(--tx);font-size:.7rem;font-weight:800}
 .plan-old-price{color:var(--t2);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ac)}
 .plan-price-now{font-size:clamp(2rem,4vw,2.5rem);font-weight:900;letter-spacing:-.05em;line-height:1}
 .plan-tab[aria-selected=true]{background:var(--tx);color:var(--bg)}
+.new-year-plans{position:relative;isolation:isolate}
+.new-year-plans::before{content:"";position:absolute;z-index:-2;left:50%;top:-1rem;width:min(960px,96vw);height:520px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ac3) 12%,transparent),transparent 58%),radial-gradient(circle at 28% 28%,color-mix(in srgb,var(--ac2) 9%,transparent),transparent 35%);pointer-events:none}
+.ny-decorations{position:absolute;z-index:-1;inset:-1.5rem 0 auto;overflow:hidden;height:120px;pointer-events:none}
+.ny-decorations::before{content:"✦  ·  ✧  ·  ✦  ·  ·  ✧  ·  ✦";position:absolute;left:50%;top:18px;width:720px;transform:translateX(-50%);color:var(--ac2);font-size:1.1rem;letter-spacing:1.8rem;text-align:center;text-shadow:18px 22px 0 color-mix(in srgb,var(--ac) 70%,transparent),-30px 38px 0 color-mix(in srgb,var(--ac3) 70%,transparent);opacity:.48}
+.ny-firework{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 -34px 0 -1px var(--ac2),24px -24px 0 -1px var(--ac3),34px 0 0 -1px var(--ac),24px 24px 0 -1px #facc15,-24px 24px 0 -1px var(--ok),-34px 0 0 -1px var(--ac2),-24px -24px 0 -1px var(--ac3);opacity:.65;animation:ny-firework 3.8s ease-in-out infinite}
+.ny-firework-left{left:7%;top:46px}.ny-firework-right{right:9%;top:34px;animation-delay:-1.9s}
+.plan-card{min-height:100%;padding:clamp(1.25rem,3vw,1.75rem)!important;border-radius:1.8rem!important;background:linear-gradient(145deg,color-mix(in srgb,var(--bg2) 90%,var(--ac2) 10%),var(--bg2));box-shadow:inset 0 1px 0 var(--hl),0 24px 58px -42px var(--sh)}
+.plan-card.is-featured{border-width:1.5px;transform:translateY(-6px);background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 10%,var(--bg2)),color-mix(in srgb,var(--ac3) 7%,var(--bg2)))}
+.plan-card.is-featured:hover{transform:translateY(-13px)}
+.plan-card__top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:.65rem!important;min-height:2rem}
+.plan-card__number{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--t2)}
+.plan-card__icon{width:3.15rem!important;height:3.15rem!important;border:1px solid color-mix(in srgb,var(--ac2) 22%,var(--gb));border-radius:1rem!important;background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 17%,transparent),color-mix(in srgb,var(--ac3) 10%,transparent))!important;box-shadow:0 12px 28px -20px var(--ac2)}
+.plan-card__features{margin-top:1.35rem!important;padding:1rem;border:1px solid color-mix(in srgb,var(--gb) 82%,transparent);border-radius:1.15rem;background:color-mix(in srgb,var(--bg) 28%,transparent)}
+.plan-card__features li{align-items:flex-start;gap:.65rem}
+.plan-card__features li svg{margin-top:.12rem}
+.plan-card .btn{min-height:48px;border-radius:1rem;font-weight:800}
+.plan-card::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+.plan-personal{border-top-right-radius:4.5rem!important}
+.plan-personal::before{left:-1px;top:82px;width:4px;height:84px;border-radius:0 999px 999px 0;background:linear-gradient(var(--ac2),transparent);box-shadow:0 0 18px var(--ac2)}
+.plan-power{border-radius:2.25rem!important;border-width:1.5px!important}
+.plan-power::before{left:1.25rem;right:1.25rem;bottom:72px;height:1px;background:linear-gradient(90deg,transparent,var(--ac2),var(--ac3),transparent);opacity:.8}
+.plan-business{border-top-left-radius:4.5rem!important;background:linear-gradient(215deg,color-mix(in srgb,var(--ac3) 9%,var(--bg2)),var(--bg2))}
+.plan-business::before{right:-1px;top:82px;width:4px;height:84px;border-radius:999px 0 0 999px;background:linear-gradient(var(--ac3),transparent);box-shadow:0 0 18px var(--ac3)}
+.plan-door-hinges{position:absolute;z-index:8;inset:0;pointer-events:none}
+.plan-door-hinge{position:absolute;top:23%;width:11px;height:54%;border:1px solid color-mix(in srgb,var(--ac2) 55%,var(--gb));border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac3) 22%,var(--gl)),color-mix(in srgb,var(--ac2) 42%,var(--bg2)),color-mix(in srgb,var(--tx) 12%,transparent));box-shadow:0 0 20px color-mix(in srgb,var(--ac2) 24%,transparent),inset 1px 0 0 color-mix(in srgb,var(--tx) 18%,transparent)}
+.plan-door-hinge::before,.plan-door-hinge::after{content:"";position:absolute;left:50%;width:7px;height:7px;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--tx) 20%,transparent);border-radius:50%;background:var(--ac2);box-shadow:0 0 8px color-mix(in srgb,var(--ac2) 60%,transparent)}
+.plan-door-hinge::before{top:16%}.plan-door-hinge::after{bottom:16%}
+.plan-door-hinge-left{left:-6px}.plan-door-hinge-right{right:-6px}
+.plan-door-shadow{position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 17%,transparent 83%,rgba(0,0,0,.62));opacity:.8}
+.plan-door-shadow::before,.plan-door-shadow::after{content:"";position:absolute;top:8%;bottom:8%;width:18px;filter:blur(14px);background:rgba(0,0,0,.68)}
+.plan-door-shadow::before{left:-11px}.plan-door-shadow::after{right:-11px}
+#pl .plan-card__top{padding-bottom:.65rem;border-bottom:1px solid color-mix(in srgb,var(--gb) 72%,transparent)}
+#pl .plan-card__features{position:relative}
+#pl .plan-card__features::after{content:"";position:absolute;right:.75rem;top:.75rem;width:28px;height:28px;border:1px solid color-mix(in srgb,var(--ac2) 18%,transparent);border-radius:50%;opacity:.7}
+#pl .plan-power .plan-card__features::after{border-color:color-mix(in srgb,var(--ac3) 40%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--ac3) 25%,transparent)}
+#pl .plan-business .plan-card__top,#pl .plan-personal .plan-card__top{direction:ltr}
+#pl .plan-business .plan-card__top{justify-content:flex-end}
+#pl .plan-business .plan-card__features::after{right:auto;left:.75rem;border-color:color-mix(in srgb,var(--ac3) 24%,transparent)}
+.ny-plan-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .65rem;border:1px solid color-mix(in srgb,var(--ac3) 28%,var(--gb));border-radius:999px;background:color-mix(in srgb,var(--ac3) 10%,transparent);color:var(--tx);font-size:.66rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+.ny-plan-badge::before{content:"✦";color:#facc15}
+.new-year-countdown{border:1px solid color-mix(in srgb,var(--ac3) 28%,var(--gb))!important;background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 7%,var(--bg2)),color-mix(in srgb,var(--ac3) 8%,var(--bg2)))!important;box-shadow:inset 0 1px 0 var(--hl),0 18px 50px -38px var(--ac3)}
+.offer-expired[hidden]{display:none}
+.offer-expired:not([hidden]){display:grid;grid-template-columns:2.55rem auto minmax(0,1fr);align-items:center;gap:0 .72rem;position:relative;isolation:isolate;overflow:hidden;padding:.42rem clamp(.65rem,2.5vw,.95rem);border:1px solid color-mix(in srgb,var(--ac3) 34%,var(--gb));border-radius:.95rem;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--ac2) 18%,transparent),transparent 64%),linear-gradient(135deg,color-mix(in srgb,var(--ac3) 13%,var(--bg2)),color-mix(in srgb,var(--bg2) 92%,var(--ac2)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 20%,transparent),0 18px 46px -30px color-mix(in srgb,var(--ac3) 55%,transparent)}
+.offer-expired::before,.offer-expired::after{content:"✦";position:absolute;z-index:-1;color:#facc15;text-shadow:18px 14px 0 var(--ac2),-19px 30px 0 var(--ac3);animation:ny-firework 4s ease-in-out infinite}
+.offer-expired::before{top:8px;left:10%}.offer-expired::after{right:11%;bottom:8px;animation-delay:-2s}
+.offer-expired-year{grid-column:1;grid-row:1;display:grid;place-items:center;align-self:stretch;min-height:2.35rem;border:1px solid color-mix(in srgb,var(--ac2) 35%,var(--gb));border-radius:.7rem;background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 17%,transparent),color-mix(in srgb,var(--ac3) 16%,transparent));color:#facc15;font:900 .72rem/1 "JetBrains Mono",ui-monospace,monospace;text-shadow:0 0 12px color-mix(in srgb,#facc15 55%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 20%,transparent),0 5px 16px -12px var(--ac2)}
+.offer-expired-title{grid-column:2;grid-row:1;margin:0;font-size:clamp(1rem,2.5vw,1.25rem);font-weight:950;line-height:1.05;letter-spacing:-.04em;white-space:nowrap;background:linear-gradient(100deg,#fff,#a5f3fc 42%,#c4b5fd 76%,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer-expired-copy{grid-column:3;grid-row:1;max-width:29rem;margin:0;color:var(--t2);font-size:.66rem;line-height:1.3}
+@media(max-width:480px){.offer-expired:not([hidden]){grid-template-columns:2.25rem minmax(0,1fr);gap:0 .55rem;padding:.4rem}.offer-expired-year{grid-row:1/3;min-height:2.25rem;font-size:.65rem}.offer-expired-title{grid-column:2;grid-row:1;font-size:.95rem}.offer-expired-copy{grid-column:2;grid-row:2;margin-top:.12rem;font-size:.62rem}}
+.plan-new-year-confetti{position:absolute;z-index:2;right:14px;top:54px;width:56px;height:56px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,var(--ac2) 0 8deg,transparent 8deg 24deg,var(--ac) 24deg 32deg,transparent 32deg 48deg,var(--ac3) 48deg 56deg,transparent 56deg 72deg);mask:radial-gradient(circle,transparent 0 30%,#000 31% 44%,transparent 45%);opacity:.46;animation:ny-firework 4.2s ease-in-out infinite}
+@keyframes ny-firework{0%,100%{transform:scale(.55) rotate(0);opacity:.25}45%,65%{transform:scale(1) rotate(12deg);opacity:.75}}
+.is-offer-new-year{border-color:color-mix(in srgb,var(--ac3) 38%,var(--gb))!important}
 .offer-countdown-card{position:relative;isolation:isolate;overflow:hidden;border-color:color-mix(in srgb,var(--ac2) 24%,var(--gb));transition:border-color .3s,box-shadow .3s}
+.offer-countdown-card.is-expired{padding:.45rem!important;border-radius:1.35rem!important}
 .offer-countdown-card.is-active{border-color:color-mix(in srgb,#22c55e 42%,var(--gb));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 42px -30px rgba(34,197,94,.7)}
-.offer-countdown-card.is-active::before,.offer-countdown-card.is-active::after{content:"❄";position:absolute;z-index:0;color:rgba(255,255,255,.75);font-size:1.15rem;text-shadow:0 0 10px rgba(255,255,255,.6);animation:holiday-snowfall 8s linear infinite;pointer-events:none}
-.offer-countdown-card.is-active::before{left:8%;top:-12%}.offer-countdown-card.is-active::after{right:11%;top:-30%;animation-delay:-4s}
+.offer-countdown-card.is-active::before,.offer-countdown-card.is-active::after{content:"✦";position:absolute;z-index:0;color:var(--ac2);font-size:1.15rem;text-shadow:16px 24px 0 var(--ac),-18px 38px 0 var(--ac3),0 0 14px color-mix(in srgb,var(--ac2) 55%,transparent);animation:ny-countdown-spark 5s ease-in-out infinite;pointer-events:none}
+.offer-countdown-card.is-active::before{left:8%;top:-12%}.offer-countdown-card.is-active::after{right:11%;top:-30%;animation-delay:-2.5s}
 .offer-countdown-card>*{position:relative;z-index:1}
-.offer-countdown-cap{display:none;position:absolute;z-index:3;top:0;right:0;width:58px;height:48px;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(0,0,0,.32));transform:rotate(12deg);transform-origin:bottom center;animation:hat-bob 2.8s ease-in-out infinite}
+.offer-countdown-cap{display:none;position:absolute;z-index:3;top:10px;right:14px;width:34px;height:34px;pointer-events:none}
 .offer-countdown-card.is-active .offer-countdown-cap{display:block}
-.offer-countdown-cap::before{content:"";position:absolute;left:11px;bottom:8px;width:41px;height:32px;border-radius:18px 18px 3px 3px;background:linear-gradient(145deg,#ef4444,#991b1b);clip-path:polygon(0 100%,18% 43%,78% 0,100% 100%)}
-.offer-countdown-cap::after{content:"";position:absolute;left:2px;bottom:2px;width:52px;height:13px;border-radius:999px;background:linear-gradient(#fff,#e5e7eb)}
-.offer-countdown-cap i{position:absolute;z-index:1;top:-1px;right:0;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.85)}
-.btn.christmas-clicked{animation:christmas-click-flash .55s ease-out}
-.christmas-click-spark{position:absolute;z-index:5;margin:-.5rem 0 0 -.5rem;pointer-events:none;color:#facc15;font-size:1rem;text-shadow:0 0 12px rgba(255,255,255,.9);animation:christmas-click-spark .85s ease-out forwards}
-@keyframes holiday-glow{to{filter:saturate(1.35);opacity:.78}}
-@keyframes holiday-snowfall{0%{transform:translate3d(0,-12px,0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate3d(18px,420px,0) rotate(180deg);opacity:0}}
-@keyframes hat-bob{50%{transform:rotate(20deg) translateY(-3px)}}
-@keyframes christmas-click-flash{50%{filter:brightness(1.35);box-shadow:0 0 0 3px rgba(34,197,94,.48),0 0 28px rgba(239,68,68,.65)}}
-@keyframes christmas-click-spark{to{transform:translate(var(--dx),var(--dy)) rotate(170deg) scale(.5);opacity:0}}
+.offer-countdown-cap::before{content:"✦";position:absolute;inset:0;color:#facc15;font-size:1.7rem;text-align:center;text-shadow:18px 8px 0 var(--ac2),-16px 16px 0 var(--ac3);animation:ny-firework 3.8s ease-in-out infinite}
+.offer-countdown-cap i{display:none}
+.btn.new-year-clicked{animation:new-year-click-flash .55s ease-out}
+.new-year-click-spark{position:absolute;z-index:5;margin:-.5rem 0 0 -.5rem;pointer-events:none;color:#facc15;font-size:1rem;text-shadow:0 0 12px rgba(255,255,255,.9);animation:new-year-click-spark .85s ease-out forwards}
+@keyframes ny-countdown-spark{0%,100%{transform:translateY(0) rotate(0) scale(.8);opacity:.35}50%{transform:translateY(72px) rotate(180deg) scale(1.15);opacity:.9}}
+@keyframes new-year-click-flash{50%{filter:brightness(1.35);box-shadow:0 0 0 3px rgba(168,85,247,.48),0 0 28px rgba(0,212,255,.65)}}
+@keyframes new-year-click-spark{to{transform:translate(var(--dx),var(--dy)) rotate(170deg) scale(.5);opacity:0}}
+@media (min-width:768px) and (max-width:1023px){
+ #pl{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.12fr) minmax(0,.94fr);align-items:center;gap:.65rem;perspective:1400px;perspective-origin:50% 48%}
+ #pl>.plan-card:not(.is-featured){min-height:520px}
+ #pl>.plan-card.is-featured{min-height:560px}
+ #plans .plan-card{padding:1.1rem!important}
+ #plans .plan-card__features{padding:.75rem}
+ #pl>.plan-personal{transform-origin:right center;transform:perspective(1400px) rotateY(-12deg) translateZ(-18px);box-shadow:22px 26px 52px -30px rgba(0,0,0,.92),12px 0 24px -13px rgba(0,0,0,.88)}
+ #pl>.plan-business{transform-origin:left center;transform:perspective(1400px) rotateY(12deg) translateZ(-18px);box-shadow:-22px 26px 52px -30px rgba(0,0,0,.92),-12px 0 24px -13px rgba(0,0,0,.88)}
+ #pl>.plan-personal:hover{transform-origin:right center;transform:perspective(1400px) rotateY(-8deg) translateY(-7px) translateZ(-8px);box-shadow:26px 30px 60px -30px rgba(0,0,0,.95),15px 0 28px -12px rgba(0,0,0,.9)}
+ #pl>.plan-business:hover{transform-origin:left center;transform:perspective(1400px) rotateY(8deg) translateY(-7px) translateZ(-8px);box-shadow:-26px 30px 60px -30px rgba(0,0,0,.95),-15px 0 28px -12px rgba(0,0,0,.9)}
+}
 @media (min-width:1024px){
  .mobile-dock{display:none}
- #pl{align-items:center}
- #pl>.plan-card:not(.is-featured){scale:.94;opacity:.94}
- #pl>.plan-card:not(.is-featured):hover{scale:.97;opacity:1}
+ #pl{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.16fr) minmax(0,.92fr);align-items:center;gap:1.15rem;perspective:1600px;perspective-origin:50% 48%}
+ #pl>.plan-card:not(.is-featured){min-height:530px;opacity:.94}
+ #pl>.plan-personal{transform-origin:right center;transform:perspective(1600px) rotateY(-13deg) translateZ(-24px);box-shadow:30px 32px 68px -34px rgba(0,0,0,.96),16px 0 32px -12px rgba(0,0,0,.9)}
+ #pl>.plan-business{transform-origin:left center;transform:perspective(1600px) rotateY(13deg) translateZ(-24px);box-shadow:-30px 32px 68px -34px rgba(0,0,0,.96),-16px 0 32px -12px rgba(0,0,0,.9)}
+ #pl>.plan-personal:hover{transform-origin:right center;transform:perspective(1600px) rotateY(-9deg) translateY(-7px) translateZ(-12px);box-shadow:34px 38px 76px -34px rgba(0,0,0,.98),20px 0 38px -12px rgba(0,0,0,.94);opacity:1}
+ #pl>.plan-business:hover{transform-origin:left center;transform:perspective(1600px) rotateY(9deg) translateY(-7px) translateZ(-12px);box-shadow:-34px 38px 76px -34px rgba(0,0,0,.98),-20px 0 38px -12px rgba(0,0,0,.94);opacity:1}
  #pl>.plan-card.is-featured{z-index:2}
  #pl>.plan-card.is-featured::before{content:"";position:absolute;inset:-8px;z-index:-1;border:1px solid color-mix(in srgb,var(--ac2) 38%,transparent);border-radius:inherit;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac2) 6%,transparent),0 0 38px color-mix(in srgb,var(--ac2) 22%,transparent);pointer-events:none}
 }
@@ -437,6 +540,18 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  body{padding-top:calc(68px + env(safe-area-inset-top,0px));padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
  main>section{scroll-margin-top:16px}
  main>section:not(#feedback){padding-top:clamp(2.75rem,9vw,4rem);padding-bottom:clamp(2.75rem,9vw,4rem)}
+ .ny-decorations{inset:-1rem 0 auto;height:90px}
+ .ny-decorations::before{top:14px;width:420px;font-size:.85rem;letter-spacing:.65rem}
+ .ny-firework-left{left:4%;top:38px}.ny-firework-right{right:7%;top:28px}
+ #plans #pl{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:1rem;perspective:none}
+ #plans .plan-card{width:100%;min-width:0;min-height:0;padding:1.1rem!important}
+ #plans .plan-card.is-featured{transform:none}
+ #plans .plan-personal,#plans .plan-business{transform:none!important;transform-origin:center;box-shadow:inset 0 1.5px 0 var(--hl),0 24px 58px -42px var(--sh)}
+ #plans .plan-door-hinges{display:none}
+ #plans .plan-card__features{min-width:0;padding:.85rem}
+ #plans .plan-card__top{flex-wrap:wrap}
+ #plans .plan-card .btn{margin-top:1.1rem}
+ #plans .plan-new-year-confetti{right:10px;top:48px;width:46px;height:46px}
  main>section[id="contact"]{padding-bottom:calc(2rem + 118px + env(safe-area-inset-bottom,0px))}
  main h2{font-size:clamp(1.8rem,8vw,2.65rem);line-height:1.1}
  main p{overflow-wrap:anywhere}
@@ -459,6 +574,15 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  .btn{min-height:44px}
  input,textarea,select{font-size:16px!important}
  #toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
+}
+@media(max-width:380px){
+ #plans .plan-card{padding:.9rem!important;border-radius:1.35rem!important}
+ #plans .plan-card__features{padding:.7rem}
+ #plans .plan-card__features li{gap:.5rem;font-size:.82rem;line-height:1.45}
+ #plans .plan-card__icon{width:2.7rem!important;height:2.7rem!important}
+ #plans .plan-card h3{font-size:1.25rem}
+ #plans .plan-price-now{font-size:1.85rem}
+ #plans .plan-card .btn{min-height:44px}
 }
 .gallery-filter[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:transparent}
 .gallery-track{scroll-snap-type:x mandatory;scroll-padding-inline:1rem;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none}
@@ -772,6 +896,24 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 </defs></svg>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<aside class="launch-note-wrap" aria-label="Ghost Eye version 8.1 launch announcement">
+ <svg class="launch-note-cracks" viewBox="0 0 140 104" aria-hidden="true" focusable="false"><path d="M70 52 59 44 63 35 52 29 55 18 42 13 40 4M70 52 82 43 78 34 90 27 86 17 100 11 103 3M70 52 57 58 47 54 37 63 26 59 17 67 5 64M70 52 83 59 94 54 103 63 115 59 124 67 136 64M70 52 66 64 57 73 61 83 51 92 54 102M70 52 77 64 87 70 84 81 94 89 92 101"/><path d="M52 29 43 27 37 20M90 27 101 26 108 19M37 63 31 74 22 77M103 63 111 73 120 75M61 83 51 81 44 87M84 81 95 78 102 84M42 13 34 11 30 5M100 11 108 9 113 3M17 67 13 77 4 81M124 67 130 77 138 80M51 92 42 94 38 101M94 89 103 91 108 99"/><path class="crack-highlight" d="M69 52 58 44 62 35 51 29M71 52 83 43 79 34 91 27M69 53 56 59 46 55M71 53 84 60 95 55"/></svg>
+ <span class="launch-note-pin" aria-hidden="true"></span>
+ <div class="launch-note-paper">
+  <span class="launch-note-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="launch-note-fire" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="launch-note-head"><span class="launch-note-pin-label">PINNED ANNOUNCEMENT</span><span class="launch-note-version">V8.1</span></div>
+  <h2 class="launch-note-title"><span>GHOST_EYE V8.1</span><span>is Coming on</span></h2>
+  <p class="launch-note-message">8 JANUARY 2027</p>
+  <div id="launchCountdown" class="launch-countdown" role="timer" aria-label="Time until the Ghost Eye V8.1 announcement">
+   <div class="launch-countdown-unit"><span id="launchDays" class="launch-countdown-value">--</span><span class="launch-countdown-label">Days</span></div>
+   <div class="launch-countdown-unit"><span id="launchHours" class="launch-countdown-value">--</span><span class="launch-countdown-label">Hours</span></div>
+   <div class="launch-countdown-unit"><span id="launchMinutes" class="launch-countdown-value">--</span><span class="launch-countdown-label">Minutes</span></div>
+   <div class="launch-countdown-unit"><span id="launchSeconds" class="launch-countdown-value">--</span><span class="launch-countdown-label">Seconds</span></div>
+  </div>
+  <p id="launchDay" class="launch-note-day" role="status" hidden>Launch day · 8 January 2027</p>
+ </div>
+</aside>
 <div id="pre" role="status" aria-live="polite">
  <div class="pre-card">
   <div class="pre-visual" aria-hidden="true"><img src="./icons/roster-icon-192.png" alt="" width="82" height="82"></div>
@@ -998,11 +1140,12 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 </section>
 
 <!-- PLANS -->
-<section id="plans" class="max-w-7xl mx-auto px-5 py-16">
- <div class="text-center"><div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#star"/></svg>License plans</div>
- <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Pay once. <span class="grad">Own it.</span></h2>
- <p class="rv mt-4 text-lg max-w-2xl mx-auto" style="color:var(--t2)">One-time licenses, no subscription. Christmas offers end 31 December 2026 at 11:59 PM EAT (UTC+3); Business volume discounts are up to 26% with a custom quote.</p>
- <div id="offerCountdownCard" class="offer-countdown-card rv mx-auto mt-6 max-w-xl rounded-2xl p-4 chip" aria-label="License offer countdown">
+<section id="plans" class="new-year-plans max-w-7xl mx-auto px-5 py-16">
+ <div class="ny-decorations" aria-hidden="true"><span class="ny-firework ny-firework-left"></span><span class="ny-firework ny-firework-right"></span></div>
+ <div class="text-center"><div class="eyebrow rv"><svg class="i !w-4 !h-4" aria-hidden="true"><use href="#star"/></svg>NEW YEAR 2027 · License plans</div>
+ <h2 class="rv mt-3 text-4xl md:text-5xl font-black tracking-tight">Choose your <span class="grad">2027 setup.</span></h2>
+ <p class="rv mt-4 text-lg max-w-2xl mx-auto" style="color:var(--t2)">One-time licenses, no subscription. Choose a plan for your PC or request a tailored quote for 10+ workstations.</p>
+ <div id="offerCountdownCard" class="new-year-countdown offer-countdown-card rv mx-auto mt-6 max-w-xl rounded-2xl p-4 chip" aria-label="License offer countdown">
   <span class="offer-countdown-cap" aria-hidden="true"><i></i></span>
   <div id="offerCountdown" class="text-center">
    <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--ac2)">Offer ends in</div>
@@ -1014,9 +1157,10 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
    </div>
    <div class="mt-2 text-xs" style="color:var(--t2)">31 December 2026 at 11:59 PM East Africa Time</div>
   </div>
-  <div id="offerExpired" class="text-center" role="status" hidden>
-   <div class="text-xl font-black text-[var(--ac2)]">Happy New Year 2027!</div>
-   <p class="mt-1 mb-0 text-sm" style="color:var(--t2)">The offer has ended. Regular plan prices now apply.</p>
+  <div id="offerExpired" class="offer-expired text-center" role="status" hidden>
+   <div class="offer-expired-year" aria-hidden="true">2027</div>
+   <h3 class="offer-expired-title">Happy New Year 2027!</h3>
+   <p class="offer-expired-copy">Offer ended · Regular plan prices apply.</p>
   </div>
  </div></div>
  <div class="mt-10 grid md:grid-cols-3 gap-4 items-stretch" id="pl"></div>
@@ -1502,6 +1646,7 @@ addEventListener('ghost-eye-accent-change',e=>toast(e.detail.name+' accent appli
 const CONTACT_EMAIL='phoenix28.tech@gmail.com';
 const gmailCompose=(subject='',body='')=>`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const OFFER_END=new Date('2027-01-01T00:00:00+03:00').getTime();
+const V81_LAUNCH_AT=new Date('2027-01-08T00:00:00+03:00').getTime();
 const OFFER_END_LABEL='31 December 2026 at 11:59 PM EAT';
 const isOfferActive=()=>Date.now()<OFFER_END;
 const kes=n=>`KES ${n.toLocaleString('en-KE')}`;
@@ -1682,11 +1827,13 @@ const renderPlans=(reveal=false)=>{$('#pl').innerHTML=PLANS.map((p,k)=>{
  const seasonal=isOfferActive()&&(offer||p.discountCap!==undefined);
  const saving=offer?p.originalPrice-p.offerPrice:0;
  const percent=offer?Math.round(saving/p.originalPrice*100):0;
- const ribbon=offer?`CHRISTMAS · SAVE ${percent}%`:p.discountCap!==undefined?`CHRISTMAS · UP TO ${p.discountCap}% OFF`:'';
+ const ribbon=offer?`NEW YEAR · SAVE ${percent}%`:p.discountCap!==undefined?`NEW YEAR · UP TO ${p.discountCap}% OFF`:'';
  const price=offer
   ?`<div class="mt-4 flex flex-wrap items-center gap-2"><span class="plan-old-price text-lg">${kes(p.originalPrice)}</span><span class="plan-save-badge">SAVE ${percent}%</span></div><div class="mt-2 flex items-baseline gap-2"><span class="plan-price-now">${kes(p.offerPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div><p class="mt-2 text-xs font-semibold text-[var(--ok)]">You save ${kes(saving)} · Ends ${OFFER_END_LABEL}</p>`
-  :`<div class="mt-4 flex items-baseline gap-2"><span class="plan-price-now">${p.priceLabel||kes(p.originalPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div>${seasonal&&p.discountCap!==undefined?`<p class="mt-2 text-xs font-semibold text-[var(--ok)]">Christmas volume offer · up to ${p.discountCap}% off · Ends ${OFFER_END_LABEL}</p>`:''}`;
- return `<article class="rv g plan-card ${p.hot?'is-featured':''} ${seasonal?'is-offer':''} rounded-3xl p-6 md:p-7" style="--d:${k*.1}s">${seasonal?`<span class="plan-ribbon-wrap"><span class="plan-ribbon">${ribbon}</span></span><div class="plan-holiday-glow" aria-hidden="true"></div><span class="plan-christmas-cap" aria-hidden="true"><i></i></span>`:''}<div class="flex flex-wrap items-center justify-end gap-2 min-h-8">${p.priceLabel?'<span class="tag">Volume licensing</span>':seasonal?'':'<span class="tag">License plan</span>'}${p.hot?'<span class="tag">Most popular</span>':''}</div><div class="mt-5 flex items-center gap-3"><span class="w-11 h-11 rounded-xl grid place-items-center shrink-0" style="background:color-mix(in srgb,var(--ac2) 12%,transparent);color:var(--ac2)">${ic(p.icon,'!w-5 !h-5')}</span><h3 class="text-2xl font-bold tracking-tight">${p.n}</h3></div>${price}<ul class="mt-6 space-y-3 text-sm flex-1">${p.f.map(f=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${f}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'pri':'g'} w-full mt-7 mg" data-plan="${k}" aria-haspopup="dialog" aria-controls="planDialog">${p.priceLabel?'Request a quote':`Choose ${p.n}`}</button></article>`;
+ :`<div class="mt-4 flex items-baseline gap-2"><span class="plan-price-now">${p.priceLabel||kes(p.originalPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div>`;
+ const planClass=k===0?'plan-personal':k===1?'plan-power':'plan-business';
+ const doorHinges=p.hot?'<span class="plan-door-shadow" aria-hidden="true"></span><span class="plan-door-hinges" aria-hidden="true"><span class="plan-door-hinge plan-door-hinge-left"></span><span class="plan-door-hinge plan-door-hinge-right"></span></span>':'';
+ return `<article class="rv g plan-card ${planClass} ${p.hot?'is-featured':''} ${seasonal?'is-offer is-offer-new-year':''} rounded-3xl" style="--d:${k*.1}s">${doorHinges}${seasonal?`<span class="plan-ribbon-wrap"><span class="plan-ribbon">${ribbon}</span></span><span class="plan-new-year-confetti" aria-hidden="true"></span>`:''}<div class="plan-card__top">${p.hot?'<span class="tag">Most popular</span>':'<span class="plan-card__number">PLAN 0${k+1}</span>'}${p.hot?'<span class="plan-card__number">PLAN 02</span>':'<span class="ny-plan-badge">2027 ready</span>'}</div><div class="mt-5 flex items-center gap-3"><span class="plan-card__icon w-11 h-11 rounded-xl grid place-items-center shrink-0" style="background:color-mix(in srgb,var(--ac2) 12%,transparent);color:var(--ac2)">${ic(p.icon,'!w-5 !h-5')}</span><div><p class="mb-1 text-xs font-bold uppercase tracking-wider" style="color:var(--t2)">${p.priceLabel?'For organizations':'Ghost Eye license'}</p><h3 class="text-2xl font-bold tracking-tight">${p.n}</h3></div></div>${price}<ul class="plan-card__features mt-6 space-y-3 text-sm flex-1">${p.f.map(f=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${f}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'pri':'g'} w-full mt-7 mg" data-plan="${k}" aria-haspopup="dialog" aria-controls="planDialog">${p.priceLabel?'Request a quote':`Choose ${p.n}`}</button></article>`;
 }).join('');if(reveal)$$('.plan-card','#pl').forEach(card=>card.classList.add('in'))};
 renderPlans();
 const planDialog=$('#planDialog'),planTabs=[$('#planOverviewTab'),$('#planProcessTab')];
@@ -1698,12 +1845,12 @@ const renderPlanDialog=index=>{
  const seasonal=isOfferActive()&&(offer||p.discountCap!==undefined);
  const saving=offer?p.originalPrice-p.offerPrice:0;
  const percent=offer?Math.round(saving/p.originalPrice*100):0;
- $('#planDialogBadge').textContent=seasonal&&p.discountCap!==undefined?`Christmas volume offer · up to ${p.discountCap}% off · ends ${OFFER_END_LABEL}`:offer?`Christmas offer · ends ${OFFER_END_LABEL}`:p.priceLabel?'Volume licensing':'License plan';
+ $('#planDialogBadge').textContent=seasonal&&p.discountCap!==undefined?`New Year volume offer · up to ${p.discountCap}% off · ends ${OFFER_END_LABEL}`:offer?`New Year offer · ends ${OFFER_END_LABEL}`:p.priceLabel?'Volume licensing':'License plan';
  $('#planDialogTitle').textContent=p.priceLabel?`${p.n} plan`:p.n;
- $('#planDialogDescription').textContent=seasonal&&p.discountCap!==undefined?`Contact the admin for a Business volume quote. The Christmas discount is up to ${p.discountCap}%; no fixed Business price is listed.`:p.priceLabel?'Contact the admin for volume pricing and licensing for your organization.':'Review what is included and follow the steps to request your machine-bound license.';
+ $('#planDialogDescription').textContent=seasonal&&p.discountCap!==undefined?`Contact the admin for a Business volume quote. The New Year discount is up to ${p.discountCap}%; no fixed Business price is listed.`:p.priceLabel?'Contact the admin for volume pricing and licensing for your organization.':'Review what is included and follow the steps to request your machine-bound license.';
  $('#planDialogPrice').innerHTML=offer
-  ?`<div class="flex flex-wrap items-center gap-2"><span class="plan-old-price">${kes(p.originalPrice)}</span><span class="plan-save-badge">Save ${percent}% · ${kes(saving)}</span></div><div class="mt-2 flex items-baseline gap-2"><span class="plan-price-now">${kes(p.offerPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div><div class="mt-2 text-xs font-semibold text-[var(--ok)]">Christmas offer ends ${OFFER_END_LABEL}</div>`
-  :`<div class="flex items-baseline gap-2"><span class="plan-price-now">${p.priceLabel||kes(p.originalPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div>${seasonal&&p.discountCap!==undefined?`<div class="mt-2 text-xs font-semibold text-[var(--ok)]">Christmas offer · up to ${p.discountCap}% off · Ends ${OFFER_END_LABEL}</div>`:''}`;
+  ?`<div class="flex flex-wrap items-center gap-2"><span class="plan-old-price">${kes(p.originalPrice)}</span><span class="plan-save-badge">Save ${percent}% · ${kes(saving)}</span></div><div class="mt-2 flex items-baseline gap-2"><span class="plan-price-now">${kes(p.offerPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div><div class="mt-2 text-xs font-semibold text-[var(--ok)]">New Year offer ends ${OFFER_END_LABEL}</div>`
+  :`<div class="flex items-baseline gap-2"><span class="plan-price-now">${p.priceLabel||kes(p.originalPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div>${seasonal&&p.discountCap!==undefined?`<div class="mt-2 text-xs font-semibold text-[var(--ok)]">New Year offer · up to ${p.discountCap}% off · Ends ${OFFER_END_LABEL}</div>`:''}`;
  const features=$('#planDialogFeatures');features.replaceChildren();
  p.f.forEach(feature=>{const li=document.createElement('li');li.className='flex items-start gap-2 rounded-xl p-3 chip';li.innerHTML=ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]');const text=document.createElement('span');text.textContent=feature;li.append(text);features.append(li)});
  const message=`Hello, I am interested in the ${p.n} plan${offer?` at ${kes(p.offerPrice)} (regularly ${kes(p.originalPrice)})`:seasonal&&p.discountCap!==undefined?` with the volume discount of up to ${p.discountCap}%`:''}. My machine fingerprint is: [paste fingerprint here].`;
@@ -1717,20 +1864,20 @@ const openPlanDialog=index=>{
  renderPlanDialog(index);
  if(!planDialog.open)planDialog.showModal();
 };
-const triggerChristmasClick=button=>{
+const triggerNewYearClick=button=>{
  if(RM||!isOfferActive()||!button.closest('.plan-card.is-offer'))return;
- button.classList.remove('christmas-clicked');void button.offsetWidth;button.classList.add('christmas-clicked');
- setTimeout(()=>button.classList.remove('christmas-clicked'),600);
+ button.classList.remove('new-year-clicked');void button.offsetWidth;button.classList.add('new-year-clicked');
+ setTimeout(()=>button.classList.remove('new-year-clicked'),600);
  for(let i=0;i<8;i++){
   const spark=document.createElement('span'),angle=(Math.PI*2*i/8)+(Math.random()-.5)*.35,distance=24+Math.random()*24,buttonRect=button.getBoundingClientRect(),cardRect=button.closest('.plan-card').getBoundingClientRect();
-  spark.className='christmas-click-spark';spark.setAttribute('aria-hidden','true');spark.textContent=i%2?'✦':'✧';
+  spark.className='new-year-click-spark';spark.setAttribute('aria-hidden','true');spark.textContent=i%2?'✦':'✧';
   spark.style.left=`${buttonRect.left-cardRect.left+buttonRect.width/2}px`;spark.style.top=`${buttonRect.top-cardRect.top+buttonRect.height/2}px`;
   spark.style.setProperty('--dx',`${Math.cos(angle)*distance}px`);spark.style.setProperty('--dy',`${Math.sin(angle)*distance}px`);
   button.closest('.plan-card').append(spark);setTimeout(()=>spark.remove(),900);
  }
 };
 planDialog.addEventListener('close',()=>{currentPlanIndex=null});
-$('#pl').addEventListener('click',e=>{const button=e.target.closest('[data-plan]');if(button){triggerChristmasClick(button);const index=Number(button.dataset.plan);if(isOfferActive()&&button.closest('.plan-card.is-offer'))setTimeout(()=>openPlanDialog(index),260);else openPlanDialog(index)}});
+$('#pl').addEventListener('click',e=>{const button=e.target.closest('[data-plan]');if(button){triggerNewYearClick(button);const index=Number(button.dataset.plan);if(isOfferActive()&&button.closest('.plan-card.is-offer'))setTimeout(()=>openPlanDialog(index),260);else openPlanDialog(index)}});
 planTabs.forEach((tab,index)=>{tab.onclick=()=>setPlanTab(index);tab.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(index+(e.key==='ArrowRight'?1:-1)+planTabs.length)%planTabs.length;setPlanTab(next);planTabs[next].focus()}}});
 $('#planDialogClose').onclick=()=>planDialog.close();
 planDialog.addEventListener('click',e=>{if(e.target===planDialog)planDialog.close()});
@@ -2141,6 +2288,7 @@ const updateOfferCountdown=()=>{
  const active=remaining>0;
  $('#offerCountdown').hidden=!active;
  $('#offerExpired').hidden=active;
+ $('#offerCountdownCard').classList.toggle('is-expired',!active);
  $('#offerCountdownCard').classList.toggle('is-active',active);
  if(lastOfferActive!==active){
   lastOfferActive=active;
@@ -2149,6 +2297,17 @@ const updateOfferCountdown=()=>{
   updateClaimAmountState();
  }
 };
+const updateV81LaunchCountdown=()=>{
+ const remaining=Math.max(0,V81_LAUNCH_AT-Date.now());
+ if(!remaining){$('#launchCountdown').hidden=true;$('#launchDay').hidden=false;return}
+ const totalSeconds=Math.floor(remaining/1000);
+ $('#launchDays').textContent=String(Math.floor(totalSeconds/86400));
+ $('#launchHours').textContent=String(Math.floor(totalSeconds%86400/3600)).padStart(2,'0');
+ $('#launchMinutes').textContent=String(Math.floor(totalSeconds%3600/60)).padStart(2,'0');
+ $('#launchSeconds').textContent=String(totalSeconds%60).padStart(2,'0');
+};
+updateV81LaunchCountdown();
+setInterval(updateV81LaunchCountdown,1000);
 updateOfferCountdown();
 setInterval(updateOfferCountdown,1000);
 
