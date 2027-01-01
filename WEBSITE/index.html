@@ -457,11 +457,33 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 .plan-card.is-featured:hover{transform:translateY(-13px)}
 .plan-card__top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:.65rem!important;min-height:2rem}
 .plan-card__number{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--t2)}
+.plan-top-pick{display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .62rem;border:1px solid color-mix(in srgb,var(--ac2) 32%,var(--gb));border-radius:999px;background:color-mix(in srgb,var(--ac2) 10%,transparent);color:var(--ac2);font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.plan-top-pick::before{content:"✦";color:#facc15}
+.plan-card__intro{min-height:2.7em;margin:.45rem 0 0;color:var(--t2);font-size:.78rem;line-height:1.45}
+.plan-card__pricing{display:grid;align-content:start;gap:.35rem;min-height:7.3rem;margin-top:1rem;padding:.85rem 1rem;border:1px solid color-mix(in srgb,var(--gb) 82%,transparent);border-radius:1rem;background:linear-gradient(135deg,color-mix(in srgb,var(--bg) 42%,transparent),color-mix(in srgb,var(--bg2) 66%,transparent));}
+.plan-card.is-featured .plan-card__pricing{border-color:color-mix(in srgb,var(--ac2) 27%,var(--gb));background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 7%,var(--bg2)),color-mix(in srgb,var(--ac3) 6%,var(--bg2)))}
+.plan-card__pricing>.mt-4,.plan-card__pricing>.mt-2{margin-top:0!important}
+.plan-card__pricing .plan-price-now{font-variant-numeric:tabular-nums}
+.plan-card__features{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 4%,transparent)}
+.plan-card__features li{line-height:1.45}
+.plan-personal .plan-card__icon{border-color:color-mix(in srgb,var(--ac2) 42%,var(--gb));background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 23%,transparent),color-mix(in srgb,var(--ac2) 7%,var(--bg2)))!important;color:var(--ac2)!important}
+.plan-power .plan-card__icon{border-color:color-mix(in srgb,var(--ac3) 42%,var(--gb));background:linear-gradient(145deg,color-mix(in srgb,var(--ac3) 22%,transparent),color-mix(in srgb,var(--ac2) 9%,var(--bg2)))!important;color:var(--ac3)!important}
+.plan-business .plan-card__icon{border-color:color-mix(in srgb,var(--ac3) 48%,var(--gb));background:linear-gradient(145deg,color-mix(in srgb,var(--ac3) 24%,transparent),color-mix(in srgb,var(--ac) 8%,var(--bg2)))!important;color:var(--ac3)!important}
+#pl .plan-card__features{padding-top:1.9rem!important}
+#pl .plan-card__features::before{content:"WHAT'S INCLUDED";position:absolute;top:.7rem;left:1rem;color:var(--t2);font:800 .56rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.11em}
+#plans #pl .plan-card__features::after{top:.58rem;width:20px;height:20px}
+#pl .plan-card__features li:first-child{margin-inline:-.35rem;padding:.55rem .45rem;border:1px solid color-mix(in srgb,var(--ac2) 16%,var(--gb));border-radius:.7rem;background:color-mix(in srgb,var(--ac2) 5%,transparent);color:var(--tx);font-weight:800}
+#pl .plan-power .plan-card__features li:first-child{border-color:color-mix(in srgb,var(--ac3) 23%,var(--gb));background:color-mix(in srgb,var(--ac3) 6%,transparent)}
+#pl .plan-business .plan-card__features li:first-child{border-color:color-mix(in srgb,var(--ac3) 23%,var(--gb));background:color-mix(in srgb,var(--ac3) 6%,transparent)}
+.plan-save-badge{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 15%,transparent)}
 .plan-card__icon{width:3.15rem!important;height:3.15rem!important;border:1px solid color-mix(in srgb,var(--ac2) 22%,var(--gb));border-radius:1rem!important;background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 17%,transparent),color-mix(in srgb,var(--ac3) 10%,transparent))!important;box-shadow:0 12px 28px -20px var(--ac2)}
 .plan-card__features{margin-top:1.35rem!important;padding:1rem;border:1px solid color-mix(in srgb,var(--gb) 82%,transparent);border-radius:1.15rem;background:color-mix(in srgb,var(--bg) 28%,transparent)}
 .plan-card__features li{align-items:flex-start;gap:.65rem}
 .plan-card__features li svg{margin-top:.12rem}
 .plan-card .btn{min-height:48px;border-radius:1rem;font-weight:800}
+.plan-card .btn:focus-visible{outline:3px solid var(--ac2);outline-offset:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--ac2) 16%,transparent)}
+.plan-card .btn{transition:transform .2s,box-shadow .2s,filter .2s}
+.plan-card .btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--ac2) 70%,transparent)}
 .plan-card::before{content:"";position:absolute;z-index:-1;pointer-events:none}
 .plan-personal{border-top-right-radius:4.5rem!important}
 .plan-personal::before{left:-1px;top:82px;width:4px;height:84px;border-radius:0 999px 999px 0;background:linear-gradient(var(--ac2),transparent);box-shadow:0 0 18px var(--ac2)}
@@ -469,6 +491,14 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 .plan-power::before{left:1.25rem;right:1.25rem;bottom:72px;height:1px;background:linear-gradient(90deg,transparent,var(--ac2),var(--ac3),transparent);opacity:.8}
 .plan-business{border-top-left-radius:4.5rem!important;background:linear-gradient(215deg,color-mix(in srgb,var(--ac3) 9%,var(--bg2)),var(--bg2))}
 .plan-business::before{right:-1px;top:82px;width:4px;height:84px;border-radius:999px 0 0 999px;background:linear-gradient(var(--ac3),transparent);box-shadow:0 0 18px var(--ac3)}
+.plan-card{border-color:color-mix(in srgb,var(--tx) 17%,transparent)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--tx) 8%,transparent),color-mix(in srgb,var(--ac2) 5%,transparent) 46%,color-mix(in srgb,var(--bg2) 54%,transparent))!important;-webkit-backdrop-filter:blur(28px) saturate(175%);backdrop-filter:blur(28px) saturate(175%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 28%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tx) 7%,transparent),0 26px 62px -36px rgba(0,0,0,.62)}
+.plan-card.is-featured{border-color:color-mix(in srgb,var(--ac2) 48%,var(--gb))!important;background:linear-gradient(145deg,color-mix(in srgb,var(--ac2) 13%,transparent),color-mix(in srgb,var(--ac3) 8%,transparent) 48%,color-mix(in srgb,var(--bg2) 48%,transparent))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 36%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tx) 9%,transparent),0 28px 68px -34px color-mix(in srgb,var(--ac2) 52%,transparent)}
+.plan-card__pricing{border-color:color-mix(in srgb,var(--tx) 13%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--tx) 6%,transparent),color-mix(in srgb,var(--bg2) 24%,transparent));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.plan-card__features{border-color:color-mix(in srgb,var(--tx) 14%,transparent);background:color-mix(in srgb,var(--bg2) 27%,transparent);-webkit-backdrop-filter:blur(14px) saturate(145%);backdrop-filter:blur(14px) saturate(145%)}
+.plan-card.is-featured .plan-card__pricing{border-color:color-mix(in srgb,var(--ac2) 28%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 9%,transparent),color-mix(in srgb,var(--ac3) 6%,transparent))}
+@media(hover:hover){.plan-card:hover{border-color:color-mix(in srgb,var(--ac2) 38%,var(--gb))!important}.plan-card.is-featured:hover{border-color:color-mix(in srgb,var(--ac2) 62%,var(--gb))!important}}
+:root[data-theme="light"] #pl>.plan-personal{border-color:rgba(10,132,255,.38)!important;background:linear-gradient(145deg,rgba(10,132,255,.18),rgba(255,255,255,.74) 48%,rgba(10,132,255,.09))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(10,132,255,.08),0 24px 58px -36px rgba(10,86,170,.34)}
+:root[data-theme="light"] #pl>.plan-business{border-color:rgba(139,61,255,.36)!important;background:linear-gradient(215deg,rgba(139,61,255,.17),rgba(255,255,255,.76) 50%,rgba(185,112,255,.1))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(139,61,255,.08),0 24px 58px -36px rgba(91,46,160,.32)}
 .plan-door-hinges{position:absolute;z-index:8;inset:0;pointer-events:none}
 .plan-door-hinge{position:absolute;top:23%;width:11px;height:54%;border:1px solid color-mix(in srgb,var(--ac2) 55%,var(--gb));border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac3) 22%,var(--gl)),color-mix(in srgb,var(--ac2) 42%,var(--bg2)),color-mix(in srgb,var(--tx) 12%,transparent));box-shadow:0 0 20px color-mix(in srgb,var(--ac2) 24%,transparent),inset 1px 0 0 color-mix(in srgb,var(--tx) 18%,transparent)}
 .plan-door-hinge::before,.plan-door-hinge::after{content:"";position:absolute;left:50%;width:7px;height:7px;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--tx) 20%,transparent);border-radius:50%;background:var(--ac2);box-shadow:0 0 8px color-mix(in srgb,var(--ac2) 60%,transparent)}
@@ -548,8 +578,10 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
  #plans .plan-card.is-featured{transform:none}
  #plans .plan-personal,#plans .plan-business{transform:none!important;transform-origin:center;box-shadow:inset 0 1.5px 0 var(--hl),0 24px 58px -42px var(--sh)}
  #plans .plan-door-hinges{display:none}
- #plans .plan-card__features{min-width:0;padding:.85rem}
+ #plans .plan-card__features{min-width:0;padding:.85rem;padding-top:1.9rem!important}
  #plans .plan-card__top{flex-wrap:wrap}
+ #plans .plan-card__pricing{min-height:0;padding:.75rem}
+ #plans .plan-card__intro{min-height:0;margin-top:.25rem}
  #plans .plan-card .btn{margin-top:1.1rem}
  #plans .plan-new-year-confetti{right:10px;top:48px;width:46px;height:46px}
  main>section[id="contact"]{padding-bottom:calc(2rem + 118px + env(safe-area-inset-bottom,0px))}
@@ -577,8 +609,9 @@ nav[data-liquid]>.btn{position:relative;z-index:1}
 }
 @media(max-width:380px){
  #plans .plan-card{padding:.9rem!important;border-radius:1.35rem!important}
- #plans .plan-card__features{padding:.7rem}
+ #plans .plan-card__features{padding:.7rem;padding-top:1.8rem!important}
  #plans .plan-card__features li{gap:.5rem;font-size:.82rem;line-height:1.45}
+ #plans .plan-card__pricing{padding:.7rem}
  #plans .plan-card__icon{width:2.7rem!important;height:2.7rem!important}
  #plans .plan-card h3{font-size:1.25rem}
  #plans .plan-price-now{font-size:1.85rem}
@@ -1651,9 +1684,9 @@ const OFFER_END_LABEL='31 December 2026 at 11:59 PM EAT';
 const isOfferActive=()=>Date.now()<OFFER_END;
 const kes=n=>`KES ${n.toLocaleString('en-KE')}`;
 const PLANS=[
- {n:'Personal',icon:'users',originalPrice:1500,offerPrice:800,s:'one-time',pc:1,hot:0,f:['1 Windows PC','All 17 modules','Offline signed license','Free minor updates']},
- {n:'Power User',icon:'bolt',originalPrice:3500,offerPrice:2200,s:'one-time',pc:3,hot:1,f:['Up to 3 PCs','All 17 modules','Priority license issue','Automation and scheduling','Free updates for 2 years']},
- {n:'Business',icon:'brief',priceLabel:'Contact us',discountCap:26,s:'volume',pc:10,hot:0,f:['10+ PCs','Admin license management application','Priority support','Custom maintenance profiles']}];
+ {n:'Personal',summary:'Everything you need for your everyday PC.',icon:'users',originalPrice:1500,offerPrice:800,s:'one-time',pc:1,hot:0,f:['1 Windows PC','All 17 modules','Offline signed license','Free minor updates']},
+ {n:'Power User',summary:'More flexibility across up to three PCs.',icon:'bolt',originalPrice:3500,offerPrice:2200,s:'one-time',pc:3,hot:1,f:['Up to 3 PCs','All 17 modules','Priority license issue','Automation and scheduling','Free updates for 2 years']},
+ {n:'Business',summary:'Volume licensing for teams and organizations.',icon:'brief',priceLabel:'Contact us',discountCap:26,s:'volume',pc:10,hot:0,f:['10+ PCs','Admin license management application','Priority support','Custom maintenance profiles']}];
 const DEV={name:'Bronzy Maina',role:'Developer and designer of Ghost Eye',initials:'BM',
  bio:'Bronzy Maina is the developer and designer behind Ghost Eye, a Windows toolkit that brings system maintenance, diagnostics, backup tools, and student productivity features together in one app. With Ghost Eye 8.0, he aims to make everyday PC care more approachable through local-first tools, offline machine-bound licensing, and clear guidance about system changes—so users can review what an action does before choosing to run it.',
  links:{github:'',website:'',linkedin:''},
@@ -1833,7 +1866,7 @@ const renderPlans=(reveal=false)=>{$('#pl').innerHTML=PLANS.map((p,k)=>{
  :`<div class="mt-4 flex items-baseline gap-2"><span class="plan-price-now">${p.priceLabel||kes(p.originalPrice)}</span><span class="text-sm" style="color:var(--t2)">${p.s}</span></div>`;
  const planClass=k===0?'plan-personal':k===1?'plan-power':'plan-business';
  const doorHinges=p.hot?'<span class="plan-door-shadow" aria-hidden="true"></span><span class="plan-door-hinges" aria-hidden="true"><span class="plan-door-hinge plan-door-hinge-left"></span><span class="plan-door-hinge plan-door-hinge-right"></span></span>':'';
- return `<article class="rv g plan-card ${planClass} ${p.hot?'is-featured':''} ${seasonal?'is-offer is-offer-new-year':''} rounded-3xl" style="--d:${k*.1}s">${doorHinges}${seasonal?`<span class="plan-ribbon-wrap"><span class="plan-ribbon">${ribbon}</span></span><span class="plan-new-year-confetti" aria-hidden="true"></span>`:''}<div class="plan-card__top">${p.hot?'<span class="tag">Most popular</span>':'<span class="plan-card__number">PLAN 0${k+1}</span>'}${p.hot?'<span class="plan-card__number">PLAN 02</span>':'<span class="ny-plan-badge">2027 ready</span>'}</div><div class="mt-5 flex items-center gap-3"><span class="plan-card__icon w-11 h-11 rounded-xl grid place-items-center shrink-0" style="background:color-mix(in srgb,var(--ac2) 12%,transparent);color:var(--ac2)">${ic(p.icon,'!w-5 !h-5')}</span><div><p class="mb-1 text-xs font-bold uppercase tracking-wider" style="color:var(--t2)">${p.priceLabel?'For organizations':'Ghost Eye license'}</p><h3 class="text-2xl font-bold tracking-tight">${p.n}</h3></div></div>${price}<ul class="plan-card__features mt-6 space-y-3 text-sm flex-1">${p.f.map(f=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${f}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'pri':'g'} w-full mt-7 mg" data-plan="${k}" aria-haspopup="dialog" aria-controls="planDialog">${p.priceLabel?'Request a quote':`Choose ${p.n}`}</button></article>`;
+ return `<article class="rv g plan-card ${planClass} ${p.hot?'is-featured':''} ${seasonal?'is-offer is-offer-new-year':''} rounded-3xl" style="--d:${k*.1}s">${doorHinges}${seasonal?`<span class="plan-ribbon-wrap"><span class="plan-ribbon">${ribbon}</span></span><span class="plan-new-year-confetti" aria-hidden="true"></span>`:''}<div class="plan-card__top">${p.hot?'<span class="tag">Most popular</span>':'<span class="plan-card__number">PLAN 0${k+1}</span>'}${p.hot?'<span class="plan-top-pick">Best value</span>':'<span class="ny-plan-badge">2027 ready</span>'}</div><div class="mt-4 flex items-center gap-3"><span class="plan-card__icon w-11 h-11 rounded-xl grid place-items-center shrink-0" style="background:color-mix(in srgb,var(--ac2) 12%,transparent);color:var(--ac2)">${ic(p.icon,'!w-5 !h-5')}</span><div><p class="mb-1 text-xs font-bold uppercase tracking-wider" style="color:var(--t2)">${p.priceLabel?'For organizations':'Ghost Eye license'}</p><h3 class="text-2xl font-bold tracking-tight">${p.n}</h3></div></div><p class="plan-card__intro">${p.summary}</p><div class="plan-card__pricing">${price}</div><ul class="plan-card__features mt-5 space-y-3 text-sm flex-1">${p.f.map(f=>`<li class="flex gap-2 items-start">${ic('ck','!w-4 !h-4 mt-0.5 text-[var(--ok)]')}${f}</li>`).join('')}</ul><button type="button" class="btn ${p.hot?'pri':'g'} w-full mt-5 mg" data-plan="${k}" aria-haspopup="dialog" aria-controls="planDialog">${p.priceLabel?'Request a quote':`Choose ${p.n}`}</button></article>`;
 }).join('');if(reveal)$$('.plan-card','#pl').forEach(card=>card.classList.add('in'))};
 renderPlans();
 const planDialog=$('#planDialog'),planTabs=[$('#planOverviewTab'),$('#planProcessTab')];
